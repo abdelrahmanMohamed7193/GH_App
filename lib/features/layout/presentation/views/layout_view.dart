@@ -1,0 +1,59 @@
+import 'package:aqarat/features/layout/presentation/views/widgets/bottom_navigation_bar_widget.dart';
+import 'package:aqarat/features/layout/presentation/views/widgets/profile_name_and_notification_icon.dart';
+import 'package:aqarat/core/constants/app_colors.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../view_model/layout_cubit.dart';
+import '../view_model/layout_states.dart';
+
+class LayoutView extends StatefulWidget {
+  const LayoutView({super.key});
+
+  @override
+  State<LayoutView> createState() => _LayoutViewState();
+}
+
+class _LayoutViewState extends State<LayoutView> {
+  @override
+  void initState() {
+    super.initState();
+  }
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<LayoutCubit, LayoutStates>(
+      builder: (context, state) {
+        var layoutCubit = LayoutCubit.get(context);
+        return PopScope(
+          canPop: false,
+          onPopInvokedWithResult: (didPop, result) async {
+            layoutCubit.onPopInvoked(didPop, context);
+          },
+          child: Scaffold(
+            backgroundColor: AppColors.background,
+            appBar: AppBar(
+              automaticallyImplyLeading: false,
+              elevation: 0,
+              backgroundColor: AppColors.surface,
+              foregroundColor: AppColors.primary,
+              title: const ProfileNameAndNotificationIcon(),
+              bottom: PreferredSize(
+                preferredSize: Size.fromHeight(1.h),
+                child: Container(
+                  color: AppColors.divider,
+                  height: 1.h,
+                ),
+              ),
+            ),
+            body: Container(
+              color: AppColors.background,
+              child: layoutCubit.screens[LayoutCubit.pageIndex],
+            ),
+            bottomNavigationBar: const BottomNavigationBarWidget(),
+          ),
+        );
+      },
+    );
+  }
+}

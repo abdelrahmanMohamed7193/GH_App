@@ -1,7 +1,10 @@
+import 'package:aqarat/core/extensions/navigation_extension.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:page_transition/page_transition.dart';
 import '../../../../../../core/constants/app_colors.dart';
+import '../../../../../../core/router/app_routes.dart';
 import '../../view_model/login_cubit.dart';
 import '../../view_model/login_states.dart';
 import '../widgets/login_button.dart';
@@ -24,6 +27,7 @@ class LoginView extends StatelessWidget {
                 backgroundColor: AppColors.success,
               ),
             );
+            context.pushNamed(Routes.layout);
           } else if (state is LoginError) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(

@@ -1,10 +1,202 @@
-import 'package:flutter/cupertino.dart';
+import 'package:aqarat/core/constants/app_assets.dart';
+import 'package:aqarat/core/constants/app_colors.dart';
+import 'package:aqarat/core/widgets/custom_button.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 class ProfileViewBody extends StatelessWidget {
   const ProfileViewBody({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Column();
+    return SingleChildScrollView(
+      child: Column(
+        children: [
+          _buildHeader(),
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 24.w),
+            child: Column(
+              children: [
+                SizedBox(height: 24.h),
+                _buildStats(),
+                SizedBox(height: 24.h),
+                _buildMenu(),
+                SizedBox(height: 24.h),
+                CustomButton(
+                  text: 'تسجيل الخروج',
+                  onPressed: () {},
+                ),
+                SizedBox(height: 24.h),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildHeader() {
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.all(20.w),
+      decoration: BoxDecoration(
+        gradient: AppColors.heroGradient,
+        borderRadius: BorderRadius.only(
+          bottomLeft: Radius.circular(28.r),
+          bottomRight: Radius.circular(28.r),
+        ),
+      ),
+      child: Column(
+        children: [
+          Container(
+            width: 96.w,
+            height: 96.w,
+            decoration: BoxDecoration(
+              color: AppColors.textWhite,
+              shape: BoxShape.circle,
+              boxShadow: AppColors.softShadow,
+            ),
+            child: Center(
+              child: SvgPicture.asset(
+                AppAssets.profile,
+                width: 54.w,
+                height: 54.w,
+                colorFilter: const ColorFilter.mode(
+                  AppColors.primary,
+                  BlendMode.srcIn,
+                ),
+              ),
+            ),
+          ),
+          SizedBox(height: 14.h),
+          Text(
+            'اسم المستخدم',
+            style: TextStyle(
+              fontSize: 20.sp,
+              fontWeight: FontWeight.bold,
+              color: AppColors.textWhite,
+              fontFamily: 'Cairo',
+            ),
+          ),
+          SizedBox(height: 4.h),
+          Text(
+            'user@example.com',
+            style: TextStyle(
+              fontSize: 14.sp,
+              color: AppColors.onPrimary,
+              fontFamily: 'Cairo',
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildStats() {
+    return Container(
+      padding: EdgeInsets.symmetric(vertical: 16.h),
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(16.r),
+        boxShadow: AppColors.softShadow,
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        children: [
+          _buildStatItem('12', 'العقارات'),
+          _buildDivider(),
+          _buildStatItem('8', 'الحجوزات'),
+          _buildDivider(),
+          _buildStatItem('24', 'المفضلة'),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildStatItem(String value, String label) {
+    return Column(
+      children: [
+        Text(
+          value,
+          style: TextStyle(
+            fontSize: 20.sp,
+            fontWeight: FontWeight.bold,
+            color: AppColors.primary,
+            fontFamily: 'Cairo',
+          ),
+        ),
+        SizedBox(height: 4.h),
+        Text(
+          label,
+          style: TextStyle(
+            fontSize: 12.sp,
+            color: AppColors.textSecondary,
+            fontFamily: 'Cairo',
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildDivider() {
+    return Container(
+      width: 1.w,
+      height: 32.h,
+      color: AppColors.divider,
+    );
+  }
+
+  Widget _buildMenu() {
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(16.r),
+        boxShadow: AppColors.softShadow,
+      ),
+      child: Column(
+        children: [
+          _buildMenuItem(Icons.person_outline, 'تعديل الملف الشخصي', () {}),
+          _buildMenuItem(Icons.bookmark_border, 'عقاراتي', () {}),
+          _buildMenuItem(Icons.calendar_today_outlined, 'حجوزاتي', () {}),
+          _buildMenuItem(Icons.settings_outlined, 'الإعدادات', () {}),
+          _buildMenuItem(Icons.help_outline, 'المساعدة', () {}),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildMenuItem(IconData icon, String title, VoidCallback onTap) {
+    return InkWell(
+      onTap: onTap,
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
+        child: Row(
+          children: [
+            Icon(
+              icon,
+              size: 22.sp,
+              color: AppColors.primary,
+            ),
+            SizedBox(width: 16.w),
+            Expanded(
+              child: Text(
+                title,
+                style: TextStyle(
+                  fontSize: 15.sp,
+                  color: AppColors.textPrimary,
+                  fontFamily: 'Cairo',
+                ),
+              ),
+            ),
+            Icon(
+              Icons.arrow_forward_ios,
+              size: 16.sp,
+              color: AppColors.textHint,
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }
