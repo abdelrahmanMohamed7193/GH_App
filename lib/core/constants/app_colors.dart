@@ -9,15 +9,18 @@ class AppColors {
 
   static const Color secondary = Color(0xFFC8A951);
   static const Color secondaryLight = Color(0xFFE0C878);
+  static const Color secondaryDark = Color(0xFFA8842F);
 
   static const Color background = Color(0xFFF8F9FA);
   static const Color surface = Color(0xFFFFFFFF);
+  static const Color surfaceVariant = Color(0xFFF1F4F8);
   static const Color cardColor = Color(0xFFFFFFFF);
 
   static const Color textPrimary = Color(0xFF1A1A2E);
   static const Color textSecondary = Color(0xFF6B7280);
   static const Color textHint = Color(0xFF9CA3AF);
   static const Color textWhite = Color(0xFFFFFFFF);
+  static const Color onPrimary = Color(0xFFEAF1F8);
 
   static const Color grey50 = Color(0xFFF9FAFB);
   static const Color grey100 = Color(0xFFF3F4F6);
@@ -35,6 +38,39 @@ class AppColors {
   static const Color warning = Color(0xFFF59E0B);
   static const Color info = Color(0xFF3B82F6);
 
+  static const Color successSoft = Color(0xFFE7F7F1);
+  static const Color errorSoft = Color(0xFFFDECEC);
+  static const Color warningSoft = Color(0xFFFEF3E2);
+  static const Color infoSoft = Color(0xFFE8F1FE);
+  static const Color primarySoft = Color(0xFFEAF1F8);
+
   static const Color divider = Color(0xFFE5E7EB);
   static const Color scaffoldBackground = Color(0xFFF5F7FA);
+  static const Color shadow = Color(0x140F2640);
+
+  static const LinearGradient primaryGradient = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [primary, primaryLight],
+  );
+
+  static const LinearGradient secondaryGradient = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [secondary, secondaryLight],
+  );
+
+  static const LinearGradient heroGradient = LinearGradient(
+    begin: Alignment.topRight,
+    end: Alignment.bottomLeft,
+    colors: [primaryDark, primary, primaryLight],
+  );
+
+  static List<BoxShadow> get softShadow => [
+        BoxShadow(
+          color: shadow,
+          blurRadius: 16,
+          offset: const Offset(0, 6),
+        ),
+      ];
 }

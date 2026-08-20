@@ -1,29 +1,58 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:page_transition/page_transition.dart';
 
 import '../../../features/auth/login/presentation/views/login/login_view.dart';
 import '../../../features/auth/register/presentation/views/register/register_view.dart';
+import '../../../features/layout/presentation/views/layout_view.dart';
 import '../../../features/onboarding/presentation/views/onboarding/onboarding_view.dart';
+import '../../../features/profile/presentation/views/profile_view.dart';
 import '../../../features/splash/presentation/views/splash/splash_view.dart';
 import 'app_routes.dart';
 
 class AppRouter {
   AppRouter._();
 
-  static Route<dynamic> generateRoute(RouteSettings settings) {
+  static Route? generateRoute(RouteSettings settings) {
+    PageTransition transition<T extends Cubit<Object>>({
+      required Widget screen,
+      T? cubit,
+      Object? arguments,
+      PageTransitionType type = PageTransitionType.fade,
+      Duration duration = const Duration(milliseconds: 200),
+      Alignment alignment = Alignment.center,
+    }) {
+      final child = cubit != null
+          ? BlocProvider<T>(create: (context) => cubit, child: screen)
+          : screen;
+
+      return PageTransition(
+        child: child,
+        type: type,
+        duration: duration,
+        alignment: alignment,
+        settings: settings,
+      );
+    }
+
     switch (settings.name) {
       case Routes.splash:
-        return MaterialPageRoute(builder: (_) => const SplashView());
-
+        return transition(screen: const SplashView());
       case Routes.onboarding:
-        return MaterialPageRoute(builder: (_) => const OnboardingView());
-
+        return transition(screen: const OnboardingView());
       case Routes.login:
-        return MaterialPageRoute(builder: (_) => const LoginView());
-
+        return transition(screen: const LoginView());
       case Routes.register:
-        return MaterialPageRoute(builder: (_) => const RegisterView());
+        return transition(screen: const RegisterView());
+      case Routes.home:
+        return transition(screen: const LayoutView());
+      case Routes.layout:
+        return transition(screen: const LayoutView());
+      case Routes.profile:
+        return transition(screen: const ProfileView());
+
       default:
-        return MaterialPageRoute(builder: (_) => const SplashView());
+        return null;
     }
   }
 }
