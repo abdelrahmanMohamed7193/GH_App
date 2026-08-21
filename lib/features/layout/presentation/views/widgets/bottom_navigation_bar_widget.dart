@@ -32,9 +32,9 @@ class BottomNavigationBarWidget extends StatelessWidget {
               elevation: 0,
               showSelectedLabels: true,
               showUnselectedLabels: true,
-              selectedItemColor: AppColors.primary,
-              unselectedItemColor: AppColors.primary,
-              backgroundColor: AppColors.surface,
+              selectedItemColor: AppColors.success,
+              unselectedItemColor: AppColors.grey50,
+              backgroundColor: AppColors.primaryDark,
               selectedLabelStyle: TextStyle(
                 fontWeight: FontWeight.w600,
                 fontSize: 12.sp,
