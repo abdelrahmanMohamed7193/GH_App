@@ -1,20 +1,48 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import 'core/app_services/local_services/cache_helper.dart';
+import 'core/app_services/remote_services/service_locator.dart';
 import 'core/constants/app_colors.dart';
 import 'core/router/app_router.dart';
 import 'core/router/app_routes.dart';
+import 'core/utils/app_bloc_observer.dart';
 import 'features/layout/presentation/view_model/layout_cubit.dart';
+import 'lang/codegen_loader.g.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
     statusBarColor: Colors.transparent,
     statusBarIconBrightness: Brightness.dark,
   ));
-  runApp(const AqaratApp());
+  try {
+    await CacheHelper.init();
+  } catch (e) {
+    debugPrint("Error initializing CacheHelper: $e");
+  }
+  try {
+    await EasyLocalization.ensureInitialized();
+  } catch (e) {
+    debugPrint("Error initializing EasyLocalization: $e");
+  }
+  setup();
+  Bloc.observer = AppBlocObserver();
+
+
+  debugPrint("✅ App initialized, token will be checked in splash screen");
+  runApp(EasyLocalization(
+      startLocale: const Locale('ar', ""),
+      supportedLocales: const [Locale('ar', ""), Locale('en', "")],
+      path: 'lib/lang',
+      saveLocale: true,
+      fallbackLocale: const Locale('ar', ""),
+      useOnlyLangCode: true,
+      assetLoader: const CodegenLoader(),
+      child: const AqaratApp()));
 }
 
 class AqaratApp extends StatelessWidget {
@@ -66,3 +94,5 @@ class AqaratApp extends StatelessWidget {
     );
   }
 }
+
+

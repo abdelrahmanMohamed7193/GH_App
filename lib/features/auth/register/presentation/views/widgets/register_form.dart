@@ -14,14 +14,13 @@ class RegisterForm extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<RegisterCubit, RegisterState>(
       builder: (context, state) {
-        final cubit = context.read<RegisterCubit>();
-
+        final registerCubit = context.read<RegisterCubit>();
         return Form(
-          key: cubit.formKey,
+          key: registerCubit.formKey,
           child: Column(
             children: [
               CustomTextField(
-                controller: cubit.nameController,
+                controller: registerCubit.nameController,
                 hintText: 'الاسم الكامل',
                 labelText: 'الاسم',
                 prefixIcon: Icons.person_outline,
@@ -31,7 +30,7 @@ class RegisterForm extends StatelessWidget {
               ),
               SizedBox(height: 16.h),
               CustomTextField(
-                controller: cubit.emailController,
+                controller: registerCubit.emailController,
                 hintText: 'example@email.com',
                 labelText: 'البريد الإلكتروني',
                 prefixIcon: Icons.email_outlined,
@@ -41,7 +40,7 @@ class RegisterForm extends StatelessWidget {
               ),
               SizedBox(height: 16.h),
               CustomTextField(
-                controller: cubit.phoneController,
+                controller: registerCubit.phoneController,
                 hintText: '01XXXXXXXXX',
                 labelText: 'رقم الهاتف',
                 prefixIcon: Icons.phone_outlined,
@@ -51,35 +50,39 @@ class RegisterForm extends StatelessWidget {
               ),
               SizedBox(height: 16.h),
               CustomTextField(
-                controller: cubit.passwordController,
+                controller: registerCubit.passwordController,
                 hintText: '••••••••',
                 labelText: 'كلمة المرور',
                 prefixIcon: Icons.lock_outline,
-                suffixIcon: cubit.obscurePassword
+                suffixIcon: registerCubit.obscurePassword
                     ? Icons.visibility_off_outlined
                     : Icons.visibility_outlined,
-                onSuffixTap: cubit.togglePasswordVisibility,
-                obscureText: cubit.obscurePassword,
+                onSuffixTap: registerCubit.togglePasswordVisibility,
+                obscureText: registerCubit.obscurePassword,
                 textInputAction: TextInputAction.next,
                 validator: AppValidators.password,
               ),
               SizedBox(height: 16.h),
               CustomTextField(
-                controller: cubit.confirmPasswordController,
+                controller: registerCubit.confirmPasswordController,
                 hintText: '••••••••',
                 labelText: 'تأكيد كلمة المرور',
                 prefixIcon: Icons.lock_outline,
-                suffixIcon: cubit.obscureConfirmPassword
+                suffixIcon: registerCubit.obscureConfirmPassword
                     ? Icons.visibility_off_outlined
                     : Icons.visibility_outlined,
-                onSuffixTap: cubit.toggleConfirmPasswordVisibility,
-                obscureText: cubit.obscureConfirmPassword,
+                onSuffixTap: registerCubit.toggleConfirmPasswordVisibility,
+                obscureText: registerCubit.obscureConfirmPassword,
                 textInputAction: TextInputAction.done,
                 validator: (value) => AppValidators.confirmPassword(
                   value,
-                  cubit.passwordController.text,
+                  registerCubit.passwordController.text,
                 ),
-                onEditingComplete: () => cubit.register(),
+                onEditingComplete: () => registerCubit.register(
+                  name: registerCubit.nameController.text,
+                  email: registerCubit.emailController.text,
+                  password:  registerCubit.passwordController.text,
+                ),
               ),
             ],
           ),
