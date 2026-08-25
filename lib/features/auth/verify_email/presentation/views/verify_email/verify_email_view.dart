@@ -1,0 +1,113 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../../../../../../core/app_services/remote_services/service_locator.dart';
+import '../../../../../../core/constants/app_colors.dart';
+import '../../../../../../core/extensions/navigation_extension.dart';
+import '../../../../../../core/router/app_routes.dart';
+import '../../../../../../core/utils/toast.dart';
+import '../../../data/repos/verify_email_repos_imple.dart';
+import '../../view_model/verify_email_cubit.dart';
+import '../../view_model/verify_email_states.dart';
+import '../widgets/verify_email_button.dart';
+import '../widgets/verify_email_form.dart';
+import '../widgets/verify_email_header.dart';
+
+class VerifyEmailView extends StatefulWidget {
+  const VerifyEmailView({super.key});
+
+  @override
+  State<VerifyEmailView> createState() => _VerifyEmailViewState();
+}
+
+class _VerifyEmailViewState extends State<VerifyEmailView> {
+  String code = '';
+
+  @override
+  Widget build(BuildContext context) {
+    final email = ModalRoute.of(context)!.settings.arguments as String;
+
+    return BlocProvider(
+      create: (context) => VerifyEmailCubit(
+        getIt.get<VerifyEmailRepoImpl>(),
+      )..emailController.text = email,
+      child: BlocConsumer<VerifyEmailCubit, VerifyEmailState>(
+        listener: (context, state) {
+          if (state is VerifyEmailSuccess) {
+            Toast.showSuccessToast(
+              msg: "تم التحقق من الحساب بنجاح",
+              context: context,
+            );
+            context.pushNamedAndRemoveUntil(Routes.layout);
+          } else if (state is VerifyEmailError) {
+            Toast.showErrorToast(msg: state.message, context: context);
+          }
+        },
+        builder: (context, state) {
+          return Scaffold(
+            backgroundColor: AppColors.background,
+            body: SafeArea(
+              child: SingleChildScrollView(
+                padding: EdgeInsets.symmetric(horizontal: 24.w),
+                child: Column(
+                  children: [
+                    SizedBox(height: 40.h),
+                    const VerifyEmailHeader(),
+                    SizedBox(height: 16.h),
+                    Text(
+                      email,
+                      style: TextStyle(
+                        fontSize: 14.sp,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.primary,
+                        fontFamily: 'Cairo',
+                      ),
+                    ),
+                    SizedBox(height: 32.h),
+                    VerifyEmailForm(
+                      onCompleted: (value) {
+                        setState(() {
+                          code = value;
+                        });
+                      },
+                    ),
+                    SizedBox(height: 24.h),
+                    VerifyEmailButton(code: code),
+                    SizedBox(height: 24.h),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          'لم تتلقى الرمز؟ ',
+                          style: TextStyle(
+                            fontSize: 14.sp,
+                            color: AppColors.textSecondary,
+                            fontFamily: 'Cairo',
+                          ),
+                        ),
+                        GestureDetector(
+                          onTap: () => Navigator.pop(context),
+                          child: Text(
+                            'إعادة الإرسال',
+                            style: TextStyle(
+                              fontSize: 14.sp,
+                              color: AppColors.primary,
+                              fontWeight: FontWeight.w600,
+                              fontFamily: 'Cairo',
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: 32.h),
+                  ],
+                ),
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}

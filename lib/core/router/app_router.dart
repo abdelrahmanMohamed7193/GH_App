@@ -4,6 +4,7 @@ import 'package:page_transition/page_transition.dart';
 
 import '../../../features/auth/login/presentation/views/login/login_view.dart';
 import '../../../features/auth/register/presentation/views/register/register_view.dart';
+import '../../../features/auth/verify_email/presentation/views/verify_email/verify_email_view.dart';
 import '../../../features/layout/presentation/views/layout_view.dart';
 import '../../../features/onboarding/presentation/views/onboarding/onboarding_view.dart';
 import '../../../features/profile/presentation/views/profile_view.dart';
@@ -44,6 +45,8 @@ class AppRouter {
         return transition(screen: const LoginView());
       case Routes.register:
         return transition(screen: const RegisterView());
+      case Routes.verifyEmail:
+        return transition(screen: const VerifyEmailView());
       case Routes.home:
         return transition(screen: const LayoutView());
       case Routes.layout:

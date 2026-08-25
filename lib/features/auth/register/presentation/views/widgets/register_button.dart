@@ -19,7 +19,8 @@ class RegisterButton extends StatelessWidget {
         if(state is RegisterSuccess){
           Toast.showSuccessToast(msg: state.registerModel.message.toString(),
               context: context);
-          context.pushNamed(Routes.layout);
+          final email = context.read<RegisterCubit>().emailController.text;
+          context.pushNamed(Routes.verifyEmail, arguments: email);
         }
         else if(state is RegisterError){
           Toast.showErrorToast(msg: state.message.toString(),
