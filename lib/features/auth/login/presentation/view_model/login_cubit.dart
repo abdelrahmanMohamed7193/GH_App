@@ -1,10 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../../core/app_services/local_services/cache_helper.dart';
+import '../../../../../core/app_services/local_services/cache_token.dart';
+import '../../data/repos/login_repos.dart';
 import 'login_states.dart';
 
 class LoginCubit extends Cubit<LoginState> {
-  LoginCubit() : super(LoginInitial());
+  LoginCubit(this.loginRepo) : super(LoginInitial());
+
+  final LoginRepo loginRepo;
+
+  static LoginCubit get(BuildContext context) => BlocProvider.of(context);
 
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
   final TextEditingController emailController = TextEditingController();
@@ -20,8 +27,30 @@ class LoginCubit extends Cubit<LoginState> {
     if (!formKey.currentState!.validate()) return;
 
     emit(LoginLoading());
-    await Future.delayed(const Duration(seconds: 2));
-    emit(LoginSuccess());
+    final result = await loginRepo.login(
+      email: emailController.text.trim(),
+      password: passwordController.text,
+    );
+    result.fold(
+      (failure) {
+        emit(LoginError(failure.errMessage));
+      },
+      (data) async {
+        emit(LoginSuccess(data));
+        if (data.token != null) {
+          await CacheTokenManger.saveUserToken(data.token!);
+        }
+        if (data.userId != null) {
+          await CacheHelper.saveData(key: "userId", value: data.userId!);
+        }
+        if (data.email != null) {
+          await CacheHelper.saveData(key: "userEmail", value: data.email!);
+        }
+        if (data.fullName != null) {
+          await CacheHelper.saveData(key: "userName", value: data.fullName!);
+        }
+      },
+    );
   }
 
   @override

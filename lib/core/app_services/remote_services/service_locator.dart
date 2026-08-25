@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
 
+import '../../../features/auth/login/data/repos/login_repos_imple.dart';
 import '../../../features/auth/register/data/repos/register_repos_imple.dart';
 import '../../../features/auth/verify_email/data/repos/verify_email_repos_imple.dart';
 import 'api_service.dart';
@@ -14,5 +15,8 @@ void setup() {
   );
   getIt.registerSingleton<VerifyEmailRepoImpl>(
     VerifyEmailRepoImpl(getIt.get<ApiService>()),
+  );
+  getIt.registerSingleton<LoginRepoImpl>(
+    LoginRepoImpl(getIt.get<ApiService>()),
   );
 }

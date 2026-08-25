@@ -42,7 +42,7 @@ class LoginForm extends StatelessWidget {
                 onSuffixTap: cubit.togglePasswordVisibility,
                 obscureText: cubit.obscurePassword,
                 textInputAction: TextInputAction.done,
-                validator: AppValidators.password,
+                validator: AppValidators.loginPassword,
                 onEditingComplete: () => cubit.login(),
               ),
               Align(

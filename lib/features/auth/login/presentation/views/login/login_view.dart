@@ -2,9 +2,11 @@ import 'package:aqarat/core/extensions/navigation_extension.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:page_transition/page_transition.dart';
+import '../../../../../../core/app_services/remote_services/service_locator.dart';
 import '../../../../../../core/constants/app_colors.dart';
 import '../../../../../../core/router/app_routes.dart';
+import '../../../../../../core/utils/toast.dart';
+import '../../../data/repos/login_repos_imple.dart';
 import '../../view_model/login_cubit.dart';
 import '../../view_model/login_states.dart';
 import '../widgets/login_button.dart';
@@ -17,24 +19,17 @@ class LoginView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => LoginCubit(),
+      create: (context) => LoginCubit(getIt.get<LoginRepoImpl>()),
       child: BlocListener<LoginCubit, LoginState>(
         listener: (context, state) {
           if (state is LoginSuccess) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text('تم تسجيل الدخول بنجاح'),
-                backgroundColor: AppColors.success,
-              ),
+            Toast.showSuccessToast(
+              msg: 'تم تسجيل الدخول بنجاح',
+              context: context,
             );
-            context.pushNamed(Routes.layout);
+            context.pushNamedAndRemoveUntil(Routes.layout);
           } else if (state is LoginError) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(state.message),
-                backgroundColor: AppColors.error,
-              ),
-            );
+            Toast.showErrorToast(msg: state.message, context: context);
           }
         },
         child: Scaffold(

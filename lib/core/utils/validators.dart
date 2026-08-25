@@ -34,6 +34,13 @@ class AppValidators {
     return null;
   }
 
+  static String? loginPassword(String? value) {
+    if (value == null || value.isEmpty) {
+      return 'كلمة المرور مطلوبة';
+    }
+    return null;
+  }
+
   static String? required(String? value, [String? fieldName]) {
     if (value == null || value.trim().isEmpty) {
       return '${fieldName ?? 'هذا الحقل'} مطلوب';
