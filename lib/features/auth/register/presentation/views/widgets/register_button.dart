@@ -9,9 +9,17 @@ import '../../../../../../core/widgets/loading_widget.dart';
 import '../../view_model/register_cubit.dart';
 import '../../view_model/register_states.dart';
 
-class RegisterButton extends StatelessWidget {
+class RegisterButton extends StatefulWidget {
   const RegisterButton({super.key, required this.formKey});
   final GlobalKey<FormState> formKey;
+
+  @override
+  State<RegisterButton> createState() => _RegisterButtonState();
+}
+
+class _RegisterButtonState extends State<RegisterButton> {
+  String _savedEmail = '';
+
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<RegisterCubit , RegisterState>(
@@ -19,8 +27,7 @@ class RegisterButton extends StatelessWidget {
         if(state is RegisterSuccess){
           Toast.showSuccessToast(msg: state.registerModel.message.toString(),
               context: context);
-          final email = context.read<RegisterCubit>().emailController.text;
-          context.pushNamed(Routes.verifyEmail, arguments: email);
+          context.pushNamed(Routes.verifyEmail, arguments: _savedEmail);
         }
         else if(state is RegisterError){
           Toast.showErrorToast(msg: state.message.toString(),
@@ -37,15 +44,13 @@ class RegisterButton extends StatelessWidget {
             return  CustomButton(
               text: "انشاء حساب",
               onPressed: (){
-                if (formKey.currentState!.validate()) {
+                if (widget.formKey.currentState!.validate()) {
+                    _savedEmail = registerCubit.emailController.text;
                     registerCubit.register(
                       name: registerCubit.nameController.text,
                       email: registerCubit.emailController.text,
                       password:  registerCubit.passwordController.text,
-
-
                     );
-
                 }
               },
             );
