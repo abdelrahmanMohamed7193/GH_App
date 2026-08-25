@@ -77,6 +77,8 @@ class ApiService {
   }) async {
     if (isMultipart) {
       _dio.options.headers["Content-Type"] = "multipart/form-data";
+    } else {
+      _dio.options.headers.remove("Content-Type");
     }
     return await _dio.post(endPoint, data: data, queryParameters: query);
   }

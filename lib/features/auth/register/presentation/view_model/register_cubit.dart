@@ -1,4 +1,3 @@
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -54,12 +53,12 @@ class RegisterCubit extends Cubit<RegisterState> {
 
   }) async {
     emit(RegisterLoading());
-    FormData formData = FormData.fromMap({
+    final data = {
       "fullName": name,
       "email": email,
       "password": password,
-    });
-    final result = await registerRepo!.register(data: formData);
+    };
+    final result = await registerRepo!.register(data: data);
     return result.fold(
       (failure) {
         emit(RegisterError(failure.errMessage));
