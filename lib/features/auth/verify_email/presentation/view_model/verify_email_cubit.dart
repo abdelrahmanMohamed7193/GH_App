@@ -46,4 +46,17 @@ class VerifyEmailCubit extends Cubit<VerifyEmailState> {
       },
     );
   }
+
+  Future<void> resendCode({required String email}) async {
+    emit(ResendCodeLoading());
+    final result = await verifyEmailRepo.resendCode(email: email);
+    result.fold(
+      (failure) {
+        emit(ResendCodeError(failure.errMessage));
+      },
+      (message) {
+        emit(ResendCodeSuccess(message));
+      },
+    );
+  }
 }

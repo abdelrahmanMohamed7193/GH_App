@@ -7,4 +7,6 @@ abstract class VerifyEmailRepo {
     required String email,
     required String code,
   });
+
+  Future<Either<Failure, String>> resendCode({required String email});
 }

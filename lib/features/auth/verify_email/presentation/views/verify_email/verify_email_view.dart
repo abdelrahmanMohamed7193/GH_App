@@ -42,6 +42,10 @@ class _VerifyEmailViewState extends State<VerifyEmailView> {
             context.pushNamedAndRemoveUntil(Routes.layout);
           } else if (state is VerifyEmailError) {
             Toast.showErrorToast(msg: state.message, context: context);
+          } else if (state is ResendCodeSuccess) {
+            Toast.showSuccessToast(msg: state.message, context: context);
+          } else if (state is ResendCodeError) {
+            Toast.showErrorToast(msg: state.message, context: context);
           }
         },
         builder: (context, state) {
@@ -52,7 +56,19 @@ class _VerifyEmailViewState extends State<VerifyEmailView> {
                 padding: EdgeInsets.symmetric(horizontal: 24.w),
                 child: Column(
                   children: [
-                    SizedBox(height: 40.h),
+                    SizedBox(height: 16.h),
+                    Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: IconButton(
+                        onPressed: () => Navigator.pop(context),
+                        icon: Icon(
+                          Icons.arrow_back_ios_new,
+                          color: AppColors.textPrimary,
+                          size: 20.sp,
+                        ),
+                      ),
+                    ),
+                    SizedBox(height: 8.h),
                     const VerifyEmailHeader(),
                     SizedBox(height: 16.h),
                     Text(
@@ -87,7 +103,9 @@ class _VerifyEmailViewState extends State<VerifyEmailView> {
                           ),
                         ),
                         GestureDetector(
-                          onTap: () => Navigator.pop(context),
+                          onTap: () {
+                            context.read<VerifyEmailCubit>().resendCode(email: email);
+                          },
                           child: Text(
                             'إعادة الإرسال',
                             style: TextStyle(

@@ -26,25 +26,11 @@ class _RegisterViewState extends State<RegisterView> {
       create: (context) =>
       RegisterCubit(getIt.get<RegisterRepoImpl>()),
       child: BlocListener<RegisterCubit, RegisterState>(
-        listener: (context, state) {
-          // if (state is RegisterSuccess) {
-          //   ScaffoldMessenger.of(context).showSnackBar(
-          //     const SnackBar(
-          //       content: Text('تم إنشاء الحساب بنجاح'),
-          //       backgroundColor: AppColors.success,
-          //     ),
-          //   );
-          //   Navigator.pushReplacementNamed(context, '/login');
-          // } else if (state is RegisterError) {
-          //   ScaffoldMessenger.of(context).showSnackBar(
-          //     SnackBar(
-          //       content: Text(state.message),
-          //       backgroundColor: AppColors.error,
-          //     ),
-          //   );
-          // }
-        },
+        listener: (context, state) {},
         child: Scaffold(
+          appBar: AppBar(
+            backgroundColor: AppColors.background,
+          ),
           backgroundColor: AppColors.background,
           body: SafeArea(
             child: SingleChildScrollView(
@@ -53,7 +39,7 @@ class _RegisterViewState extends State<RegisterView> {
                 key: _formKey,
                 child: Column(
                   children: [
-                    SizedBox(height: 40.h),
+                    SizedBox(height: 8.h),
                     const RegisterHeader(),
                     SizedBox(height: 32.h),
                     const RegisterForm(),

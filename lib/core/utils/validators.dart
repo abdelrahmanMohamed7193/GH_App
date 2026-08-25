@@ -16,6 +16,21 @@ class AppValidators {
     if (value == null || value.isEmpty) {
       return 'كلمة المرور مطلوبة';
     }
+    if (value.length < 8) {
+      return 'كلمة المرور يجب أن تكون 8 أحرف على الأقل';
+    }
+    if (!RegExp(r'[A-Z]').hasMatch(value)) {
+      return 'كلمة المرور يجب أن تحتوي على حرف كبير واحد على الأقل';
+    }
+    if (!RegExp(r'[a-z]').hasMatch(value)) {
+      return 'كلمة المرور يجب أن تحتوي على حرف صغير واحد على الأقل';
+    }
+    if (!RegExp(r'[0-9]').hasMatch(value)) {
+      return 'كلمة المرور يجب أن تحتوي على رقم واحد على الأقل';
+    }
+    if (!RegExp(r'[!@#$%^&*(),.?":{}|<>]').hasMatch(value)) {
+      return 'كلمة المرور يجب أن تحتوي على رمز خاص واحد على الأقل';
+    }
     return null;
   }
 

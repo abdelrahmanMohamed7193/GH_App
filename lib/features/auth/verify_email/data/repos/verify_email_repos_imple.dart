@@ -29,4 +29,18 @@ class VerifyEmailRepoImpl implements VerifyEmailRepo {
       return left(handleError(e));
     }
   }
+
+  @override
+  Future<Either<Failure, String>> resendCode({required String email}) async {
+    try {
+      final response = await apiService!.postData(
+        endPoint: EndPoints.resendCode,
+        data: {"email": email},
+      );
+      final message = response.data["message"] ?? "تم إعادة إرسال الرمز";
+      return right(message);
+    } catch (e) {
+      return left(handleError(e));
+    }
+  }
 }

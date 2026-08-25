@@ -15,3 +15,15 @@ class VerifyEmailError extends VerifyEmailState {
   final String message;
   VerifyEmailError(this.message);
 }
+
+class ResendCodeLoading extends VerifyEmailState {}
+
+class ResendCodeSuccess extends VerifyEmailState {
+  final String message;
+  ResendCodeSuccess(this.message);
+}
+
+class ResendCodeError extends VerifyEmailState {
+  final String message;
+  ResendCodeError(this.message);
+}
