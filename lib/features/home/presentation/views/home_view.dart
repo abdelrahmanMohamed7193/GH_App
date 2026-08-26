@@ -1,12 +1,12 @@
-import 'package:aqarat/features/layout/presentation/views/widgets/categories_section_widget.dart';
-import 'package:aqarat/features/layout/presentation/views/widgets/home_search_bar_widget.dart';
-import 'package:aqarat/features/layout/presentation/views/widgets/popular_homes_section_widget.dart';
-import 'package:aqarat/features/layout/presentation/views/widgets/sell_rent_banner_widget.dart';
+import 'package:aqarat/features/home/presentation/views/widgets/categories_section_widget.dart';
+import 'package:aqarat/features/home/presentation/views/widgets/home_search_bar_widget.dart';
+import 'package:aqarat/features/home/presentation/views/widgets/popular_homes_section_widget.dart';
+import 'package:aqarat/features/home/presentation/views/widgets/sell_rent_banner_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-class HomeViewNew extends StatelessWidget {
-  const HomeViewNew({super.key});
+class HomeView extends StatelessWidget {
+  const HomeView({super.key});
 
   @override
   Widget build(BuildContext context) {

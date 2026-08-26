@@ -4,6 +4,7 @@ import 'package:get_it/get_it.dart';
 import '../../../features/auth/login/data/repos/login_repos_imple.dart';
 import '../../../features/auth/register/data/repos/register_repos_imple.dart';
 import '../../../features/auth/verify_email/data/repos/verify_email_repos_imple.dart';
+import '../../../features/home/data/repos/home_repos_imple.dart';
 import 'api_service.dart';
 
 final getIt = GetIt.instance;
@@ -18,5 +19,8 @@ void setup() {
   );
   getIt.registerSingleton<LoginRepoImpl>(
     LoginRepoImpl(getIt.get<ApiService>()),
+  );
+  getIt.registerSingleton<HomeRepoImpl>(
+    HomeRepoImpl(getIt.get<ApiService>()),
   );
 }
