@@ -37,6 +37,9 @@ class HomeView extends StatelessWidget {
                 arguments: property,
               );
             },
+            onSeeAllTap: () {
+              context.pushNamed(Routes.popularHomes);
+            },
           ),
           SizedBox(height: 24.h),
 

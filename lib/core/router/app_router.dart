@@ -1,4 +1,5 @@
 import 'package:aqarat/features/popular_home_details/presentation/views/popular_home_details_view.dart';
+import 'package:aqarat/features/popular_homes/presentation/views/popular_homes_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:page_transition/page_transition.dart';
@@ -57,6 +58,11 @@ class AppRouter {
       case Routes.popularHomeDetails:
         return transition(
           screen: const PopularHomeDetailsView(),
+          type: PageTransitionType.rightToLeft,
+        );
+      case Routes.popularHomes:
+        return transition(
+          screen: const PopularHomesView(),
           type: PageTransitionType.rightToLeft,
         );
       default:

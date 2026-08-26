@@ -48,6 +48,10 @@ class AppColors {
   static const Color scaffoldBackground = Color(0xFFF5F7FA);
   static const Color shadow = Color(0x140F2640);
 
+  static const Color specBed = Color(0xFF8C7355);
+  static const Color specBath = Color(0xFF64748B);
+  static const Color specArea = Color(0xFF5A738E);
+
   static const LinearGradient primaryGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
