@@ -11,4 +11,6 @@ class Routes {
   static const String profile = '/profile';
   static const String popularHomeDetails = '/popularHomeDetails';
   static const String popularHomes = '/popularHomes';
+  static const String categories = '/categories';
+  static const String categoryProperties = '/categoryProperties';
 }

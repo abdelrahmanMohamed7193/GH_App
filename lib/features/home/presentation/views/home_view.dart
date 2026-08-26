@@ -1,6 +1,7 @@
 import 'package:aqarat/core/extensions/navigation_extension.dart';
 import 'package:aqarat/core/router/app_routes.dart';
 import 'package:aqarat/features/home/presentation/views/widgets/categories_section_widget.dart';
+import 'package:aqarat/features/home/presentation/views/widgets/home_banner_slider.dart';
 import 'package:aqarat/features/home/presentation/views/widgets/home_search_bar_widget.dart';
 import 'package:aqarat/features/home/presentation/views/widgets/popular_homes_section_widget.dart';
 import 'package:aqarat/features/home/presentation/views/widgets/sell_rent_banner_widget.dart';
@@ -18,18 +19,32 @@ class HomeView extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // 1. Search Bar Section (Search input & Filter button)
+          // 1. Banner Slider
+          const HomeBannerSlider(),
+          SizedBox(height: 20.h),
+
+          // 2. Search Bar Section
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w),
             child: const HomeSearchBarWidget(),
           ),
           SizedBox(height: 22.h),
 
-          // 2. Categories Section (Horizontal list with 2.5 cards peeking & Auto-Scroll)
-          const CategoriesSectionWidget(),
+          // 3. Categories Section
+          CategoriesSectionWidget(
+            onSeeAllTap: () {
+              context.pushNamed(Routes.categories);
+            },
+            onCategoryTap: (category) {
+              context.pushNamed(
+                Routes.categoryProperties,
+                arguments: category,
+              );
+            },
+          ),
           SizedBox(height: 24.h),
 
-          // 3. Popular Homes Section (Header + Cards with Badges & Specs)
+          // 4. Popular Homes Section
           PopularHomesSectionWidget(
             onPropertyTap: (property) {
               context.pushNamed(
@@ -43,7 +58,7 @@ class HomeView extends StatelessWidget {
           ),
           SizedBox(height: 24.h),
 
-          // 4. Sell/Rent CTA Banner
+          // 5. Sell/Rent CTA Banner
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 16.w),
             child: const SellRentBannerWidget(),

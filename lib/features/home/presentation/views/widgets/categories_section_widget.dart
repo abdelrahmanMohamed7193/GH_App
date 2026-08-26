@@ -8,11 +8,13 @@ import 'package:shimmer/shimmer.dart';
 class CategoriesSectionWidget extends StatelessWidget {
   final List<CategoryModel>? categories;
   final ValueChanged<CategoryModel>? onCategoryTap;
+  final VoidCallback? onSeeAllTap;
 
   const CategoriesSectionWidget({
     super.key,
     this.categories,
     this.onCategoryTap,
+    this.onSeeAllTap,
   });
 
   static final List<CategoryModel> defaultCategories = [
@@ -59,19 +61,58 @@ class CategoriesSectionWidget extends StatelessWidget {
         ? categories!
         : defaultCategories;
 
-    return SizedBox(
-      height: 168.h,
-      child: ListView.separated(
-        scrollDirection: Axis.horizontal,
-        physics: const BouncingScrollPhysics(),
-        padding: EdgeInsets.symmetric(horizontal: 16.w),
-        itemCount: list.length,
-        separatorBuilder: (_, _) => SizedBox(width: 12.w),
-        itemBuilder: (context, index) {
-          final category = list[index];
-          return _buildCategoryCard(context, category);
-        },
-      ),
+    return Column(
+      children: [
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: 16.w),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Text(
+                'Categories',
+                style: TextStyle(
+                  fontSize: 18.sp,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.textPrimary,
+                  fontFamily: 'Cairo',
+                ),
+              ),
+              InkWell(
+                onTap: onSeeAllTap ?? () {},
+                borderRadius: BorderRadius.circular(8.r),
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 2.h),
+                  child: Text(
+                    'See all',
+                    style: TextStyle(
+                      fontSize: 13.sp,
+                      fontWeight: FontWeight.w500,
+                      color: AppColors.textSecondary,
+                      fontFamily: 'Cairo',
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+        SizedBox(height: 12.h),
+        SizedBox(
+          height: 168.h,
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            physics: const BouncingScrollPhysics(),
+            padding: EdgeInsets.symmetric(horizontal: 16.w),
+            itemCount: list.length,
+            separatorBuilder: (_, _) => SizedBox(width: 12.w),
+            itemBuilder: (context, index) {
+              final category = list[index];
+              return _buildCategoryCard(context, category);
+            },
+          ),
+        ),
+      ],
     );
   }
 
@@ -83,7 +124,6 @@ class CategoriesSectionWidget extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            // Image with centered translucent icon box
             Container(
               width: 125.w,
               height: 110.h,
@@ -102,7 +142,6 @@ class CategoriesSectionWidget extends StatelessWidget {
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
-                    // Category Image
                     if (category.imagePath != null &&
                         category.imagePath!.startsWith('http'))
                       CachedNetworkImage(
@@ -131,8 +170,6 @@ class CategoriesSectionWidget extends StatelessWidget {
                           size: 32.sp,
                         ),
                       ),
-
-                    // Soft dark gradient overlay for better icon contrast
                     Container(
                       decoration: BoxDecoration(
                         gradient: LinearGradient(
@@ -145,8 +182,6 @@ class CategoriesSectionWidget extends StatelessWidget {
                         ),
                       ),
                     ),
-
-                    // Centered semi-transparent icon box
                     Center(
                       child: Container(
                         padding: EdgeInsets.all(8.w),
@@ -170,8 +205,6 @@ class CategoriesSectionWidget extends StatelessWidget {
               ),
             ),
             SizedBox(height: 8.h),
-
-            // Category Title
             Text(
               category.title,
               textAlign: TextAlign.center,
