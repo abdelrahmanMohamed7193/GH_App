@@ -1,3 +1,5 @@
+import 'package:aqarat/core/extensions/navigation_extension.dart';
+import 'package:aqarat/core/router/app_routes.dart';
 import 'package:aqarat/features/home/presentation/views/widgets/categories_section_widget.dart';
 import 'package:aqarat/features/home/presentation/views/widgets/home_search_bar_widget.dart';
 import 'package:aqarat/features/home/presentation/views/widgets/popular_homes_section_widget.dart';
@@ -28,7 +30,14 @@ class HomeView extends StatelessWidget {
           SizedBox(height: 24.h),
 
           // 3. Popular Homes Section (Header + Cards with Badges & Specs)
-          const PopularHomesSectionWidget(),
+          PopularHomesSectionWidget(
+            onPropertyTap: (property) {
+              context.pushNamed(
+                Routes.popularHomeDetails,
+                arguments: property,
+              );
+            },
+          ),
           SizedBox(height: 24.h),
 
           // 4. Sell/Rent CTA Banner

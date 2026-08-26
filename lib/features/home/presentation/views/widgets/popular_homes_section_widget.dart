@@ -67,7 +67,6 @@ class PopularHomesSectionWidget extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Section Header (Title & See all)
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 16.w),
           child: Row(
@@ -103,8 +102,6 @@ class PopularHomesSectionWidget extends StatelessWidget {
           ),
         ),
         SizedBox(height: 14.h),
-
-        // Horizontal List of Property Cards
         SizedBox(
           height: 275.h,
           child: ListView.separated(
@@ -115,17 +112,34 @@ class PopularHomesSectionWidget extends StatelessWidget {
             separatorBuilder: (_, _) => SizedBox(width: 14.w),
             itemBuilder: (context, index) {
               final property = list[index];
-              return _buildPropertyCard(context, property);
+              return _PropertyCard(
+                property: property,
+                onTap: () => onPropertyTap?.call(property),
+                onFavoriteTap: () => onFavoriteTap?.call(property),
+              );
             },
           ),
         ),
       ],
     );
   }
+}
 
-  Widget _buildPropertyCard(BuildContext context, PropertyModel property) {
+class _PropertyCard extends StatelessWidget {
+  final PropertyModel property;
+  final VoidCallback onTap;
+  final VoidCallback onFavoriteTap;
+
+  const _PropertyCard({
+    required this.property,
+    required this.onTap,
+    required this.onFavoriteTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () => onPropertyTap?.call(property),
+      onTap: onTap,
       child: Container(
         width: 275.w,
         height: 275.h,
@@ -144,17 +158,16 @@ class PopularHomesSectionWidget extends StatelessWidget {
           child: Stack(
             fit: StackFit.expand,
             children: [
-              // Background Image
               if (property.imagePath.startsWith('http'))
                 CachedNetworkImage(
                   imageUrl: property.imagePath,
                   fit: BoxFit.cover,
-                  placeholder: (context, url) => Shimmer.fromColors(
+                  placeholder: (_, _) => Shimmer.fromColors(
                     baseColor: Colors.grey.shade300,
                     highlightColor: Colors.grey.shade100,
                     child: Container(color: Colors.white),
                   ),
-                  errorWidget: (context, url, error) => Container(
+                  errorWidget: (_, _, _) => Container(
                     color: AppColors.primarySoft,
                     child: Center(
                       child: Icon(
@@ -176,8 +189,6 @@ class PopularHomesSectionWidget extends StatelessWidget {
                     ),
                   ),
                 ),
-
-              // Soft Gradient Overlay
               Container(
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
@@ -192,8 +203,6 @@ class PopularHomesSectionWidget extends StatelessWidget {
                   ),
                 ),
               ),
-
-              // Top Row: Status Badge & Favorite Button
               Positioned(
                 top: 12.h,
                 left: 12.w,
@@ -201,7 +210,6 @@ class PopularHomesSectionWidget extends StatelessWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    // Floating Status Badge ("* For Buy")
                     Container(
                       padding: EdgeInsets.symmetric(
                         horizontal: 12.w,
@@ -210,12 +218,6 @@ class PopularHomesSectionWidget extends StatelessWidget {
                       decoration: BoxDecoration(
                         color: Colors.white.withValues(alpha: 0.9),
                         borderRadius: BorderRadius.circular(20.r),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.05),
-                            blurRadius: 4,
-                          ),
-                        ],
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
@@ -240,21 +242,13 @@ class PopularHomesSectionWidget extends StatelessWidget {
                         ],
                       ),
                     ),
-
-                    // Heart Favorite Button
                     GestureDetector(
-                      onTap: () => onFavoriteTap?.call(property),
+                      onTap: onFavoriteTap,
                       child: Container(
                         padding: EdgeInsets.all(7.w),
                         decoration: BoxDecoration(
                           color: Colors.white.withValues(alpha: 0.92),
                           shape: BoxShape.circle,
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withValues(alpha: 0.08),
-                              blurRadius: 6,
-                            ),
-                          ],
                         ),
                         child: Icon(
                           property.isFavorite
@@ -270,8 +264,6 @@ class PopularHomesSectionWidget extends StatelessWidget {
                   ],
                 ),
               ),
-
-              // Middle-Left Overlay Tags (Price & Location)
               Positioned(
                 left: 12.w,
                 bottom: 60.h,
@@ -279,7 +271,6 @@ class PopularHomesSectionWidget extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    // Price Tag
                     Container(
                       padding: EdgeInsets.symmetric(
                         horizontal: 12.w,
@@ -288,12 +279,6 @@ class PopularHomesSectionWidget extends StatelessWidget {
                       decoration: BoxDecoration(
                         color: Colors.white.withValues(alpha: 0.92),
                         borderRadius: BorderRadius.circular(16.r),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.06),
-                            blurRadius: 4,
-                          ),
-                        ],
                       ),
                       child: Text(
                         property.price,
@@ -306,8 +291,6 @@ class PopularHomesSectionWidget extends StatelessWidget {
                       ),
                     ),
                     SizedBox(height: 6.h),
-
-                    // Location Tag
                     Container(
                       padding: EdgeInsets.symmetric(
                         horizontal: 10.w,
@@ -316,12 +299,6 @@ class PopularHomesSectionWidget extends StatelessWidget {
                       decoration: BoxDecoration(
                         color: Colors.white.withValues(alpha: 0.92),
                         borderRadius: BorderRadius.circular(16.r),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.06),
-                            blurRadius: 4,
-                          ),
-                        ],
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
@@ -347,8 +324,6 @@ class PopularHomesSectionWidget extends StatelessWidget {
                   ],
                 ),
               ),
-
-              // Bottom Specs Bar (Beds, Bath, Sqm)
               Positioned(
                 left: 12.w,
                 right: 12.w,
@@ -361,18 +336,10 @@ class PopularHomesSectionWidget extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(14.r),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.1),
-                        blurRadius: 8,
-                        offset: const Offset(0, 3),
-                      ),
-                    ],
                   ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [
-                      // Beds
                       Row(
                         children: [
                           Icon(
@@ -392,14 +359,11 @@ class PopularHomesSectionWidget extends StatelessWidget {
                           ),
                         ],
                       ),
-
                       Container(
                         height: 12.h,
                         width: 1,
                         color: Colors.grey.shade300,
                       ),
-
-                      // Baths
                       Row(
                         children: [
                           Icon(
@@ -419,14 +383,11 @@ class PopularHomesSectionWidget extends StatelessWidget {
                           ),
                         ],
                       ),
-
                       Container(
                         height: 12.h,
                         width: 1,
                         color: Colors.grey.shade300,
                       ),
-
-                      // Sqm Area
                       Row(
                         children: [
                           Icon(
