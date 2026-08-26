@@ -15,10 +15,12 @@ import 'lang/codegen_loader.g.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
-    statusBarColor: Colors.transparent,
-    statusBarIconBrightness: Brightness.dark,
-  ));
+  SystemChrome.setSystemUIOverlayStyle(
+    const SystemUiOverlayStyle(
+      statusBarColor: Colors.transparent,
+      statusBarIconBrightness: Brightness.dark,
+    ),
+  );
   try {
     await CacheHelper.init();
   } catch (e) {
@@ -32,9 +34,9 @@ Future<void> main() async {
   setup();
   Bloc.observer = AppBlocObserver();
 
-
   debugPrint("✅ App initialized, token will be checked in splash screen");
-  runApp(EasyLocalization(
+  runApp(
+    EasyLocalization(
       startLocale: const Locale('ar', ""),
       supportedLocales: const [Locale('ar', ""), Locale('en', "")],
       path: 'lib/lang',
@@ -42,7 +44,9 @@ Future<void> main() async {
       fallbackLocale: const Locale('ar', ""),
       useOnlyLangCode: true,
       assetLoader: const CodegenLoader(),
-      child: const AqaratApp()));
+      child: const AqaratApp(),
+    ),
+  );
 }
 
 class AqaratApp extends StatelessWidget {
@@ -55,9 +59,9 @@ class AqaratApp extends StatelessWidget {
       minTextAdapt: true,
       builder: (context, child) {
         return MultiBlocProvider(
-            providers: [
+          providers: [
             // BlocProvider(create: (context) => LanguageCubit()),
-        BlocProvider(create: (context) => LayoutCubit()),
+            BlocProvider(create: (context) => LayoutCubit()),
           ],
           child: MaterialApp(
             title: 'عقارات',
@@ -86,7 +90,8 @@ class AqaratApp extends StatelessWidget {
                 systemOverlayStyle: SystemUiOverlayStyle.dark,
               ),
             ),
-            initialRoute: Routes.splash,
+            // initialRoute: Routes.splash,
+            initialRoute: Routes.home,
             onGenerateRoute: AppRouter.generateRoute,
           ),
         );
@@ -94,5 +99,3 @@ class AqaratApp extends StatelessWidget {
     );
   }
 }
-
-

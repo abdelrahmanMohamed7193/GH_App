@@ -1,0 +1,34 @@
+# Project Overview
+Aqarat is a Flutter real-estate application built with Clean Architecture (Feature-First) and BLoC pattern.
+
+## Tech Stack
+- Framework: Flutter (Dart)
+- State Management: flutter_bloc (Cubit)
+- Layout Responsiveness: flutter_screenutil
+- Dependency Injection: getIt
+- Functional Programming: dartz (Either<Failure, T>)
+
+## Architecture
+Features live under `lib/features/<feature_name>/`:
+- `data/`: models, repos (abstract & implementation).
+- `presentation/`: view_model (cubits & states), views/screens, views/widgets.
+Shared logic lives under `lib/core/` (services, constants, theme, router, utils, widgets).
+
+## Conventions
+- UI Dimensions: Use `flutter_screenutil` extensions (`.w`, `.h`, `.sp`, `EdgeInsets.symmetric(...)`).
+- Styling: Always use `AppColors` from `lib/core/constants/app_colors.dart` and `AppTextStyles` from `lib/core/theme/app_text_styles.dart`.
+- Navigation: Use navigation extension methods (`context.pushNamed(...)`) and routes defined in `Routes` (`lib/core/router/app_routes.dart`).
+- Modular UI: Keep screen files clean; break UI down into small single-responsibility `StatelessWidget` files under `presentation/views/widgets/`.
+
+## Do
+- Follow existing code patterns and naming conventions in the codebase.
+- Use `const` constructors wherever possible.
+- Inject dependencies using `getIt`.
+- Pass dynamic data to UI widgets using parameters/models to keep them ready for API binding.
+
+## Don't
+- Don't add new packages without asking first.
+- Don't use `setState` — use BLoC/Cubit only.
+- Don't use `print()` — use logger/utilities if logging is needed.
+- Don't write monolithic screens; compose screens from small widgets.
+- Don't alter existing `core/` files or routes unless explicitly instructed.
