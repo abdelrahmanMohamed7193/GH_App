@@ -2,6 +2,8 @@ import 'package:aqarat/core/constants/app_colors.dart';
 import 'package:aqarat/core/constants/app_properties.dart';
 import 'package:aqarat/core/widgets/property_horizontal_card.dart';
 import 'package:aqarat/features/layout/data/models/property_model.dart';
+import 'package:aqarat/lang/lang_keys.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -10,6 +12,7 @@ class PopularHomesSectionWidget extends StatelessWidget {
   final ValueChanged<PropertyModel>? onPropertyTap;
   final ValueChanged<PropertyModel>? onFavoriteTap;
   final VoidCallback? onSeeAllTap;
+  final bool isExpanded;
 
   const PopularHomesSectionWidget({
     super.key,
@@ -17,6 +20,7 @@ class PopularHomesSectionWidget extends StatelessWidget {
     this.onPropertyTap,
     this.onFavoriteTap,
     this.onSeeAllTap,
+    this.isExpanded = true,
   });
 
   @override
@@ -29,15 +33,15 @@ class PopularHomesSectionWidget extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: EdgeInsets.symmetric(horizontal: 16.w),
+          padding: EdgeInsetsDirectional.symmetric(horizontal: 16.w),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Text(
-                'Popular Homes',
+                LangKeys.popularHomes.tr(),
                 style: TextStyle(
-                  fontSize: 18.sp,
+                  fontSize: 16.sp,
                   fontWeight: FontWeight.bold,
                   color: AppColors.textPrimary,
                   fontFamily: 'Cairo',
@@ -47,9 +51,12 @@ class PopularHomesSectionWidget extends StatelessWidget {
                 onTap: onSeeAllTap ?? () {},
                 borderRadius: BorderRadius.circular(8.r),
                 child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 2.h),
+                  padding: EdgeInsetsDirectional.symmetric(
+                    horizontal: 4.w,
+                    vertical: 2.h,
+                  ),
                   child: Text(
-                    'See all',
+                    LangKeys.seeAll.tr(),
                     style: TextStyle(
                       fontSize: 13.sp,
                       fontWeight: FontWeight.w500,
@@ -62,25 +69,48 @@ class PopularHomesSectionWidget extends StatelessWidget {
             ],
           ),
         ),
-        SizedBox(height: 14.h),
-        SizedBox(
-          height: 275.h,
-          child: ListView.separated(
-            scrollDirection: Axis.horizontal,
-            physics: const BouncingScrollPhysics(),
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
-            itemCount: list.length,
-            separatorBuilder: (_, _) => SizedBox(width: 14.w),
-            itemBuilder: (context, index) {
-              final property = list[index];
-              return PropertyHorizontalCard(
-                property: property,
-                onTap: () => onPropertyTap?.call(property),
-                onFavoriteTap: () => onFavoriteTap?.call(property),
-              );
-            },
+        SizedBox(height: 8.h),
+        if (isExpanded)
+          Expanded(
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              physics: const BouncingScrollPhysics(),
+              padding: EdgeInsetsDirectional.only(
+                start: 16.w,
+                end: 16.w,
+                bottom: 4.h,
+              ),
+              itemCount: list.length,
+              separatorBuilder: (_, _) => SizedBox(width: 14.w),
+              itemBuilder: (context, index) {
+                final property = list[index];
+                return PropertyHorizontalCard(
+                  property: property,
+                  onTap: () => onPropertyTap?.call(property),
+                  onFavoriteTap: () => onFavoriteTap?.call(property),
+                );
+              },
+            ),
+          )
+        else
+          SizedBox(
+            height: 250.h,
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              physics: const BouncingScrollPhysics(),
+              padding: EdgeInsetsDirectional.symmetric(horizontal: 16.w),
+              itemCount: list.length,
+              separatorBuilder: (_, _) => SizedBox(width: 14.w),
+              itemBuilder: (context, index) {
+                final property = list[index];
+                return PropertyHorizontalCard(
+                  property: property,
+                  onTap: () => onPropertyTap?.call(property),
+                  onFavoriteTap: () => onFavoriteTap?.call(property),
+                );
+              },
+            ),
           ),
-        ),
       ],
     );
   }

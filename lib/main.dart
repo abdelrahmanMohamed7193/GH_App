@@ -37,11 +37,11 @@ Future<void> main() async {
   debugPrint("✅ App initialized, token will be checked in splash screen");
   runApp(
     EasyLocalization(
-      startLocale: const Locale('ar', ""),
-      supportedLocales: const [Locale('ar', ""), Locale('en', "")],
-      path: 'lib/lang',
+      startLocale: const Locale('ar'),
+      supportedLocales: const [Locale('ar'), Locale('en')],
+      path: 'assets/lang',
       saveLocale: true,
-      fallbackLocale: const Locale('ar', ""),
+      fallbackLocale: const Locale('ar'),
       useOnlyLangCode: true,
       assetLoader: const CodegenLoader(),
       child: const AqaratApp(),
@@ -66,6 +66,9 @@ class AqaratApp extends StatelessWidget {
           child: MaterialApp(
             title: 'عقارات',
             debugShowCheckedModeBanner: false,
+            localizationsDelegates: context.localizationDelegates,
+            supportedLocales: context.supportedLocales,
+            locale: context.locale,
             theme: ThemeData(
               useMaterial3: true,
               brightness: Brightness.light,

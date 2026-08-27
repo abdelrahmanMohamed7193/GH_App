@@ -1,8 +1,36 @@
 class EnLang {
   static const Map<String, dynamic> en = {
     "continuee": "Continue",
+    "exit": "Exit",
+    "home": "Home",
+    "profile": "Profile",
+    "booking": "Booking",
+    "search": "Search",
+    "bookings": "Bookings",
 
-
-
+    // Home Feature
+    "categories": "Categories",
+    "searchYourPlace": "Search your place...",
+    "realEstate": "Real Estate",
+    "hotelRooms": "Hotel Rooms",
+    "studentHousing": "Student Housing",
+    "workspaces": "Workspaces",
+    "companyFormation": "Company Formation",
+    "popularHomes": "Popular Homes",
+    "seeAll": "See all",
+    "forBuy": "For Buy",
+    "forRent": "For Rent",
+    "bed": "Bed",
+    "bath": "Bath",
+    "sqm": "sqm",
+    "wantToSellOrRent": "Want to sell or rent?",
+    "listYourPropertyWithUs": "List your property with us",
+    "listNow": "List Now",
+    "findYourDreamHome": "Find Your Dream Home",
+    "explorePremiumProperties": "Explore premium properties",
+    "specialOffers": "Special Offers",
+    "specialOffersSubtitle": "Up to 20% off on select properties",
+    "newArrivals": "New Arrivals",
+    "newArrivalsSubtitle": "Check out the latest listings",
   };
 }

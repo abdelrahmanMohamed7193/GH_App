@@ -1,12 +1,9 @@
-import 'package:aqarat/features/layout/presentation/views/widgets/tab_item.dart';
+import 'package:aqarat/core/constants/app_colors.dart';
+import 'package:aqarat/features/layout/presentation/view_model/layout_cubit.dart';
+import 'package:aqarat/features/layout/presentation/view_model/layout_states.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../../../../../core/constants/app_assets.dart';
-import '../../../../../core/constants/app_colors.dart';
-import '../../../../../lang/lang_keys.dart';
-import '../../view_model/layout_cubit.dart';
-import '../../view_model/layout_states.dart';
 
 class BottomNavigationBarWidget extends StatelessWidget {
   const BottomNavigationBarWidget({super.key});
@@ -15,66 +12,59 @@ class BottomNavigationBarWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<LayoutCubit, LayoutStates>(
       builder: (context, state) {
-        return Container(
-          decoration: BoxDecoration(
-            color: AppColors.primary,
-            boxShadow: AppColors.softShadow,
-            borderRadius: BorderRadius.vertical(top: Radius.circular(20.r)),
-          ),
-          child: ClipRRect(
-            borderRadius: BorderRadius.vertical(top: Radius.circular(20.r)),
-            child: BottomNavigationBar(
-              currentIndex: LayoutCubit.pageIndex,
-              onTap: (index) {
-                context.read<LayoutCubit>().changeBottomNav(index, context);
-              },
-              type: BottomNavigationBarType.fixed,
-              elevation: 0,
-              showSelectedLabels: true,
-              showUnselectedLabels: true,
-              selectedItemColor: AppColors.success,
-              unselectedItemColor: AppColors.grey50,
-              backgroundColor: AppColors.primaryDark,
-              selectedLabelStyle: TextStyle(
-                fontWeight: FontWeight.w600,
-                fontSize: 12.sp,
-                fontFamily: 'Cairo',
+        final currentIndex = LayoutCubit.pageIndex;
+        final cubit = context.read<LayoutCubit>();
+
+        return SafeArea(
+          top: false,
+          child: Container(
+            margin: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
+            height: 60.h,
+            decoration: BoxDecoration(
+              color: const Color(0xFF223344),
+              borderRadius: BorderRadius.circular(30.r),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.06),
+                  blurRadius: 20,
+                  offset: const Offset(0, 4),
+                ),
+              ],
+              border: Border.all(
+                color: AppColors.grey200.withValues(alpha: 0.6),
+                width: 1,
               ),
-              unselectedLabelStyle: TextStyle(
-                fontWeight: FontWeight.normal,
-                fontSize: 12.sp,
-                fontFamily: 'Cairo',
-              ),
-              items: [
-                TabItemBuilder.buildTabItem(
-                    icon: AppAssets.home,
-                    title: LangKeys.home,
-                    index: 0,
-                    currentIndex: LayoutCubit.pageIndex
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                _buildNavItem(
+                  index: 0,
+                  currentIndex: currentIndex,
+                  activeIcon: Icons.home_rounded,
+                  inactiveIcon: Icons.home_outlined,
+                  onTap: () => cubit.changeBottomNav(0, context),
                 ),
-                TabItemBuilder.buildTabItem(
-                    icon: AppAssets.search,
-                    title: LangKeys.search,
-                    index: 1,
-                    currentIndex: LayoutCubit.pageIndex
+                _buildNavItem(
+                  index: 1,
+                  currentIndex: currentIndex,
+                  activeIcon: Icons.search_rounded,
+                  inactiveIcon: Icons.search_rounded,
+                  onTap: () => cubit.changeBottomNav(1, context),
                 ),
-                // TabItemBuilder.buildTabItem(
-                //   icon: SvgImages.sessions,
-                //   title: LangKeys.sessions,
-                //   index: 2,
-                //     currentIndex: LayoutCubit.pageIndex
-                // ),
-                TabItemBuilder.buildTabItem(
-                    icon: AppAssets.bookings,
-                    title: LangKeys.bookings,
-                    index: 2,
-                    currentIndex: LayoutCubit.pageIndex
+                _buildNavItem(
+                  index: 2,
+                  currentIndex: currentIndex,
+                  activeIcon: Icons.calendar_month_rounded,
+                  inactiveIcon: Icons.calendar_today_outlined,
+                  onTap: () => cubit.changeBottomNav(2, context),
                 ),
-                TabItemBuilder.buildTabItem(
-                    icon: AppAssets.profile,
-                    title: LangKeys.profile,
-                    index: 3,
-                    currentIndex: LayoutCubit.pageIndex
+                _buildNavItem(
+                  index: 3,
+                  currentIndex: currentIndex,
+                  activeIcon: Icons.person_rounded,
+                  inactiveIcon: Icons.person_outline_rounded,
+                  onTap: () => cubit.changeBottomNav(3, context),
                 ),
               ],
             ),
@@ -84,5 +74,47 @@ class BottomNavigationBarWidget extends StatelessWidget {
     );
   }
 
+  Widget _buildNavItem({
+    required int index,
+    required int currentIndex,
+    required IconData activeIcon,
+    required IconData inactiveIcon,
+    required VoidCallback onTap,
+  }) {
+    final isSelected = index == currentIndex;
 
+    return GestureDetector(
+      onTap: onTap,
+      behavior: HitTestBehavior.opaque,
+      child: SizedBox(
+        width: 56.w,
+        height: 52.h,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              isSelected ? activeIcon : inactiveIcon,
+              size: 24.sp,
+              color: isSelected
+                  ? AppColors.secondaryLight
+                  : AppColors.background,
+            ),
+            SizedBox(height: 4.h),
+            AnimatedContainer(
+              duration: const Duration(milliseconds: 250),
+              curve: Curves.easeInOut,
+              width: isSelected ? 16.w : 0,
+              height: 3.h,
+              decoration: BoxDecoration(
+                color: isSelected
+                    ? AppColors.secondaryLight
+                    : Colors.transparent,
+                borderRadius: BorderRadius.circular(3.r),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }

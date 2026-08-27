@@ -1,3 +1,6 @@
+import 'package:aqarat/core/widgets/language_toggle_switch.dart';
+import 'package:aqarat/lang/lang_keys.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
@@ -13,20 +16,18 @@ class ProfileNameAndNotificationIcon extends StatefulWidget {
   const ProfileNameAndNotificationIcon({super.key});
 
   @override
-  State<ProfileNameAndNotificationIcon> createState() => _ProfileNameAndNotificationIconState();
+  State<ProfileNameAndNotificationIcon> createState() =>
+      _ProfileNameAndNotificationIconState();
 }
 
-class _ProfileNameAndNotificationIconState extends State<ProfileNameAndNotificationIcon> {
-  @override
-  void initState() {
-    super.initState();
-  }
-
+class _ProfileNameAndNotificationIconState
+    extends State<ProfileNameAndNotificationIcon> {
   @override
   Widget build(BuildContext context) {
-    return  Row(
+    return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
+        // User Profile Info
         Row(
           children: [
             CircleAvatar(
@@ -44,42 +45,52 @@ class _ProfileNameAndNotificationIconState extends State<ProfileNameAndNotificat
             ),
             const Gap(8),
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: 10.w),
+              padding: EdgeInsetsDirectional.symmetric(horizontal: 10.w),
               child: Text(
-                "عقارات",
+                LangKeys.realEstate.tr(),
                 style: AppTextStyles.subtitle1,
               ),
             ),
           ],
         ),
-        InkWell(
-          onTap: () {
-            // AppNav.customNavigator(
-            //   context: context,
-            //   screen: const NotificationView(),
-            // );
-          },
-          child: badges.Badge(
-            position: badges.BadgePosition.topEnd(top: 5.h, end: 10.h),
-            showBadge: true,
-            badgeContent: AnimatedSwitcher(
-              duration: const Duration(milliseconds: 300),
-              transitionBuilder: (child, animation) =>
-                  ScaleTransition(scale: animation, child: child),
-              child: Text(
-                "5",
-                key: ValueKey<int>(5),
-                style:   TextStyle(color: Colors.white, fontSize: 10.sp),
+
+        // Language Switcher + Notification Icon
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const LanguageToggleSwitch(),
+            SizedBox(width: 14.w),
+            InkWell(
+              onTap: () {
+                // AppNav.customNavigator(
+                //   context: context,
+                //   screen: const NotificationView(),
+                // );
+              },
+              borderRadius: BorderRadius.circular(20.r),
+              child: badges.Badge(
+                position: badges.BadgePosition.topEnd(top: 5.h, end: 10.h),
+                showBadge: true,
+                badgeContent: AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 300),
+                  transitionBuilder: (child, animation) =>
+                      ScaleTransition(scale: animation, child: child),
+                  child: Text(
+                    "5",
+                    key: const ValueKey<int>(5),
+                    style: TextStyle(color: Colors.white, fontSize: 10.sp),
+                  ),
+                ),
+                child: SvgPicture.asset(
+                  AppAssets.notify,
+                  colorFilter: const ColorFilter.mode(
+                    AppColors.primary,
+                    BlendMode.srcIn,
+                  ),
+                ),
               ),
             ),
-            child: SvgPicture.asset(
-              AppAssets.notify,
-              colorFilter: const ColorFilter.mode(
-                AppColors.primary,
-                BlendMode.srcIn,
-              ),
-            ),
-          ),
+          ],
         ),
       ],
     );

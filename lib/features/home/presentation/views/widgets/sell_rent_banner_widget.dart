@@ -1,3 +1,5 @@
+import 'package:aqarat/lang/lang_keys.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -13,7 +15,10 @@ class SellRentBannerWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+      padding: EdgeInsetsDirectional.symmetric(
+        horizontal: 16.w,
+        vertical: 16.h,
+      ),
       decoration: BoxDecoration(
         color: const Color(0xFF223344),
         borderRadius: BorderRadius.circular(18.r),
@@ -49,7 +54,7 @@ class SellRentBannerWidget extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  'Want to sell or rent?',
+                  LangKeys.wantToSellOrRent.tr(),
                   style: TextStyle(
                     fontSize: 14.sp,
                     fontWeight: FontWeight.bold,
@@ -59,7 +64,7 @@ class SellRentBannerWidget extends StatelessWidget {
                 ),
                 SizedBox(height: 2.h),
                 Text(
-                  'List your property with us',
+                  LangKeys.listYourPropertyWithUs.tr(),
                   style: TextStyle(
                     fontSize: 11.sp,
                     color: Colors.white70,
@@ -79,7 +84,7 @@ class SellRentBannerWidget extends StatelessWidget {
               onTap: onListNowTap ?? () {},
               borderRadius: BorderRadius.circular(12.r),
               child: Container(
-                padding: EdgeInsets.symmetric(
+                padding: EdgeInsetsDirectional.symmetric(
                   horizontal: 16.w,
                   vertical: 9.h,
                 ),
@@ -94,7 +99,7 @@ class SellRentBannerWidget extends StatelessWidget {
                   ],
                 ),
                 child: Text(
-                  'List Now',
+                  LangKeys.listNow.tr(),
                   style: TextStyle(
                     fontSize: 13.sp,
                     fontWeight: FontWeight.bold,

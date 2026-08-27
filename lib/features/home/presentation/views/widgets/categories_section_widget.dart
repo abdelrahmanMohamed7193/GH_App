@@ -1,6 +1,8 @@
 import 'package:aqarat/core/constants/app_colors.dart';
 import 'package:aqarat/features/layout/data/models/category_model.dart';
+import 'package:aqarat/lang/lang_keys.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:shimmer/shimmer.dart';
@@ -20,35 +22,35 @@ class CategoriesSectionWidget extends StatelessWidget {
   static final List<CategoryModel> defaultCategories = [
     const CategoryModel(
       id: 1,
-      title: 'Real Estate\nعقارات',
+      title: LangKeys.realEstate,
       icon: 'real_estate',
       imagePath:
           'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=400&q=80',
     ),
     const CategoryModel(
       id: 2,
-      title: 'Hotel Rooms\nغرف فندقية',
+      title: LangKeys.hotelRooms,
       icon: 'hotel',
       imagePath:
           'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=400&q=80',
     ),
     const CategoryModel(
       id: 3,
-      title: 'Student Housing\nسكن طلاب',
+      title: LangKeys.studentHousing,
       icon: 'student',
       imagePath:
           'https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=400&q=80',
     ),
     const CategoryModel(
       id: 4,
-      title: 'Workspaces\nمساحات عمل',
+      title: LangKeys.workspaces,
       icon: 'workspace',
       imagePath:
           'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=400&q=80',
     ),
     const CategoryModel(
       id: 5,
-      title: 'Company Formation\nتأسيس الشركات',
+      title: LangKeys.companyFormation,
       icon: 'company',
       imagePath:
           'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=400&q=80',
@@ -62,17 +64,18 @@ class CategoriesSectionWidget extends StatelessWidget {
         : defaultCategories;
 
     return Column(
+      mainAxisSize: MainAxisSize.min,
       children: [
         Padding(
-          padding: EdgeInsets.symmetric(horizontal: 16.w),
+          padding: EdgeInsetsDirectional.symmetric(horizontal: 16.w),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Text(
-                'Categories',
+                LangKeys.categories.tr(),
                 style: TextStyle(
-                  fontSize: 18.sp,
+                  fontSize: 16.sp,
                   fontWeight: FontWeight.bold,
                   color: AppColors.textPrimary,
                   fontFamily: 'Cairo',
@@ -82,9 +85,12 @@ class CategoriesSectionWidget extends StatelessWidget {
                 onTap: onSeeAllTap ?? () {},
                 borderRadius: BorderRadius.circular(8.r),
                 child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 2.h),
+                  padding: EdgeInsetsDirectional.symmetric(
+                    horizontal: 4.w,
+                    vertical: 2.h,
+                  ),
                   child: Text(
-                    'See all',
+                    LangKeys.seeAll.tr(),
                     style: TextStyle(
                       fontSize: 13.sp,
                       fontWeight: FontWeight.w500,
@@ -97,13 +103,13 @@ class CategoriesSectionWidget extends StatelessWidget {
             ],
           ),
         ),
-        SizedBox(height: 12.h),
+        SizedBox(height: 8.h),
         SizedBox(
-          height: 168.h,
+          height: 148.h,
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
             physics: const BouncingScrollPhysics(),
-            padding: EdgeInsets.symmetric(horizontal: 16.w),
+            padding: EdgeInsetsDirectional.symmetric(horizontal: 16.w),
             itemCount: list.length,
             separatorBuilder: (_, _) => SizedBox(width: 12.w),
             itemBuilder: (context, index) {
@@ -120,25 +126,25 @@ class CategoriesSectionWidget extends StatelessWidget {
     return GestureDetector(
       onTap: () => onCategoryTap?.call(category),
       child: SizedBox(
-        width: 125.w,
+        width: 118.w,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Container(
-              width: 125.w,
-              height: 110.h,
+              width: 118.w,
+              height: 98.h,
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(18.r),
+                borderRadius: BorderRadius.circular(16.r),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.08),
-                    blurRadius: 10,
-                    offset: const Offset(0, 4),
+                    color: Colors.black.withValues(alpha: 0.07),
+                    blurRadius: 8,
+                    offset: const Offset(0, 3),
                   ),
                 ],
               ),
               child: ClipRRect(
-                borderRadius: BorderRadius.circular(18.r),
+                borderRadius: BorderRadius.circular(16.r),
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
@@ -157,7 +163,7 @@ class CategoriesSectionWidget extends StatelessWidget {
                           child: Icon(
                             _getCategoryIcon(category.icon),
                             color: AppColors.primary,
-                            size: 32.sp,
+                            size: 30.sp,
                           ),
                         ),
                       )
@@ -167,7 +173,7 @@ class CategoriesSectionWidget extends StatelessWidget {
                         child: Icon(
                           _getCategoryIcon(category.icon),
                           color: AppColors.primary,
-                          size: 32.sp,
+                          size: 30.sp,
                         ),
                       ),
                     Container(
@@ -184,10 +190,10 @@ class CategoriesSectionWidget extends StatelessWidget {
                     ),
                     Center(
                       child: Container(
-                        padding: EdgeInsets.all(8.w),
+                        padding: EdgeInsets.all(7.w),
                         decoration: BoxDecoration(
                           color: Colors.black.withValues(alpha: 0.35),
-                          borderRadius: BorderRadius.circular(12.r),
+                          borderRadius: BorderRadius.circular(10.r),
                           border: Border.all(
                             color: Colors.white.withValues(alpha: 0.4),
                             width: 1,
@@ -196,7 +202,7 @@ class CategoriesSectionWidget extends StatelessWidget {
                         child: Icon(
                           _getCategoryIcon(category.icon),
                           color: Colors.white,
-                          size: 22.sp,
+                          size: 20.sp,
                         ),
                       ),
                     ),
@@ -204,9 +210,9 @@ class CategoriesSectionWidget extends StatelessWidget {
                 ),
               ),
             ),
-            SizedBox(height: 8.h),
+            SizedBox(height: 6.h),
             Text(
-              category.title,
+              category.title.tr(),
               textAlign: TextAlign.center,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
@@ -215,7 +221,7 @@ class CategoriesSectionWidget extends StatelessWidget {
                 fontWeight: FontWeight.w600,
                 color: AppColors.textPrimary,
                 fontFamily: 'Cairo',
-                height: 1.25,
+                height: 1.2,
               ),
             ),
           ],

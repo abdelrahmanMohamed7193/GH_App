@@ -1,7 +1,36 @@
 class ArLang {
   static const Map<String, dynamic> ar = {
     "continuee": "متابعة",
+    "exit": "خروج",
+    "home": "الرئيسية",
+    "profile": "الملف الشخصي",
+    "booking": "الحجوزات",
+    "search": "بحث",
+    "bookings": "حجوزاتي",
 
-
+    // Home Feature
+    "categories": "التصنيفات",
+    "searchYourPlace": "ابحث عن عقارك المثالي...",
+    "realEstate": "عقارات",
+    "hotelRooms": "غرف فندقية",
+    "studentHousing": "سكن طلاب",
+    "workspaces": "مساحات عمل",
+    "companyFormation": "تأسيس الشركات",
+    "popularHomes": "عقارات مميزة",
+    "seeAll": "عرض الكل",
+    "forBuy": "للبيع",
+    "forRent": "للإيجار",
+    "bed": "غرف",
+    "bath": "حمام",
+    "sqm": "م²",
+    "wantToSellOrRent": "تريد البيع أو الإيجار؟",
+    "listYourPropertyWithUs": "اعرض عقارك معنا بسهولة",
+    "listNow": "أعلن الآن",
+    "findYourDreamHome": "ابحث عن منزل أحلامك",
+    "explorePremiumProperties": "استكشف أرقى العقارات المتاحة",
+    "specialOffers": "عروض حصرية",
+    "specialOffersSubtitle": "خصومات حتى 20% على عقارات مختارة",
+    "newArrivals": "أحدث العقارات",
+    "newArrivalsSubtitle": "تصفح أحدث العقارات المضافة",
   };
 }

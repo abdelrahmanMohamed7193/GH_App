@@ -1,6 +1,8 @@
 import 'package:aqarat/core/constants/app_colors.dart';
 import 'package:aqarat/features/layout/data/models/property_model.dart';
+import 'package:aqarat/lang/lang_keys.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:shimmer/shimmer.dart';
@@ -22,8 +24,7 @@ class PropertyHorizontalCard extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        width: 275.w,
-        height: 275.h,
+        width: 260.w,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(22.r),
           boxShadow: [
@@ -89,7 +90,7 @@ class PropertyHorizontalCard extends StatelessWidget {
           colors: [
             Colors.black.withValues(alpha: 0.15),
             Colors.transparent,
-            Colors.black.withValues(alpha: 0.35),
+            Colors.black.withValues(alpha: 0.4),
           ],
           stops: const [0.0, 0.4, 1.0],
         ),
@@ -98,25 +99,20 @@ class PropertyHorizontalCard extends StatelessWidget {
   }
 
   Widget _buildTopBar() {
-    return Positioned(
+    return PositionedDirectional(
       top: 12.h,
-      left: 12.w,
-      right: 12.w,
+      start: 12.w,
+      end: 12.w,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          _buildStatusBadge(),
-          _buildFavoriteButton(),
-        ],
+        children: [_buildStatusBadge(), _buildFavoriteButton()],
       ),
     );
   }
 
   Widget _buildStatusBadge() {
-    final displayStatus =
-        property.status.isNotEmpty ? property.status : 'For Buy';
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
+      padding: EdgeInsetsDirectional.symmetric(horizontal: 12.w, vertical: 6.h),
       decoration: BoxDecoration(
         color: Colors.white.withValues(alpha: 0.9),
         borderRadius: BorderRadius.circular(20.r),
@@ -126,12 +122,13 @@ class PropertyHorizontalCard extends StatelessWidget {
         children: [
           Icon(
             Icons.star_rounded,
-            size: 13.sp,
-            color: AppColors.textPrimary,
+            size: 17.sp,
+            // color: AppColors.secondaryLight,
+            color: Colors.amber.shade700,
           ),
           SizedBox(width: 4.w),
           Text(
-            displayStatus,
+            _getLocalizedStatus(property.status),
             style: TextStyle(
               fontSize: 11.sp,
               fontWeight: FontWeight.bold,
@@ -158,22 +155,27 @@ class PropertyHorizontalCard extends StatelessWidget {
               ? Icons.favorite_rounded
               : Icons.favorite_border_rounded,
           size: 18.sp,
-          color: property.isFavorite ? Colors.red : AppColors.textPrimary,
+          color: property.isFavorite
+              ? Colors.red.shade800
+              : AppColors.textPrimary,
         ),
       ),
     );
   }
 
   Widget _buildPriceAndLocation() {
-    return Positioned(
-      left: 12.w,
-      bottom: 60.h,
+    return PositionedDirectional(
+      start: 12.w,
+      bottom: 58.h,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
           Container(
-            padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 5.h),
+            padding: EdgeInsetsDirectional.symmetric(
+              horizontal: 12.w,
+              vertical: 5.h,
+            ),
             decoration: BoxDecoration(
               color: Colors.white.withValues(alpha: 0.92),
               borderRadius: BorderRadius.circular(16.r),
@@ -190,7 +192,10 @@ class PropertyHorizontalCard extends StatelessWidget {
           ),
           SizedBox(height: 6.h),
           Container(
-            padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 5.h),
+            padding: EdgeInsetsDirectional.symmetric(
+              horizontal: 10.w,
+              vertical: 5.h,
+            ),
             decoration: BoxDecoration(
               color: Colors.white.withValues(alpha: 0.92),
               borderRadius: BorderRadius.circular(16.r),
@@ -222,12 +227,15 @@ class PropertyHorizontalCard extends StatelessWidget {
   }
 
   Widget _buildSpecsBar() {
-    return Positioned(
-      left: 12.w,
-      right: 12.w,
+    return PositionedDirectional(
+      start: 13.w,
+      end: 13.w,
       bottom: 10.h,
       child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
+        padding: EdgeInsetsDirectional.symmetric(
+          horizontal: 12.w,
+          vertical: 7.h,
+        ),
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(14.r),
@@ -237,19 +245,19 @@ class PropertyHorizontalCard extends StatelessWidget {
           children: [
             _buildSpecItem(
               icon: Icons.bed_outlined,
-              text: '${property.beds} Bed',
+              text: '${property.beds} ${LangKeys.bed.tr()}',
               color: AppColors.specBed,
             ),
             _buildDivider(),
             _buildSpecItem(
               icon: Icons.bathtub_outlined,
-              text: '${property.baths} Bath',
+              text: '${property.baths} ${LangKeys.bath.tr()}',
               color: AppColors.specBath,
             ),
             _buildDivider(),
             _buildSpecItem(
               icon: Icons.square_foot_rounded,
-              text: '${property.area.toInt()} sqm',
+              text: '${property.area.toInt()} ${LangKeys.sqm.tr()}',
               color: AppColors.specArea,
             ),
           ],
@@ -281,10 +289,15 @@ class PropertyHorizontalCard extends StatelessWidget {
   }
 
   Widget _buildDivider() {
-    return Container(
-      height: 12.h,
-      width: 1,
-      color: AppColors.grey300,
-    );
+    return Container(height: 12.h, width: 1, color: AppColors.grey300);
+  }
+
+  String _getLocalizedStatus(String status) {
+    if (status == 'forRent' ||
+        status.toLowerCase().contains('rent') ||
+        status.contains('إيجار')) {
+      return LangKeys.forRent.tr();
+    }
+    return LangKeys.forBuy.tr();
   }
 }

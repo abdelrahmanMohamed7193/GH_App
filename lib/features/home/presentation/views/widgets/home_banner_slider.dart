@@ -1,6 +1,8 @@
 import 'package:aqarat/core/constants/app_colors.dart';
+import 'package:aqarat/lang/lang_keys.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:carousel_slider/carousel_slider.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:shimmer/shimmer.dart';
@@ -33,24 +35,24 @@ class _HomeBannerSliderState extends State<HomeBannerSlider> {
   static final List<BannerItem> _defaultBanners = [
     const BannerItem(
       id: 1,
-      title: 'Find Your Dream Home',
-      subtitle: 'Explore premium properties',
+      title: LangKeys.findYourDreamHome,
+      subtitle: LangKeys.explorePremiumProperties,
       imagePath:
           'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80',
       gradientColors: [Color(0xFF1A3A5C), Color(0xFF2E5A8A)],
     ),
     const BannerItem(
       id: 2,
-      title: 'Special Offers',
-      subtitle: 'Up to 20% off on select properties',
+      title: LangKeys.specialOffers,
+      subtitle: LangKeys.specialOffersSubtitle,
       imagePath:
           'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80',
       gradientColors: [Color(0xFF0F2640), Color(0xFF1A3A5C)],
     ),
     const BannerItem(
       id: 3,
-      title: 'New Arrivals',
-      subtitle: 'Check out the latest listings',
+      title: LangKeys.newArrivals,
+      subtitle: LangKeys.newArrivalsSubtitle,
       imagePath:
           'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80',
       gradientColors: [Color(0xFF2E5A8A), Color(0xFF1A3A5C)],
@@ -90,7 +92,7 @@ class _HomeBannerSliderState extends State<HomeBannerSlider> {
     return GestureDetector(
       onTap: () => widget.onBannerTap?.call(banner),
       child: Container(
-        margin: EdgeInsets.symmetric(horizontal: 16.w),
+        margin: EdgeInsetsDirectional.symmetric(horizontal: 16.w),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(20.r),
           boxShadow: [
@@ -165,15 +167,15 @@ class _HomeBannerSliderState extends State<HomeBannerSlider> {
   }
 
   Widget _buildContent(BannerItem banner) {
-    return Positioned(
-      left: 20.w,
+    return PositionedDirectional(
+      start: 20.w,
+      end: 20.w,
       bottom: 20.h,
-      right: 20.w,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            banner.title,
+            banner.title.tr(),
             style: TextStyle(
               fontSize: 20.sp,
               fontWeight: FontWeight.bold,
@@ -183,7 +185,7 @@ class _HomeBannerSliderState extends State<HomeBannerSlider> {
           ),
           SizedBox(height: 4.h),
           Text(
-            banner.subtitle,
+            banner.subtitle.tr(),
             style: TextStyle(
               fontSize: 12.sp,
               color: Colors.white.withValues(alpha: 0.85),

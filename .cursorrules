@@ -32,3 +32,14 @@ Shared logic lives under `lib/core/` (services, constants, theme, router, utils,
 - Don't use `print()` — use logger/utilities if logging is needed.
 - Don't write monolithic screens; compose screens from small widgets.
 - Don't alter existing `core/` files or routes unless explicitly instructed.
+
+## Localization & State Management Setup
+- **Easy Localization**: Always use `easy_localization` with the Dart-based map structure.
+  - Declare translation string constants in `lib/core/lang/lang_keys.dart`.
+  - Add Arabic dictionary entries in `lib/core/lang/ar_lang.dart` under `ArLang.ar`.
+  - Add English dictionary entries in `lib/core/lang/en_lang.dart` under `EnLang.en`.
+  - Never hardcode raw UI strings. Always use `LangKeys.yourKey.tr()`.
+- **Dependency Injection**:
+  - Register repositories and services in `lib/core/services/service_locator.dart` (or `setup()`) using `getIt`.
+  - Prefer `registerSingleton` for ApiServices & Repositories.
+  - Prefer `registerFactory` for Cubits to avoid persistent stale state.

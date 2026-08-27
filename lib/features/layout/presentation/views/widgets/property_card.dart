@@ -39,11 +39,7 @@ class PropertyCard extends StatelessWidget {
                 gradient: AppColors.primaryGradient,
               ),
               child: Center(
-                child: Icon(
-                  icon,
-                  size: 48.sp,
-                  color: AppColors.textWhite,
-                ),
+                child: Icon(icon, size: 48.sp, color: AppColors.textWhite),
               ),
             ),
             Padding(
