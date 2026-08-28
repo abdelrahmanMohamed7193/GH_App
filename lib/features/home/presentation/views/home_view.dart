@@ -46,7 +46,10 @@ class HomeView extends StatelessWidget {
                 );
               },
               onSeeAllTap: () {
-                context.pushNamed(Routes.popularHomes);
+                context.pushNamed(
+                  Routes.popularHomes,
+                  arguments: const {'hasDiscount': true},
+                );
               },
             ),
           ),

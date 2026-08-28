@@ -1,8 +1,7 @@
+import 'package:aqarat/core/constants/app_colors.dart';
 import 'package:aqarat/features/layout/presentation/views/widgets/bottom_navigation_bar_widget.dart';
 import 'package:aqarat/features/layout/presentation/views/widgets/profile_name_and_notification_icon.dart';
-import 'package:aqarat/core/constants/app_colors.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../view_model/layout_cubit.dart';
@@ -20,6 +19,7 @@ class _LayoutViewState extends State<LayoutView> {
   void initState() {
     super.initState();
   }
+
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<LayoutCubit, LayoutStates>(
@@ -33,18 +33,16 @@ class _LayoutViewState extends State<LayoutView> {
           child: Scaffold(
             backgroundColor: AppColors.background,
             appBar: AppBar(
+              scrolledUnderElevation: 0,
               automaticallyImplyLeading: false,
               elevation: 0,
-              backgroundColor: AppColors.surface,
-              foregroundColor: AppColors.primary,
+              backgroundColor: AppColors.background,
+              foregroundColor: AppColors.background,
               title: const ProfileNameAndNotificationIcon(),
-              bottom: PreferredSize(
-                preferredSize: Size.fromHeight(1.h),
-                child: Container(
-                  color: AppColors.divider,
-                  height: 1.h,
-                ),
-              ),
+              // bottom: PreferredSize(
+              //   preferredSize: Size.fromHeight(1.h),
+              //   child: Container(color: AppColors.divider, height: 1.h),
+              // ),
             ),
             body: Container(
               color: AppColors.background,

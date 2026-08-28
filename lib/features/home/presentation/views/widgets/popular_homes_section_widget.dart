@@ -1,6 +1,7 @@
 import 'package:aqarat/core/constants/app_colors.dart';
 import 'package:aqarat/core/constants/app_properties.dart';
 import 'package:aqarat/core/widgets/property_horizontal_card.dart';
+import 'package:aqarat/features/home/presentation/views/widgets/home_offer_badge.dart';
 import 'package:aqarat/features/layout/data/models/property_model.dart';
 import 'package:aqarat/lang/lang_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -84,11 +85,7 @@ class PopularHomesSectionWidget extends StatelessWidget {
               separatorBuilder: (_, _) => SizedBox(width: 14.w),
               itemBuilder: (context, index) {
                 final property = list[index];
-                return PropertyHorizontalCard(
-                  property: property,
-                  onTap: () => onPropertyTap?.call(property),
-                  onFavoriteTap: () => onFavoriteTap?.call(property),
-                );
+                return _buildOfferPropertyCard(property);
               },
             ),
           )
@@ -103,15 +100,35 @@ class PopularHomesSectionWidget extends StatelessWidget {
               separatorBuilder: (_, _) => SizedBox(width: 14.w),
               itemBuilder: (context, index) {
                 final property = list[index];
-                return PropertyHorizontalCard(
-                  property: property,
-                  onTap: () => onPropertyTap?.call(property),
-                  onFavoriteTap: () => onFavoriteTap?.call(property),
-                );
+                return _buildOfferPropertyCard(property);
               },
             ),
           ),
       ],
+    );
+  }
+
+  Widget _buildOfferPropertyCard(PropertyModel property) {
+    return SizedBox(
+      width: 260.w,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(22.r),
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            PropertyHorizontalCard(
+              property: property,
+              onTap: () => onPropertyTap?.call(property),
+              onFavoriteTap: () => onFavoriteTap?.call(property),
+            ),
+            const PositionedDirectional(
+              top: 0,
+              start: 0,
+              child: HomeOfferBadge(),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

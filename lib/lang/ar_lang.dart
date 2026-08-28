@@ -10,13 +10,14 @@ class ArLang {
 
     // Home Feature
     "categories": "التصنيفات",
+    "ourServices": "خدماتنا",
     "searchYourPlace": "ابحث عن عقارك المثالي...",
     "realEstate": "عقارات",
     "hotelRooms": "غرف فندقية",
     "studentHousing": "سكن طلاب",
     "workspaces": "مساحات عمل",
     "companyFormation": "تأسيس الشركات",
-    "popularHomes": "عقارات مميزة",
+    "popularHomes": "عروض مميزة",
     "seeAll": "عرض الكل",
     "forBuy": "للبيع",
     "forRent": "للإيجار",
@@ -30,6 +31,7 @@ class ArLang {
     "explorePremiumProperties": "استكشف أرقى العقارات المتاحة",
     "specialOffers": "عروض حصرية",
     "specialOffersSubtitle": "خصومات حتى 20% على عقارات مختارة",
+    "offerTag": "خصم",
     "newArrivals": "أحدث العقارات",
     "newArrivalsSubtitle": "تصفح أحدث العقارات المضافة",
   };

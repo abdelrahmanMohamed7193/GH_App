@@ -73,7 +73,7 @@ class CategoriesSectionWidget extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Text(
-                LangKeys.categories.tr(),
+                LangKeys.ourServices.tr(),
                 style: TextStyle(
                   fontSize: 16.sp,
                   fontWeight: FontWeight.bold,

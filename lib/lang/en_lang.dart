@@ -10,13 +10,14 @@ class EnLang {
 
     // Home Feature
     "categories": "Categories",
+    "ourServices": "Our Services",
     "searchYourPlace": "Search your place...",
     "realEstate": "Real Estate",
     "hotelRooms": "Hotel Rooms",
     "studentHousing": "Student Housing",
     "workspaces": "Workspaces",
     "companyFormation": "Company Formation",
-    "popularHomes": "Popular Homes",
+    "popularHomes": "Special Offers",
     "seeAll": "See all",
     "forBuy": "For Buy",
     "forRent": "For Rent",
@@ -30,6 +31,7 @@ class EnLang {
     "explorePremiumProperties": "Explore premium properties",
     "specialOffers": "Special Offers",
     "specialOffersSubtitle": "Up to 20% off on select properties",
+    "offerTag": "OFFER",
     "newArrivals": "New Arrivals",
     "newArrivalsSubtitle": "Check out the latest listings",
   };

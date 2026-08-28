@@ -9,6 +9,7 @@ abstract class LangKeys {
 
   // Home Feature Keys
   static const categories = "categories";
+  static const ourServices = "ourServices";
   static const searchYourPlace = "searchYourPlace";
   static const realEstate = "realEstate";
   static const hotelRooms = "hotelRooms";
@@ -29,6 +30,7 @@ abstract class LangKeys {
   static const explorePremiumProperties = "explorePremiumProperties";
   static const specialOffers = "specialOffers";
   static const specialOffersSubtitle = "specialOffersSubtitle";
+  static const offerTag = "offerTag";
   static const newArrivals = "newArrivals";
   static const newArrivalsSubtitle = "newArrivalsSubtitle";
 }

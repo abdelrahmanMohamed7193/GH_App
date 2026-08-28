@@ -12,6 +12,10 @@ class PopularHomesView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final arguments = ModalRoute.of(context)?.settings.arguments;
+    final hasDiscount = arguments is Map && arguments['hasDiscount'] == true;
+    final properties = AppProperties.defaultProperties;
+
     return Scaffold(
       backgroundColor: AppColors.scaffoldBackground,
       body: Column(
@@ -24,6 +28,7 @@ class PopularHomesView extends StatelessWidget {
                 return Padding(
                   padding: EdgeInsets.symmetric(horizontal: 16.w),
                   child: GridView.builder(
+                    key: ValueKey(hasDiscount),
                     physics: const BouncingScrollPhysics(),
                     padding: EdgeInsets.only(top: 16.h, bottom: 24.h),
                     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
@@ -32,9 +37,9 @@ class PopularHomesView extends StatelessWidget {
                       crossAxisSpacing: 14.w,
                       childAspectRatio: 0.68,
                     ),
-                    itemCount: AppProperties.defaultProperties.length,
+                    itemCount: properties.length,
                     itemBuilder: (context, index) {
-                      final property = AppProperties.defaultProperties[index];
+                      final property = properties[index];
                       return PropertyGridCard(
                         property: property,
                         onTap: () {
@@ -55,6 +60,4 @@ class PopularHomesView extends StatelessWidget {
       ),
     );
   }
-
-
 }
