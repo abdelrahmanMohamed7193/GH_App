@@ -33,4 +33,14 @@ abstract class LangKeys {
   static const offerTag = "offerTag";
   static const newArrivals = "newArrivals";
   static const newArrivalsSubtitle = "newArrivalsSubtitle";
+
+  static const skip = "skip";
+  static const next = "next";
+  static const startNow = "startNow";
+  static const onboardingResidentialTitle = "onboardingResidentialTitle";
+  static const onboardingResidentialSubtitle = "onboardingResidentialSubtitle";
+  static const onboardingWorkspaceTitle = "onboardingWorkspaceTitle";
+  static const onboardingWorkspaceSubtitle = "onboardingWorkspaceSubtitle";
+  static const onboardingInvestmentTitle = "onboardingInvestmentTitle";
+  static const onboardingInvestmentSubtitle = "onboardingInvestmentSubtitle";
 }

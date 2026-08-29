@@ -1,8 +1,9 @@
+import 'package:aqarat/core/constants/app_colors.dart';
+import 'package:aqarat/core/theme/app_text_styles.dart';
+import 'package:aqarat/features/onboarding/data/models/onboarding_data.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
-import '../../../../../core/constants/app_colors.dart';
-import '../../../presentation/view_model/onboarding_cubit.dart';
 
 class OnboardingPageWidget extends StatelessWidget {
   final OnboardingData data;
@@ -12,46 +13,60 @@ class OnboardingPageWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 40.w),
+      padding: EdgeInsets.symmetric(horizontal: 32.w),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Container(
-            width: 180.w,
-            height: 180.w,
-            decoration: BoxDecoration(
-              color: AppColors.primary.withValues(alpha: 0.1),
-              shape: BoxShape.circle,
-            ),
-            child: Icon(
-              data.icon,
-              size: 80.sp,
-              color: AppColors.primary,
-            ),
-          ),
-          SizedBox(height: 48.h),
+          _OnboardingImageFrame(imagePath: data.imagePath),
+          SizedBox(height: 36.h),
           Text(
-            data.title,
+            data.titleKey.tr(),
             textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 26.sp,
-              fontWeight: FontWeight.bold,
-              color: AppColors.textPrimary,
-              fontFamily: 'Cairo',
-            ),
+            style: AppTextStyles.h2.copyWith(height: 1.35),
           ),
-          SizedBox(height: 16.h),
+          SizedBox(height: 12.h),
           Text(
-            data.subtitle,
+            data.subTitleKey.tr(),
             textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 15.sp,
-              color: AppColors.textSecondary,
-              fontFamily: 'Cairo',
-              height: 1.6,
-            ),
+            style: AppTextStyles.body2.copyWith(height: 1.6),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _OnboardingImageFrame extends StatelessWidget {
+  final String imagePath;
+
+  const _OnboardingImageFrame({required this.imagePath});
+
+  @override
+  Widget build(BuildContext context) {
+    final size = 300.w;
+
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: AppColors.surface,
+        border: Border.all(color: AppColors.surface, width: 6.w),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.primaryLight,
+            blurRadius: 20.r,
+            offset: Offset(0, 3.h),
+          ),
+        ],
+      ),
+      child: ClipOval(
+        child: Image.asset(
+          imagePath,
+          fit: BoxFit.cover,
+          width: size,
+          height: size,
+        ),
       ),
     );
   }

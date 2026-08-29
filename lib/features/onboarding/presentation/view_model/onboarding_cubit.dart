@@ -1,3 +1,7 @@
+import 'package:aqarat/core/app_services/local_services/cache_helper.dart';
+import 'package:aqarat/core/constants/app_assets.dart';
+import 'package:aqarat/features/onboarding/data/models/onboarding_data.dart';
+import 'package:aqarat/lang/lang_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -9,23 +13,25 @@ class OnboardingCubit extends Cubit<OnboardingState> {
   final PageController pageController = PageController();
   int currentPage = 0;
 
-  final List<OnboardingData> pages = [
+  final List<OnboardingData> pages = const [
     OnboardingData(
-      title: 'ابحث عن عقارك',
-      subtitle: 'اكتشف آلاف العقارات للبيع والإيجار في مختلف المناطق',
-      icon: Icons.search_rounded,
+      imagePath: AppAssets.onboardingResidential,
+      titleKey: LangKeys.onboardingResidentialTitle,
+      subTitleKey: LangKeys.onboardingResidentialSubtitle,
     ),
     OnboardingData(
-      title: 'قارن واختر',
-      subtitle: 'قارن بين العقارات واختر الأنسب لاحتياجاتك وميزانيتك',
-      icon: Icons.compare_arrows_rounded,
+      imagePath: AppAssets.onboardingWorkspace,
+      titleKey: LangKeys.onboardingWorkspaceTitle,
+      subTitleKey: LangKeys.onboardingWorkspaceSubtitle,
     ),
     OnboardingData(
-      title: 'تواصل مباشرة',
-      subtitle: 'تواصل مباشرة مع المالكين والوسطاء العقاريين',
-      icon: Icons.chat_rounded,
+      imagePath: AppAssets.onboardingInvestment,
+      titleKey: LangKeys.onboardingInvestmentTitle,
+      subTitleKey: LangKeys.onboardingInvestmentSubtitle,
     ),
   ];
+
+  bool get isLastPage => currentPage == pages.length - 1;
 
   void onPageChanged(int index) {
     currentPage = index;
@@ -33,19 +39,15 @@ class OnboardingCubit extends Cubit<OnboardingState> {
   }
 
   void nextPage() {
-    if (currentPage < pages.length - 1) {
-      pageController.nextPage(
-        duration: const Duration(milliseconds: 300),
-        curve: Curves.easeInOut,
-      );
-    }
+    if (isLastPage) return;
+    pageController.nextPage(
+      duration: const Duration(milliseconds: 300),
+      curve: Curves.easeInOut,
+    );
   }
 
-  void skip() {
-    pageController.jumpToPage(pages.length - 1);
-  }
-
-  void complete() {
+  Future<void> completeOnboarding() async {
+    await CacheHelper.saveData(key: 'hasSeenOnBoarding', value: true);
     emit(OnboardingCompleted());
   }
 
@@ -54,16 +56,4 @@ class OnboardingCubit extends Cubit<OnboardingState> {
     pageController.dispose();
     return super.close();
   }
-}
-
-class OnboardingData {
-  final String title;
-  final String subtitle;
-  final IconData icon;
-
-  OnboardingData({
-    required this.title,
-    required this.subtitle,
-    required this.icon,
-  });
 }

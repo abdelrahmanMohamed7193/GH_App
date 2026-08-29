@@ -39,7 +39,7 @@ Future<void> main() async {
     EasyLocalization(
       startLocale: const Locale('ar'),
       supportedLocales: const [Locale('ar'), Locale('en')],
-      path: 'assets/lang',
+      path: 'lib/lang',
       saveLocale: true,
       fallbackLocale: const Locale('ar'),
       useOnlyLangCode: true,

@@ -34,5 +34,18 @@ class ArLang {
     "offerTag": "خصم",
     "newArrivals": "أحدث العقارات",
     "newArrivalsSubtitle": "تصفح أحدث العقارات المضافة",
+
+    "skip": "تخطي",
+    "next": "التالي",
+    "startNow": "ابدأ الآن",
+    "onboardingResidentialTitle": "عقارات وإقامات تناسب استقرارك",
+    "onboardingResidentialSubtitle":
+        "تصفح واحجز أفضل الوحدات السكنية، الغرف الفندقية، وسكن الطلاب بسهولة.",
+    "onboardingWorkspaceTitle": "مقرك المثالي وتأسيس شركتك",
+    "onboardingWorkspaceSubtitle":
+        "احجز مساحة عملك بأريحية سواء بشكل شخصي أو لشركتك، وابدأ إجراءات تأسيس شركتك فوراً.",
+    "onboardingInvestmentTitle": "اعرض عقارك واستثمر بنجاح",
+    "onboardingInvestmentSubtitle":
+        "أضف عقاراتك ليصل لآلاف المستثمرين، أو استثمر في أفضل الفرص المتاحة.",
   };
 }

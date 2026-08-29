@@ -34,5 +34,18 @@ class EnLang {
     "offerTag": "OFFER",
     "newArrivals": "New Arrivals",
     "newArrivalsSubtitle": "Check out the latest listings",
+
+    "skip": "Skip",
+    "next": "Next",
+    "startNow": "Start Now",
+    "onboardingResidentialTitle": "Properties & Stays for Your Comfort",
+    "onboardingResidentialSubtitle":
+        "Browse and book the best residential units, hotel rooms, and student housing with ease.",
+    "onboardingWorkspaceTitle": "Your Ideal Workspace & Business Setup",
+    "onboardingWorkspaceSubtitle":
+        "Book your workspace easily, whether for yourself or your team, and start setting up your company instantly.",
+    "onboardingInvestmentTitle": "List Your Property & Invest Smartly",
+    "onboardingInvestmentSubtitle":
+        "Post your real estate to reach thousands of investors, or discover prime investment opportunities.",
   };
 }
