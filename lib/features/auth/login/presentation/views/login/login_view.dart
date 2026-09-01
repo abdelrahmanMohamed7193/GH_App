@@ -2,6 +2,7 @@ import 'package:aqarat/core/extensions/navigation_extension.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import '../../../../../../core/app_services/remote_services/service_locator.dart';
 import '../../../../../../core/constants/app_colors.dart';
 import '../../../../../../core/router/app_routes.dart';
@@ -28,6 +29,12 @@ class LoginView extends StatelessWidget {
               context: context,
             );
             context.pushNamedAndRemoveUntil(Routes.layout);
+          } else if (state is LoginUnverifiedEmailState) {
+            Toast.showErrorToast(msg: state.message, context: context);
+            context.pushNamed(
+              Routes.verifyEmail,
+              arguments: context.read<LoginCubit>().emailController.text.trim(),
+            );
           } else if (state is LoginError) {
             Toast.showErrorToast(msg: state.message, context: context);
           }

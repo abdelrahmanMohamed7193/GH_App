@@ -55,7 +55,7 @@ class _OnboardingImageFrame extends StatelessWidget {
         boxShadow: [
           BoxShadow(
             color: AppColors.primaryLight,
-            blurRadius: 20.r,
+            blurRadius: 10.r,
             offset: Offset(0, 3.h),
           ),
         ],

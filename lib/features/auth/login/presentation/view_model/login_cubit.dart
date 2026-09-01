@@ -32,11 +32,24 @@ class LoginCubit extends Cubit<LoginState> {
       password: passwordController.text,
     );
     result.fold(
-      (failure) {
-        emit(LoginError(failure.errMessage));
+      (failure) async {
+        if (failure.errMessage.toLowerCase().contains("verify your email")) {
+          // 1. حفظ الإيميل في الكاش لتقرأه شاشة الـ Verification مباشرة
+
+          await CacheHelper.saveData(
+            key: "userEmail",
+            value: emailController.text.trim(),
+          );
+
+          // 2. إرسال State عدم التفعيل
+          emit(LoginUnverifiedEmailState(failure.errMessage));
+        } else {
+          // إيرور عادي (كلمة سر خاطئة مثلاً)
+          emit(LoginError(failure.errMessage));
+        }
       },
       (data) async {
-        emit(LoginSuccess(data));
+        // emit(LoginSuccess(data));
         if (data.token != null) {
           await CacheTokenManger.saveUserToken(data.token!);
         }
@@ -49,6 +62,7 @@ class LoginCubit extends Cubit<LoginState> {
         if (data.fullName != null) {
           await CacheHelper.saveData(key: "userName", value: data.fullName!);
         }
+        emit(LoginSuccess(data));
       },
     );
   }

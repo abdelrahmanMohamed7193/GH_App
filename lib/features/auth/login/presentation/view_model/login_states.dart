@@ -20,3 +20,8 @@ class LoginTogglePassword extends LoginState {
   final bool obscure;
   LoginTogglePassword(this.obscure);
 }
+
+class LoginUnverifiedEmailState extends LoginState {
+  final String message;
+  LoginUnverifiedEmailState(this.message);
+}

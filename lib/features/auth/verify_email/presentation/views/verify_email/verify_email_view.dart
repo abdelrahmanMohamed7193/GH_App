@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../../../../core/app_services/local_services/cache_helper.dart';
 import '../../../../../../core/app_services/remote_services/service_locator.dart';
 import '../../../../../../core/constants/app_colors.dart';
 import '../../../../../../core/extensions/navigation_extension.dart';
@@ -26,12 +27,14 @@ class _VerifyEmailViewState extends State<VerifyEmailView> {
 
   @override
   Widget build(BuildContext context) {
-    final email = ModalRoute.of(context)!.settings.arguments as String;
-
+    final email =
+        (ModalRoute.of(context)?.settings.arguments as String?) ??
+        (CacheHelper.getData(key: "userEmail") as String?) ??
+        '';
     return BlocProvider(
-      create: (context) => VerifyEmailCubit(
-        getIt.get<VerifyEmailRepoImpl>(),
-      )..emailController.text = email,
+      create: (context) =>
+          VerifyEmailCubit(getIt.get<VerifyEmailRepoImpl>())
+            ..emailController.text = email,
       child: BlocConsumer<VerifyEmailCubit, VerifyEmailState>(
         listener: (context, state) {
           if (state is VerifyEmailSuccess) {
@@ -104,7 +107,9 @@ class _VerifyEmailViewState extends State<VerifyEmailView> {
                         ),
                         GestureDetector(
                           onTap: () {
-                            context.read<VerifyEmailCubit>().resendCode(email: email);
+                            context.read<VerifyEmailCubit>().resendCode(
+                              email: email,
+                            );
                           },
                           child: Text(
                             'إعادة الإرسال',
