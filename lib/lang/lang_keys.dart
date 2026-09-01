@@ -34,6 +34,10 @@ abstract class LangKeys {
   static const newArrivals = "newArrivals";
   static const newArrivalsSubtitle = "newArrivalsSubtitle";
 
+  static const allServices = "allServices";
+  static const services = "services";
+  static const listProperty = "listProperty";
+
   static const skip = "skip";
   static const next = "next";
   static const startNow = "startNow";

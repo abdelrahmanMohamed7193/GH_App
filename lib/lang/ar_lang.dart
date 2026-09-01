@@ -35,6 +35,10 @@ class ArLang {
     "newArrivals": "أحدث العقارات",
     "newArrivalsSubtitle": "تصفح أحدث العقارات المضافة",
 
+    "allServices": "كل الخدمات",
+    "services": "خدمات",
+    "listProperty": "أضف عقارك",
+
     "skip": "تخطي",
     "next": "التالي",
     "startNow": "ابدأ الآن",

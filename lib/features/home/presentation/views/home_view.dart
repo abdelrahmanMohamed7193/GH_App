@@ -1,6 +1,6 @@
 import 'package:aqarat/core/extensions/navigation_extension.dart';
 import 'package:aqarat/core/router/app_routes.dart';
-import 'package:aqarat/features/home/presentation/views/widgets/categories_section_widget.dart';
+import 'package:aqarat/features/company_services/presentation/views/widgets/company_services_section_widget.dart';
 import 'package:aqarat/features/home/presentation/views/widgets/home_search_bar_widget.dart';
 import 'package:aqarat/features/home/presentation/views/widgets/popular_homes_section_widget.dart';
 import 'package:flutter/material.dart';
@@ -25,13 +25,16 @@ class HomeView extends StatelessWidget {
           ),
           SizedBox(height: 12.h),
 
-          // 2. Categories Section (Fixed at top)
-          CategoriesSectionWidget(
+          // 2. Company Services Section (Fixed at top)
+          CompanyServicesSectionWidget(
             onSeeAllTap: () {
-              context.pushNamed(Routes.categories);
+              context.pushNamed(Routes.allCompanyServices);
             },
-            onCategoryTap: (category) {
-              context.pushNamed(Routes.categoryProperties, arguments: category);
+            onServiceTap: (service) {
+              context.pushNamed(
+                _getRouteForServiceId(service.id),
+                arguments: service,
+              );
             },
           ),
           SizedBox(height: 3.h),
@@ -47,8 +50,8 @@ class HomeView extends StatelessWidget {
               },
               onSeeAllTap: () {
                 context.pushNamed(
-                  Routes.popularHomes,
-                  arguments: const {'hasDiscount': true},
+                  Routes.realEstate,
+                  arguments: const {'showOffersOnly': true},
                 );
               },
             ),
@@ -57,10 +60,36 @@ class HomeView extends StatelessWidget {
 
           Padding(
             padding: EdgeInsetsDirectional.symmetric(horizontal: 16.w),
-            child: SellRentBannerWidget(),
+            child: SellRentBannerWidget(
+              onListNowTap: () {
+                // Find List Property service (id 6) from defaultServices
+                final service = CompanyServicesSectionWidget.defaultServices
+                    .firstWhere((s) => s.id == 6);
+                context.pushNamed(Routes.listProperty, arguments: service);
+              },
+            ),
           ),
         ],
       ),
     );
+  }
+
+  String _getRouteForServiceId(int id) {
+    switch (id) {
+      case 1:
+        return Routes.realEstate;
+      case 2:
+        return Routes.hotelRooms;
+      case 3:
+        return Routes.studentHousing;
+      case 4:
+        return Routes.workspaces;
+      case 5:
+        return Routes.companyFormation;
+      case 6:
+        return Routes.listProperty;
+      default:
+        return Routes.realEstate;
+    }
   }
 }

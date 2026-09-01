@@ -2,24 +2,24 @@ import 'package:aqarat/core/constants/app_colors.dart';
 import 'package:aqarat/core/constants/app_properties.dart';
 import 'package:aqarat/core/extensions/navigation_extension.dart';
 import 'package:aqarat/core/router/app_routes.dart';
-import 'package:aqarat/features/layout/data/models/category_model.dart';
+import 'package:aqarat/features/company_services/data/models/service_model.dart';
 import 'package:aqarat/features/popular_homes/presentation/views/widgets/property_grid_card.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-class CategoryPropertiesView extends StatelessWidget {
-  const CategoryPropertiesView({super.key});
+class CompanyFormationView extends StatelessWidget {
+  const CompanyFormationView({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final category =
-        ModalRoute.of(context)!.settings.arguments as CategoryModel;
+    final service = ModalRoute.of(context)!.settings.arguments as ServiceModel?;
 
     return Scaffold(
       backgroundColor: AppColors.scaffoldBackground,
       body: Column(
         children: [
-          _buildAppBar(context, category),
+          _buildAppBar(context, service),
           Expanded(
             child: LayoutBuilder(
               builder: (context, constraints) {
@@ -59,7 +59,8 @@ class CategoryPropertiesView extends StatelessWidget {
     );
   }
 
-  Widget _buildAppBar(BuildContext context, CategoryModel category) {
+  Widget _buildAppBar(BuildContext context, ServiceModel? service) {
+    final title = service?.title.tr() ?? 'Company Formation';
     return Container(
       padding: EdgeInsets.fromLTRB(16.w, 48.h, 16.w, 16.h),
       decoration: BoxDecoration(
@@ -95,7 +96,7 @@ class CategoryPropertiesView extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  category.title.split('\n').first,
+                  title.split('\n').first,
                   style: TextStyle(
                     fontSize: 18.sp,
                     fontWeight: FontWeight.bold,

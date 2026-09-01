@@ -35,6 +35,10 @@ class EnLang {
     "newArrivals": "New Arrivals",
     "newArrivalsSubtitle": "Check out the latest listings",
 
+    "allServices": "All Services",
+    "services": "Services",
+    "listProperty": "List Property",
+
     "skip": "Skip",
     "next": "Next",
     "startNow": "Start Now",

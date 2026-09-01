@@ -1,18 +1,18 @@
-class CategoryModel {
+class ServiceModel {
   final int id;
   final String title;
   final String? imagePath;
   final String? icon;
 
-  const CategoryModel({
+  const ServiceModel({
     required this.id,
     required this.title,
     this.imagePath,
     this.icon,
   });
 
-  factory CategoryModel.fromJson(Map<String, dynamic> json) {
-    return CategoryModel(
+  factory ServiceModel.fromJson(Map<String, dynamic> json) {
+    return ServiceModel(
       id: json['id'] as int? ?? 0,
       title: json['title'] as String? ?? '',
       imagePath: json['imagePath'] as String?,

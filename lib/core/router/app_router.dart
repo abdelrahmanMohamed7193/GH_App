@@ -1,7 +1,11 @@
-import 'package:aqarat/features/categories/presentation/views/categories_view.dart';
-import 'package:aqarat/features/category_properties/presentation/views/category_properties_view.dart';
+import 'package:aqarat/features/company_formation/presentation/views/company_formation_view.dart';
+import 'package:aqarat/features/hotel_rooms/presentation/views/hotel_rooms_view.dart';
+import 'package:aqarat/features/list_property/presentation/views/list_property_view.dart';
 import 'package:aqarat/features/popular_home_details/presentation/views/popular_home_details_view.dart';
 import 'package:aqarat/features/popular_homes/presentation/views/popular_homes_view.dart';
+import 'package:aqarat/features/real_estate/presentation/views/real_estate_view.dart';
+import 'package:aqarat/features/student_housing/presentation/views/student_housing_view.dart';
+import 'package:aqarat/features/workspaces/presentation/views/workspaces_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:page_transition/page_transition.dart';
@@ -13,6 +17,7 @@ import '../../../features/layout/presentation/views/layout_view.dart';
 import '../../../features/onboarding/presentation/views/onboarding/onboarding_view.dart';
 import '../../../features/profile/presentation/views/profile_view.dart';
 import '../../../features/splash/presentation/views/splash/splash_view.dart';
+import '../../features/company_services/presentation/views/all_company_services_view.dart';
 import 'app_routes.dart';
 
 class AppRouter {
@@ -67,14 +72,51 @@ class AppRouter {
           screen: const PopularHomesView(),
           type: PageTransitionType.rightToLeft,
         );
-      case Routes.categories:
+      case Routes.allCompanyServices:
         return transition(
-          screen: const CategoriesView(),
+          screen: const AllCompanyServicesView(),
+          type: PageTransitionType.rightToLeft,
+        );
+      case Routes.realEstate:
+        final args = settings.arguments;
+        bool showOffersOnly = false;
+        if (args is Map && args['showOffersOnly'] == true) {
+          showOffersOnly = true;
+        } else if (args is bool && args == true) {
+          showOffersOnly = true;
+        }
+        return transition(
+          screen: RealEstateView(showOffersOnly: showOffersOnly),
+          type: PageTransitionType.rightToLeft,
+        );
+      case Routes.hotelRooms:
+        return transition(
+          screen: const HotelRoomsView(),
+          type: PageTransitionType.rightToLeft,
+        );
+      case Routes.studentHousing:
+        return transition(
+          screen: const StudentHousingView(),
+          type: PageTransitionType.rightToLeft,
+        );
+      case Routes.workspaces:
+        return transition(
+          screen: const WorkspacesView(),
+          type: PageTransitionType.rightToLeft,
+        );
+      case Routes.companyFormation:
+        return transition(
+          screen: const CompanyFormationView(),
+          type: PageTransitionType.rightToLeft,
+        );
+      case Routes.listProperty:
+        return transition(
+          screen: const ListPropertyView(),
           type: PageTransitionType.rightToLeft,
         );
       case Routes.categoryProperties:
         return transition(
-          screen: const CategoryPropertiesView(),
+          screen: const RealEstateView(),
           type: PageTransitionType.rightToLeft,
         );
       default:

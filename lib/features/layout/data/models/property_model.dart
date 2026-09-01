@@ -8,6 +8,7 @@ class PropertyModel {
   final String status;
   final String imagePath;
   final bool isFavorite;
+  final bool hasOffer;
 
   const PropertyModel({
     required this.id,
@@ -19,6 +20,7 @@ class PropertyModel {
     required this.status,
     required this.imagePath,
     this.isFavorite = false,
+    this.hasOffer = false,
   });
 
   factory PropertyModel.fromJson(Map<String, dynamic> json) {
@@ -32,6 +34,7 @@ class PropertyModel {
       status: json['status'] as String? ?? '',
       imagePath: json['imagePath'] as String? ?? '',
       isFavorite: json['isFavorite'] as bool? ?? false,
+      hasOffer: json['hasOffer'] as bool? ?? false,
     );
   }
 
@@ -46,6 +49,7 @@ class PropertyModel {
       'status': status,
       'imagePath': imagePath,
       'isFavorite': isFavorite,
+      'hasOffer': hasOffer,
     };
   }
 
@@ -59,6 +63,7 @@ class PropertyModel {
     String? status,
     String? imagePath,
     bool? isFavorite,
+    bool? hasOffer,
   }) {
     return PropertyModel(
       id: id ?? this.id,
@@ -70,6 +75,7 @@ class PropertyModel {
       status: status ?? this.status,
       imagePath: imagePath ?? this.imagePath,
       isFavorite: isFavorite ?? this.isFavorite,
+      hasOffer: hasOffer ?? this.hasOffer,
     );
   }
 }

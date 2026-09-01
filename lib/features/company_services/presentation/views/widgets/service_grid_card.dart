@@ -1,15 +1,16 @@
 import 'package:aqarat/core/constants/app_colors.dart';
-import 'package:aqarat/features/layout/data/models/category_model.dart';
+import 'package:aqarat/features/company_services/data/models/service_model.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:shimmer/shimmer.dart';
 
-class CategoryGridCard extends StatelessWidget {
-  final CategoryModel category;
+class ServiceGridCard extends StatelessWidget {
+  final ServiceModel category;
   final VoidCallback onTap;
 
-  const CategoryGridCard({
+  const ServiceGridCard({
     super.key,
     required this.category,
     required this.onTap,
@@ -123,14 +124,11 @@ class CategoryGridCard extends StatelessWidget {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [
-              Colors.transparent,
-              Colors.black.withValues(alpha: 0.7),
-            ],
+            colors: [Colors.transparent, Colors.black.withValues(alpha: 0.7)],
           ),
         ),
         child: Text(
-          category.title,
+          category.title.tr(),
           textAlign: TextAlign.center,
           maxLines: 2,
           overflow: TextOverflow.ellipsis,

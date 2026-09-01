@@ -1,21 +1,25 @@
 import 'package:aqarat/core/constants/app_colors.dart';
+import 'package:aqarat/core/constants/app_properties.dart';
 import 'package:aqarat/core/extensions/navigation_extension.dart';
 import 'package:aqarat/core/router/app_routes.dart';
-import 'package:aqarat/features/categories/presentation/views/widgets/category_grid_card.dart';
-import 'package:aqarat/features/home/presentation/views/widgets/categories_section_widget.dart';
+import 'package:aqarat/features/company_services/data/models/service_model.dart';
+import 'package:aqarat/features/popular_homes/presentation/views/widgets/property_grid_card.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-class CategoriesView extends StatelessWidget {
-  const CategoriesView({super.key});
+class HotelRoomsView extends StatelessWidget {
+  const HotelRoomsView({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final service = ModalRoute.of(context)!.settings.arguments as ServiceModel?;
+
     return Scaffold(
       backgroundColor: AppColors.scaffoldBackground,
       body: Column(
         children: [
-          _buildAppBar(context),
+          _buildAppBar(context, service),
           Expanded(
             child: LayoutBuilder(
               builder: (context, constraints) {
@@ -29,20 +33,20 @@ class CategoriesView extends StatelessWidget {
                       crossAxisCount: crossAxisCount,
                       mainAxisSpacing: 14.h,
                       crossAxisSpacing: 14.w,
-                      childAspectRatio: 0.85,
+                      childAspectRatio: 0.68,
                     ),
-                    itemCount: CategoriesSectionWidget.defaultCategories.length,
+                    itemCount: AppProperties.defaultProperties.length,
                     itemBuilder: (context, index) {
-                      final category =
-                          CategoriesSectionWidget.defaultCategories[index];
-                      return CategoryGridCard(
-                        category: category,
+                      final property = AppProperties.defaultProperties[index];
+                      return PropertyGridCard(
+                        property: property,
                         onTap: () {
                           context.pushNamed(
-                            Routes.categoryProperties,
-                            arguments: category,
+                            Routes.popularHomeDetails,
+                            arguments: property,
                           );
                         },
+                        onFavoriteTap: () {},
                       );
                     },
                   ),
@@ -55,7 +59,8 @@ class CategoriesView extends StatelessWidget {
     );
   }
 
-  Widget _buildAppBar(BuildContext context) {
+  Widget _buildAppBar(BuildContext context, ServiceModel? service) {
+    final title = service?.title.tr() ?? 'Hotel Rooms';
     return Container(
       padding: EdgeInsets.fromLTRB(16.w, 48.h, 16.w, 16.h),
       decoration: BoxDecoration(
@@ -87,22 +92,40 @@ class CategoriesView extends StatelessWidget {
           ),
           SizedBox(width: 12.w),
           Expanded(
-            child: Text(
-              'All Categories',
-              style: TextStyle(
-                fontSize: 18.sp,
-                fontWeight: FontWeight.bold,
-                color: AppColors.textPrimary,
-                fontFamily: 'Cairo',
-              ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title.split('\n').first,
+                  style: TextStyle(
+                    fontSize: 18.sp,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.textPrimary,
+                    fontFamily: 'Cairo',
+                  ),
+                ),
+                SizedBox(height: 2.h),
+                Text(
+                  '${AppProperties.defaultProperties.length} properties',
+                  style: TextStyle(
+                    fontSize: 12.sp,
+                    color: AppColors.textSecondary,
+                    fontFamily: 'Cairo',
+                  ),
+                ),
+              ],
             ),
           ),
-          Text(
-            '${CategoriesSectionWidget.defaultCategories.length} categories',
-            style: TextStyle(
-              fontSize: 12.sp,
-              color: AppColors.textSecondary,
-              fontFamily: 'Cairo',
+          Container(
+            padding: EdgeInsets.all(8.w),
+            decoration: const BoxDecoration(
+              color: AppColors.surfaceVariant,
+              shape: BoxShape.circle,
+            ),
+            child: Icon(
+              Icons.filter_list_rounded,
+              size: 18.sp,
+              color: AppColors.textPrimary,
             ),
           ),
         ],

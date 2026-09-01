@@ -15,6 +15,7 @@ class AppProperties {
       imagePath:
           'https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=800&q=80',
       isFavorite: false,
+      hasOffer: true,
     ),
     PropertyModel(
       id: 2,
@@ -27,6 +28,7 @@ class AppProperties {
       imagePath:
           'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80',
       isFavorite: true,
+      hasOffer: true,
     ),
     PropertyModel(
       id: 3,
@@ -39,6 +41,7 @@ class AppProperties {
       imagePath:
           'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80',
       isFavorite: false,
+      hasOffer: true,
     ),
     PropertyModel(
       id: 4,

@@ -11,6 +11,12 @@ class Routes {
   static const String profile = '/profile';
   static const String popularHomeDetails = '/popularHomeDetails';
   static const String popularHomes = '/popularHomes';
-  static const String categories = '/categories';
+  static const String allCompanyServices = '/all-company-services';
   static const String categoryProperties = '/categoryProperties';
+  static const String realEstate = '/real-estate';
+  static const String hotelRooms = '/hotel-rooms';
+  static const String studentHousing = '/student-housing';
+  static const String workspaces = '/workspaces';
+  static const String companyFormation = '/company-formation';
+  static const String listProperty = '/list-property';
 }
