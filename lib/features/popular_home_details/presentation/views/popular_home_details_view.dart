@@ -1,6 +1,7 @@
+import 'package:aqarat/core/constants/app_colors.dart';
 import 'package:aqarat/core/extensions/navigation_extension.dart';
+import 'package:aqarat/features/popular_home_details/presentation/view_model/properties_details_cubit.dart';
 import 'package:aqarat/features/popular_home_details/presentation/view_model/properties_details_states.dart';
-import 'package:aqarat/features/real_estate/data/models/property_model.dart';
 import 'package:aqarat/features/popular_home_details/presentation/views/widgets/details_bottom_bar.dart';
 import 'package:aqarat/features/popular_home_details/presentation/views/widgets/details_description_section.dart';
 import 'package:aqarat/features/popular_home_details/presentation/views/widgets/details_image_header.dart';
@@ -11,42 +12,126 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import 'package:aqarat/core/constants/app_colors.dart';
-
 import '../../../../core/app_services/remote_services/service_locator.dart';
 import '../../data/repos/properties_details_repos_impl.dart';
-import '../view_model/properties_details_cubit.dart';
 
 class PopularHomeDetailsView extends StatelessWidget {
-  const PopularHomeDetailsView({super.key, required this.propertyId});
+  const PopularHomeDetailsView({
+    super.key,
+    required this.propertyId,
+  });
+
   final int propertyId;
+
   @override
   Widget build(BuildContext context) {
-    // final property =
-    //     ModalRoute.of(context)!.settings.arguments as PropertyModel;
     return BlocProvider(
-      create: (context) => PropertiesDetailCubit(getIt.get<PropertiesDetailsRepoImpl>())..getPropertiesDetails(propertyId: propertyId),
-      child: BlocConsumer<PropertiesDetailCubit , PropertiesDetailsState>(
-        listener: (context,state){},
-        builder: (context,state){
-          var propertiesDetailCubit = context.read<PropertiesDetailCubit>();
-          var property;
-          if(propertiesDetailCubit.propertiesDetailsModel!=null){
-              property = propertiesDetailCubit.propertiesDetailsModel;
-          }
-          return
-     state is PropertiesDetailsLoading ? Scaffold(
-            body: Center(
-              child: CircularProgressIndicator(),
-            ),
-          ) :
-    state is PropertiesDetailsError ?  Scaffold(
-      body: Center(
-        child: Text(state.message),
+      create: (context) =>
+      PropertiesDetailCubit(
+        getIt.get<PropertiesDetailsRepoImpl>(),
+      )..getPropertiesDetails(
+        propertyId: propertyId,
       ),
-    ):
-            Scaffold(
+      child: BlocBuilder<PropertiesDetailCubit, PropertiesDetailsState>(
+        builder: (context, state) {
+          // =====================================================
+          // Loading
+          // =====================================================
+
+          if (state is PropertiesDetailsLoading) {
+            return const Scaffold(
+              body: Center(
+                child: CircularProgressIndicator(),
+              ),
+            );
+          }
+
+          // =====================================================
+          // Error
+          // =====================================================
+
+          if (state is PropertiesDetailsError) {
+            return Scaffold(
+              backgroundColor: AppColors.scaffoldBackground,
+              body: Center(
+                child: Padding(
+                  padding: EdgeInsets.all(24.w),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(
+                        Icons.error_outline_rounded,
+                        size: 60.sp,
+                        color: AppColors.error,
+                      ),
+                      SizedBox(height: 16.h),
+                      Text(
+                        state.message,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 14.sp,
+                          color: AppColors.textPrimary,
+                          fontFamily: 'Cairo',
+                        ),
+                      ),
+                      SizedBox(height: 20.h),
+                      ElevatedButton.icon(
+                        onPressed: () {
+                          context
+                              .read<PropertiesDetailCubit>()
+                              .getPropertiesDetails(
+                            propertyId: propertyId,
+                          );
+                        },
+                        icon: const Icon(
+                          Icons.refresh_rounded,
+                        ),
+                        label: const Text(
+                          'Retry',
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            );
+          }
+
+          // =====================================================
+          // Get Property
+          // =====================================================
+
+          final cubit = context.read<PropertiesDetailCubit>();
+
+          final property = cubit.propertiesDetailsModel;
+
+          // =====================================================
+          // No Data
+          // =====================================================
+
+          if (property == null) {
+            return Scaffold(
+              backgroundColor: AppColors.scaffoldBackground,
+              body: Center(
+                child: Text(
+                  'Property not found',
+                  style: TextStyle(
+                    fontSize: 16.sp,
+                    color: AppColors.textPrimary,
+                    fontFamily: 'Cairo',
+                  ),
+                ),
+              ),
+            );
+          }
+
+          // =====================================================
+          // Success
+          // =====================================================
+
+          return Scaffold(
             backgroundColor: AppColors.scaffoldBackground,
+
             body: CustomScrollView(
               physics: const BouncingScrollPhysics(),
               slivers: [
@@ -55,6 +140,7 @@ class PopularHomeDetailsView extends StatelessWidget {
                   onBackTap: () => context.pop(),
                   onFavoriteTap: () {},
                 ),
+
                 SliverToBoxAdapter(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -73,6 +159,11 @@ class PopularHomeDetailsView extends StatelessWidget {
                 ),
               ],
             ),
+
+            // =====================================================
+            // Bottom Bar
+            // =====================================================
+
             bottomSheet: DetailsBottomBar(
               onCallTap: () {},
               onChatTap: () {},

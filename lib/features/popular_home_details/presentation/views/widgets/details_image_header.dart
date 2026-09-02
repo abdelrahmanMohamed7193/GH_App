@@ -46,7 +46,7 @@ class DetailsImageHeader extends StatelessWidget {
           fit: StackFit.expand,
           children: [
             CachedNetworkImage(
-              imageUrl: property.imageUrls!.first,
+              imageUrl:property.imageUrls!.isNotEmpty ?  property.imageUrls!.first : "",
               fit: BoxFit.cover,
               placeholder: (_, _) => Shimmer.fromColors(
                 baseColor: Colors.grey.shade300,

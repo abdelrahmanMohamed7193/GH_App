@@ -1,0 +1,711 @@
+import 'package:aqarat/core/constants/app_colors.dart';
+import 'package:aqarat/core/extensions/navigation_extension.dart';
+import 'package:aqarat/features/properties/data/models/properties_model.dart';
+import 'package:aqarat/features/properties/presentation/view_model/properties_cubit.dart';
+import 'package:aqarat/features/properties/presentation/view_model/properties_states.dart';
+import 'package:aqarat/features/properties/presentation/widgets/property_card.dart';
+import 'package:aqarat/lang/lang_keys.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../../../../core/app_services/remote_services/service_locator.dart';
+import '../../../../core/router/app_routes.dart';
+import '../../data/repos/properties_repos_impl.dart';
+
+class PropertiesView extends StatefulWidget {
+  const PropertiesView({super.key, required this.categoryName});
+  final String categoryName;
+  @override
+  State<PropertiesView> createState() => _PropertiesViewState();
+}
+
+class _PropertiesViewState extends State<PropertiesView> {
+  late final ScrollController _scrollController;
+
+  @override
+  void initState() {
+    super.initState();
+    _scrollController = ScrollController();
+
+    _scrollController.addListener(_onScroll);
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+
+      context.read<PropertiesCubit>().getAllProperties();
+    });
+  }
+
+  // =========================================================
+  // Pagination
+  // =========================================================
+
+  void _onScroll() {
+    if (!_scrollController.hasClients) return;
+
+    final position = _scrollController.position;
+
+    if (position.pixels >= position.maxScrollExtent - 300) {
+      context.read<PropertiesCubit>().loadMore();
+    }
+  }
+
+  @override
+  void dispose() {
+    _scrollController
+      ..removeListener(_onScroll)
+      ..dispose();
+
+    super.dispose();
+  }
+
+  // =========================================================
+  // Build
+  // =========================================================
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.scaffoldBackground,
+      body: BlocBuilder<PropertiesCubit, PropertiesState>(
+        builder: (context, state) {
+          // ===================================================
+          // Initial
+          // ===================================================
+
+          if (state is PropertiesInitial) {
+            return const SizedBox.shrink();
+          }
+
+          // ===================================================
+          // First Loading
+          // ===================================================
+
+          if (state is PropertiesLoading) {
+            return _buildLoading();
+          }
+
+          // ===================================================
+          // First Failure
+          // ===================================================
+
+          if (state is PropertiesFailure) {
+            return _buildFailure(
+              message: state.message,
+            );
+          }
+
+          // ===================================================
+          // Success
+          // ===================================================
+
+          if (state is PropertiesSuccess) {
+            return _buildContent(
+              properties: state.properties,
+              hasMore: state.hasMore,
+            );
+          }
+
+          // ===================================================
+          // Pagination Loading
+          // ===================================================
+
+          if (state is PropertiesPaginationLoading) {
+            return _buildContent(
+              properties: state.properties,
+              hasMore: true,
+              showPaginationLoader: true,
+            );
+          }
+
+          // ===================================================
+          // Pagination Failure
+          // ===================================================
+
+          if (state is PropertiesPaginationFailure) {
+            return _buildContent(
+              properties: state.properties,
+              hasMore: true,
+              paginationError: state.message,
+            );
+          }
+
+          return const SizedBox.shrink();
+        },
+      ),
+    );
+  }
+
+  // =========================================================
+  // Content
+  // =========================================================
+
+  Widget _buildContent({
+    required PropertiesModel properties,
+    required bool hasMore,
+    bool showPaginationLoader = false,
+    String? paginationError,
+  }) {
+    final items = properties.items ?? [];
+
+    // =======================================================
+    // Empty
+    // =======================================================
+
+    if (items.isEmpty) {
+      return Column(
+        children: [
+          _buildTopBar(
+            context,
+            properties.totalCount ?? 0,
+          ),
+          Expanded(
+            child: _buildEmpty(),
+          ),
+        ],
+      );
+    }
+
+    // =======================================================
+    // Grid
+    // =======================================================
+
+    return Column(
+      children: [
+        _buildTopBar(
+          context,
+          properties.totalCount ?? items.length,
+        ),
+
+        Expanded(
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final crossAxisCount =
+              constraints.maxWidth > 900
+                  ? 4
+                  : constraints.maxWidth > 600
+                  ? 3
+                  : 2;
+
+              return RefreshIndicator(
+                onRefresh: () async {
+                  await context
+                      .read<PropertiesCubit>()
+                      .refreshProperties();
+                },
+                child: GridView.builder(
+                  controller: _scrollController,
+                  physics: const AlwaysScrollableScrollPhysics(
+                    parent: BouncingScrollPhysics(),
+                  ),
+                  padding: EdgeInsets.only(
+                    left: 16.w,
+                    right: 16.w,
+                    top: 16.h,
+                    bottom: 24.h,
+                  ),
+                  gridDelegate:
+                  SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: crossAxisCount,
+                    mainAxisSpacing: 14.h,
+                    crossAxisSpacing: 14.w,
+                    childAspectRatio: 0.68,
+                  ),
+
+                  // إضافة عنصر للـ loader أو error
+                  itemCount: items.length +
+                      ((showPaginationLoader || paginationError != null)
+                          ? 1
+                          : 0),
+
+                  itemBuilder: (context, index) {
+                    // =================================================
+                    // Pagination Loader / Error
+                    // =================================================
+
+                    if (index >= items.length) {
+                      if (paginationError != null) {
+                        return _buildPaginationError(
+                          paginationError,
+                        );
+                      }
+
+                      return _buildPaginationLoader();
+                    }
+
+                    // =================================================
+                    // Property
+                    // =================================================
+
+                    final property = items[index];
+
+                    return PropertyCard(
+                      property: property,
+                      onTap: () {
+                        context.pushNamed(
+                          Routes.popularHomeDetails,
+                          arguments: {
+                            'propertyId': property.id,
+                          },
+                        );
+                      },
+                      onFavoriteTap: () {
+                        // TODO: Favorite
+                      },
+                    );
+                  },
+                ),
+              );
+            },
+          ),
+        ),
+      ],
+    );
+  }
+
+  // =========================================================
+  // Top Bar
+  // =========================================================
+
+  Widget _buildTopBar(
+      BuildContext context,
+      int count,
+      ) {
+    return Container(
+      padding: EdgeInsets.fromLTRB(
+        16.w,
+        48.h,
+        16.w,
+        16.h,
+      ),
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.04),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
+        ],
+      ),
+      child: Row(
+        children: [
+          // ===================================================
+          // Back
+          // ===================================================
+
+          GestureDetector(
+            onTap: () => context.pop(),
+            child: Container(
+              padding: EdgeInsets.all(8.w),
+              decoration: const BoxDecoration(
+                color: AppColors.surfaceVariant,
+                shape: BoxShape.circle,
+              ),
+              child: Icon(
+                Icons.arrow_back_ios_new_rounded,
+                size: 18.sp,
+                color: AppColors.textPrimary,
+              ),
+            ),
+          ),
+
+          SizedBox(width: 12.w),
+
+          // ===================================================
+          // Title
+          // ===================================================
+
+          Expanded(
+            child: Column(
+              crossAxisAlignment:
+              CrossAxisAlignment.start,
+              children: [
+                Text(
+                  LangKeys.realEstate.tr(),
+                  style: TextStyle(
+                    fontSize: 18.sp,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.textPrimary,
+                    fontFamily: 'Cairo',
+                  ),
+                ),
+
+                SizedBox(height: 2.h),
+
+                Text(
+                  '$count properties',
+                  style: TextStyle(
+                    fontSize: 12.sp,
+                    color: AppColors.textSecondary,
+                    fontFamily: 'Cairo',
+                  ),
+                ),
+              ],
+            ),
+          ),
+
+          // ===================================================
+          // Filter
+          // ===================================================
+
+          GestureDetector(
+            onTap: () {
+              // TODO: Open Filters
+            },
+            child: Container(
+              padding: EdgeInsets.all(8.w),
+              decoration: const BoxDecoration(
+                color: AppColors.surfaceVariant,
+                shape: BoxShape.circle,
+              ),
+              child: Icon(
+                Icons.filter_list_rounded,
+                size: 18.sp,
+                color: AppColors.textPrimary,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // =========================================================
+  // Loading
+  // =========================================================
+
+  Widget _buildLoading() {
+    return Column(
+      children: [
+        _buildTopBar(context, 0),
+
+        Expanded(
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final crossAxisCount =
+              constraints.maxWidth > 900
+                  ? 4
+                  : constraints.maxWidth > 600
+                  ? 3
+                  : 2;
+
+              return GridView.builder(
+                padding: EdgeInsets.all(16.w),
+                physics: const NeverScrollableScrollPhysics(),
+                gridDelegate:
+                SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: crossAxisCount,
+                  mainAxisSpacing: 14.h,
+                  crossAxisSpacing: 14.w,
+                  childAspectRatio: 0.68,
+                ),
+                itemCount: 6,
+                itemBuilder: (context, index) {
+                  return _buildPropertyShimmer();
+                },
+              );
+            },
+          ),
+        ),
+      ],
+    );
+  }
+
+  // =========================================================
+  // Shimmer Placeholder
+  // =========================================================
+
+  Widget _buildPropertyShimmer() {
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.surfaceVariant,
+        borderRadius: BorderRadius.circular(16.r),
+      ),
+      child: Column(
+        children: [
+          Expanded(
+            flex: 6,
+            child: Container(
+              decoration: BoxDecoration(
+                color: AppColors.surfaceVariant,
+                borderRadius: BorderRadius.vertical(
+                  top: Radius.circular(16.r),
+                ),
+              ),
+            ),
+          ),
+
+          Expanded(
+            flex: 4,
+            child: Padding(
+              padding: EdgeInsets.all(12.w),
+              child: Column(
+                crossAxisAlignment:
+                CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    height: 12.h,
+                    width: double.infinity,
+                    decoration: BoxDecoration(
+                      color: AppColors.surface,
+                      borderRadius:
+                      BorderRadius.circular(6.r),
+                    ),
+                  ),
+
+                  SizedBox(height: 10.h),
+
+                  Container(
+                    height: 10.h,
+                    width: 100.w,
+                    decoration: BoxDecoration(
+                      color: AppColors.surface,
+                      borderRadius:
+                      BorderRadius.circular(6.r),
+                    ),
+                  ),
+
+                  SizedBox(height: 10.h),
+
+                  Container(
+                    height: 10.h,
+                    width: 70.w,
+                    decoration: BoxDecoration(
+                      color: AppColors.surface,
+                      borderRadius:
+                      BorderRadius.circular(6.r),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // =========================================================
+  // Empty
+  // =========================================================
+
+  Widget _buildEmpty() {
+    return Center(
+      child: Padding(
+        padding: EdgeInsets.symmetric(
+          horizontal: 32.w,
+        ),
+        child: Column(
+          mainAxisAlignment:
+          MainAxisAlignment.center,
+          children: [
+            Container(
+              padding: EdgeInsets.all(20.w),
+              decoration: const BoxDecoration(
+                color: AppColors.surfaceVariant,
+                shape: BoxShape.circle,
+              ),
+              child: Icon(
+                Icons.home_work_outlined,
+                size: 50.sp,
+                color: AppColors.textSecondary,
+              ),
+            ),
+
+            SizedBox(height: 20.h),
+
+            Text(
+              'No properties found',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 18.sp,
+                fontWeight: FontWeight.bold,
+                color: AppColors.textPrimary,
+                fontFamily: 'Cairo',
+              ),
+            ),
+
+            SizedBox(height: 8.h),
+
+            Text(
+              'There are no properties available at the moment.',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 13.sp,
+                color: AppColors.textSecondary,
+                fontFamily: 'Cairo',
+              ),
+            ),
+
+            SizedBox(height: 20.h),
+
+            ElevatedButton.icon(
+              onPressed: () {
+                context
+                    .read<PropertiesCubit>()
+                    .refreshProperties();
+              },
+              icon: const Icon(
+                Icons.refresh_rounded,
+              ),
+              label: const Text(
+                'Try Again',
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // =========================================================
+  // First Error
+  // =========================================================
+
+  Widget _buildFailure({
+    required String message,
+  }) {
+    return Column(
+      children: [
+        _buildTopBar(context, 0),
+
+        Expanded(
+          child: Center(
+            child: Padding(
+              padding: EdgeInsets.symmetric(
+                horizontal: 32.w,
+              ),
+              child: Column(
+                mainAxisAlignment:
+                MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    Icons.error_outline_rounded,
+                    size: 60.sp,
+                    color: AppColors.error,
+                  ),
+
+                  SizedBox(height: 16.h),
+
+                  Text(
+                    'Something went wrong',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 18.sp,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.textPrimary,
+                      fontFamily: 'Cairo',
+                    ),
+                  ),
+
+                  SizedBox(height: 8.h),
+
+                  Text(
+                    message,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 13.sp,
+                      color: AppColors.textSecondary,
+                      fontFamily: 'Cairo',
+                    ),
+                  ),
+
+                  SizedBox(height: 20.h),
+
+                  ElevatedButton.icon(
+                    onPressed: () {
+                      context
+                          .read<PropertiesCubit>()
+                          .getAllProperties(
+                        refresh: true,
+                      );
+                    },
+                    icon: const Icon(
+                      Icons.refresh_rounded,
+                    ),
+                    label: const Text(
+                      'Retry',
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  // =========================================================
+  // Pagination Loader
+  // =========================================================
+
+  Widget _buildPaginationLoader() {
+    return Center(
+      child: SizedBox(
+        width: 28.w,
+        height: 28.w,
+        child: const CircularProgressIndicator(),
+      ),
+    );
+  }
+
+  // =========================================================
+  // Pagination Error
+  // =========================================================
+
+  Widget _buildPaginationError(
+      String message,
+      ) {
+    return Container(
+      margin: EdgeInsets.symmetric(
+        vertical: 20.h,
+      ),
+      padding: EdgeInsets.all(12.w),
+      decoration: BoxDecoration(
+        color: AppColors.surfaceVariant,
+        borderRadius: BorderRadius.circular(12.r),
+      ),
+      child: Column(
+        mainAxisAlignment:
+        MainAxisAlignment.center,
+        children: [
+          Icon(
+            Icons.error_outline_rounded,
+            size: 28.sp,
+            color: AppColors.error,
+          ),
+
+          SizedBox(height: 8.h),
+
+          Text(
+            'Failed to load more',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 12.sp,
+              fontWeight: FontWeight.bold,
+              color: AppColors.textPrimary,
+              fontFamily: 'Cairo',
+            ),
+          ),
+
+          SizedBox(height: 8.h),
+
+          IconButton(
+            onPressed: () {
+              context
+                  .read<PropertiesCubit>()
+                  .loadMore();
+            },
+            icon: const Icon(
+              Icons.refresh_rounded,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

@@ -19,7 +19,8 @@ import '../../../features/onboarding/presentation/views/onboarding/onboarding_vi
 import '../../../features/profile/presentation/views/profile_view.dart';
 import '../../../features/splash/presentation/views/splash/splash_view.dart';
 import '../../features/company_services/presentation/views/all_company_services_view.dart';
-import '../../features/properties/data/models/property_model.dart';
+import '../../features/properties/data/models/properties_model.dart';
+import '../../features/properties/presentation/views/properties_view.dart';
 import 'app_routes.dart';
 
 class AppRouter {
@@ -73,6 +74,13 @@ class AppRouter {
           screen: PopularHomeDetailsView(
             propertyId: propertyId,
           ),
+          type: PageTransitionType.rightToLeft,
+        );
+      case Routes.properties:
+        final args = settings.arguments as Map<String, dynamic>;
+        final String categoryName = args['categoryName'] as String;
+        return transition(
+          screen: PropertiesView(categoryName : categoryName),
           type: PageTransitionType.rightToLeft,
         );
       case Routes.popularHomes:

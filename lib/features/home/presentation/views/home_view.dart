@@ -31,10 +31,13 @@ class HomeView extends StatelessWidget {
               context.pushNamed(Routes.allCompanyServices);
             },
             onServiceTap: (service) {
-              context.pushNamed(
-                _getRouteForServiceId(service.id),
-                arguments: service,
-              );
+              context.pushNamed(Routes.properties,arguments: {
+                "categoryName" : service.title,
+              });
+              // context.pushNamed(
+              //   _getRouteForServiceId(service.id),
+              //   arguments: service,
+              // );
             },
           ),
           SizedBox(height: 3.h),

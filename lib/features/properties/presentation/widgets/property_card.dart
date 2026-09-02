@@ -1,5 +1,5 @@
 import 'package:aqarat/core/constants/app_colors.dart';
-import 'package:aqarat/features/properties/data/models/property_model.dart';
+import 'package:aqarat/features/properties/data/models/properties_model.dart';
 import 'package:aqarat/lang/lang_keys.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -8,7 +8,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:shimmer/shimmer.dart';
 
 class PropertyCard extends StatelessWidget {
-  final PropertyModel property;
+  final Items property;
+
   final VoidCallback? onTap;
   final VoidCallback? onFavoriteTap;
 
@@ -46,35 +47,54 @@ class PropertyCard extends StatelessWidget {
     );
   }
 
+  // =========================================================
+  // Image
+  // =========================================================
+
   Widget _buildImage() {
+    final String imageUrl = _getFirstImage();
+
     return Expanded(
       flex: 5,
       child: Stack(
         children: [
           ClipRRect(
-            borderRadius: BorderRadius.vertical(top: Radius.circular(18.r)),
+            borderRadius: BorderRadius.vertical(
+              top: Radius.circular(18.r),
+            ),
             child: SizedBox(
               width: double.infinity,
               height: double.infinity,
-              child: property.imageUrl.startsWith('http')
+              child: imageUrl.isNotEmpty &&
+                  imageUrl.startsWith('http')
                   ? CachedNetworkImage(
-                      imageUrl: property.imageUrl,
-                      fit: BoxFit.cover,
-                      placeholder: (_, _) => Shimmer.fromColors(
-                        baseColor: Colors.grey.shade300,
-                        highlightColor: Colors.grey.shade100,
-                        child: Container(color: Colors.white),
-                      ),
-                      errorWidget: (_, _, _) => _buildPlaceholder(),
-                    )
+                imageUrl: imageUrl,
+                fit: BoxFit.cover,
+                placeholder: (_, __) {
+                  return _buildShimmer();
+                },
+                errorWidget: (_, __, ___) {
+                  return _buildPlaceholder();
+                },
+              )
                   : _buildPlaceholder(),
             ),
           ),
+
+          // ===================================================
+          // Status Badge
+          // ===================================================
+
           PositionedDirectional(
             top: 10.h,
             start: 10.w,
-            child: _buildTagBadge(),
+            child: _buildStatusBadge(),
           ),
+
+          // ===================================================
+          // Favorite
+          // ===================================================
+
           PositionedDirectional(
             top: 10.h,
             end: 10.w,
@@ -84,6 +104,43 @@ class PropertyCard extends StatelessWidget {
       ),
     );
   }
+
+  // =========================================================
+  // Get First Image
+  // =========================================================
+
+  String _getFirstImage() {
+    if (property.imageUrls == null ||
+        property.imageUrls!.isEmpty) {
+      return '';
+    }
+
+    final image = property.imageUrls!.first;
+
+    if (image == null) {
+      return '';
+    }
+
+    return image.toString();
+  }
+
+  // =========================================================
+  // Shimmer
+  // =========================================================
+
+  Widget _buildShimmer() {
+    return Shimmer.fromColors(
+      baseColor: Colors.grey.shade300,
+      highlightColor: Colors.grey.shade100,
+      child: Container(
+        color: Colors.white,
+      ),
+    );
+  }
+
+  // =========================================================
+  // Placeholder
+  // =========================================================
 
   Widget _buildPlaceholder() {
     return Container(
@@ -98,15 +155,22 @@ class PropertyCard extends StatelessWidget {
     );
   }
 
-  Widget _buildTagBadge() {
+  // =========================================================
+  // Status Badge
+  // =========================================================
+
+  Widget _buildStatusBadge() {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
+      padding: EdgeInsets.symmetric(
+        horizontal: 10.w,
+        vertical: 4.h,
+      ),
       decoration: BoxDecoration(
         color: Colors.white.withValues(alpha: 0.92),
         borderRadius: BorderRadius.circular(14.r),
       ),
       child: Text(
-        _getTransactionLabel(),
+        _getStatusLabel(),
         style: TextStyle(
           fontSize: 10.sp,
           fontWeight: FontWeight.bold,
@@ -116,6 +180,36 @@ class PropertyCard extends StatelessWidget {
       ),
     );
   }
+
+  // =========================================================
+  // Status Label
+  // =========================================================
+
+  String _getStatusLabel() {
+    final status = property.status?.toLowerCase() ?? '';
+
+    if (status.contains('rent') ||
+        status.contains('إيجار')) {
+      return LangKeys.forRent.tr();
+    }
+
+    if (status.contains('sale') ||
+        status.contains('sell') ||
+        status.contains('بيع')) {
+      return LangKeys.forBuy.tr();
+    }
+
+    if (property.status != null &&
+        property.status!.isNotEmpty) {
+      return property.status!;
+    }
+
+    return LangKeys.realEstate.tr();
+  }
+
+  // =========================================================
+  // Favorite Button
+  // =========================================================
 
   Widget _buildFavoriteButton() {
     return GestureDetector(
@@ -127,27 +221,54 @@ class PropertyCard extends StatelessWidget {
           shape: BoxShape.circle,
         ),
         child: Icon(
-          property.isFavorite
-              ? Icons.favorite_rounded
-              : Icons.favorite_border_rounded,
+          Icons.favorite_border_rounded,
           size: 16.sp,
-          color: property.isFavorite ? AppColors.error : AppColors.textPrimary,
+          color: AppColors.textPrimary,
         ),
       ),
     );
   }
 
+  // =========================================================
+  // Info
+  // =========================================================
+
   Widget _buildInfo() {
     return Expanded(
       flex: 4,
       child: Padding(
-        padding: EdgeInsets.fromLTRB(12.w, 10.h, 12.w, 10.h),
+        padding: EdgeInsets.fromLTRB(
+          12.w,
+          10.h,
+          12.w,
+          10.h,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
+            // =================================================
+            // Title
+            // =================================================
+
             Text(
-              property.price,
+              property.title ?? '',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 14.sp,
+                fontWeight: FontWeight.bold,
+                color: AppColors.textPrimary,
+                fontFamily: 'Cairo',
+              ),
+            ),
+
+            // =================================================
+            // Price
+            // =================================================
+
+            Text(
+              _formatPrice(),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
@@ -157,6 +278,11 @@ class PropertyCard extends StatelessWidget {
                 fontFamily: 'Cairo',
               ),
             ),
+
+            // =================================================
+            // Location
+            // =================================================
+
             Row(
               children: [
                 Icon(
@@ -167,7 +293,7 @@ class PropertyCard extends StatelessWidget {
                 SizedBox(width: 2.w),
                 Expanded(
                   child: Text(
-                    property.city,
+                    _getLocation(),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
@@ -179,26 +305,33 @@ class PropertyCard extends StatelessWidget {
                 ),
               ],
             ),
+
+            // =================================================
+            // Area + Category
+            // =================================================
+
             Row(
-              mainAxisSize: MainAxisSize.min,
               children: [
-                _buildSpecItem(
-                  icon: Icons.bed_outlined,
-                  text: '${property.bedroomsCount} ${LangKeys.bed.tr()}',
-                  color: AppColors.specBed,
-                ),
-                SizedBox(width: 6.w),
-                _buildSpecItem(
-                  icon: Icons.bathtub_outlined,
-                  text: '${property.bathroomsCount} ${LangKeys.bath.tr()}',
-                  color: AppColors.specBath,
-                ),
-                SizedBox(width: 6.w),
-                _buildSpecItem(
-                  icon: Icons.square_foot_rounded,
-                  text: '${property.areaInMeters.toInt()} ${LangKeys.sqm.tr()}',
-                  color: AppColors.specArea,
-                ),
+                if (property.areaInMeters != null)
+                  _buildSpecItem(
+                    icon: Icons.square_foot_rounded,
+                    text:
+                    '${property.areaInMeters} ${LangKeys.sqm.tr()}',
+                    color: AppColors.specArea,
+                  ),
+
+                if (property.areaInMeters != null &&
+                    property.category != null &&
+                    property.category!.isNotEmpty)
+                  SizedBox(width: 8.w),
+
+                if (property.category != null &&
+                    property.category!.isNotEmpty)
+                  _buildSpecItem(
+                    icon: Icons.home_work_outlined,
+                    text: property.category!,
+                    color: AppColors.primary,
+                  ),
               ],
             ),
           ],
@@ -207,34 +340,84 @@ class PropertyCard extends StatelessWidget {
     );
   }
 
+  // =========================================================
+  // Price Formatter
+  // =========================================================
+
+  String _formatPrice() {
+    if (property.price == null) {
+      return '--';
+    }
+
+    final price = property.price!;
+
+    // 1,000,000
+    final formatted =
+    price.toString().replaceAllMapped(
+      RegExp(r'(\d)(?=(\d{3})+(?!\d))'),
+          (match) => '${match[1]},',
+    );
+
+    return '$formatted EGP';
+  }
+
+  // =========================================================
+  // Location
+  // =========================================================
+
+  String _getLocation() {
+    final city = property.city ?? '';
+    final address = property.address ?? '';
+
+    if (city.isNotEmpty && address.isNotEmpty) {
+      return '$city, $address';
+    }
+
+    if (city.isNotEmpty) {
+      return city;
+    }
+
+    if (address.isNotEmpty) {
+      return address;
+    }
+
+    return '--';
+  }
+
+  // =========================================================
+  // Specification Item
+  // =========================================================
+
   Widget _buildSpecItem({
     required IconData icon,
     required String text,
     required Color color,
   }) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(icon, size: 10.sp, color: color),
-        SizedBox(width: 2.w),
-        Text(
-          text,
-          style: TextStyle(
-            fontSize: 8.sp,
-            fontWeight: FontWeight.w600,
-            color: AppColors.textPrimary,
-            fontFamily: 'Cairo',
+    return Flexible(
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(
+            icon,
+            size: 11.sp,
+            color: color,
           ),
-        ),
-      ],
+          SizedBox(width: 2.w),
+          Flexible(
+            child: Text(
+              text,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 8.sp,
+                fontWeight: FontWeight.w600,
+                color: AppColors.textPrimary,
+                fontFamily: 'Cairo',
+              ),
+            ),
+          ),
+        ],
+      ),
     );
-  }
-
-  String _getTransactionLabel() {
-    if (property.transactionType.toLowerCase().contains('rent') ||
-        property.transactionType.contains('إيجار')) {
-      return LangKeys.forRent.tr();
-    }
-    return LangKeys.forBuy.tr();
   }
 }

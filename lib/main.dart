@@ -11,6 +11,8 @@ import 'core/router/app_routes.dart';
 import 'core/shared_cubits/lang_cubit/lang_cubit.dart';
 import 'core/utils/app_bloc_observer.dart';
 import 'features/layout/presentation/view_model/layout_cubit.dart';
+import 'features/properties/data/repos/properties_repos_impl.dart';
+import 'features/properties/presentation/view_model/properties_cubit.dart';
 import 'lang/codegen_loader.g.dart';
 
 Future<void> main() async {
@@ -62,6 +64,7 @@ class AqaratApp extends StatelessWidget {
           providers: [
             BlocProvider(create: (context) => LanguageCubit()),
             BlocProvider(create: (context) => LayoutCubit()),
+            BlocProvider(     create: (context) => PropertiesCubit(getIt.get<PropertiesRepoImpl>()),),
           ],
           child: BlocBuilder<LanguageCubit, Locale>(
             builder: (context, locale) {
