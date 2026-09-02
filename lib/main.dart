@@ -34,21 +34,9 @@ Future<void> main() async {
   setup();
   Bloc.observer = AppBlocObserver();
 
-  // Load saved language to keep EasyLocalization and LanguageCubit in sync
-  Locale initialLocale = const Locale('ar');
-  try {
-    final saved = CacheHelper.getData(key: 'language');
-    if (saved is String && (saved == 'ar' || saved == 'en')) {
-      initialLocale = Locale(saved);
-    }
-  } catch (e) {
-    debugPrint("Error loading saved locale: $e");
-  }
-
-  debugPrint("✅ App initialized, token will be checked in splash screen");
   runApp(
     EasyLocalization(
-      startLocale: initialLocale,
+      startLocale: const Locale('ar'),
       supportedLocales: const [Locale('ar'), Locale('en')],
       path: 'lib/lang',
       saveLocale: true,
@@ -62,6 +50,7 @@ Future<void> main() async {
 
 class AqaratApp extends StatelessWidget {
   const AqaratApp({super.key});
+  static final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
   @override
   Widget build(BuildContext context) {
@@ -76,12 +65,14 @@ class AqaratApp extends StatelessWidget {
           ],
           child: BlocBuilder<LanguageCubit, Locale>(
             builder: (context, locale) {
+              context.setLocale(locale);
               return MaterialApp(
                 title: 'عقارات',
                 debugShowCheckedModeBanner: false,
+                navigatorKey: navigatorKey,
                 localizationsDelegates: context.localizationDelegates,
                 supportedLocales: context.supportedLocales,
-                locale: context.locale,
+                locale: locale,
                 theme: ThemeData(
                   useMaterial3: true,
                   brightness: Brightness.light,
@@ -106,7 +97,6 @@ class AqaratApp extends StatelessWidget {
                     systemOverlayStyle: SystemUiOverlayStyle.dark,
                   ),
                 ),
-                // initialRoute: Routes.splash,
                 initialRoute: Routes.splash,
                 onGenerateRoute: AppRouter.generateRoute,
               );

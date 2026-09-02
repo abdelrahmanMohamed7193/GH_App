@@ -21,7 +21,7 @@ class ForgetPasswordCubit extends Cubit<ForgetPasswordState> {
         emit(ForgetPasswordError(failure.errMessage));
       },
           (message) {
-        emit(ForgetPasswordError(message.toString()));
+        emit(ForgetPasswordSuccessState(message));
       },
     );
   }

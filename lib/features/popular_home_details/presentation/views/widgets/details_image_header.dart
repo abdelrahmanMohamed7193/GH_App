@@ -5,8 +5,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:shimmer/shimmer.dart';
 
+import '../../../data/models/properties_details_model.dart';
+
 class DetailsImageHeader extends StatelessWidget {
-  final PropertyModel property;
+  final PropertiesDetailsModel property;
   final VoidCallback onBackTap;
   final VoidCallback onFavoriteTap;
 
@@ -32,7 +34,7 @@ class DetailsImageHeader extends StatelessWidget {
         Padding(
           padding: EdgeInsets.only(right: 16.w),
           child: _CircleButton(
-            icon: property.isFavorite
+            icon: true
                 ? Icons.favorite_rounded
                 : Icons.favorite_border_rounded,
             onTap: onFavoriteTap,
@@ -44,7 +46,7 @@ class DetailsImageHeader extends StatelessWidget {
           fit: StackFit.expand,
           children: [
             CachedNetworkImage(
-              imageUrl: property.imagePath,
+              imageUrl: property.imageUrls!.first,
               fit: BoxFit.cover,
               placeholder: (_, _) => Shimmer.fromColors(
                 baseColor: Colors.grey.shade300,

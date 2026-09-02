@@ -61,7 +61,9 @@ class RealEstateView extends StatelessWidget {
                         onTap: () {
                           context.pushNamed(
                             Routes.popularHomeDetails,
-                            arguments: property,
+                            arguments: {
+                              'propertyId': property.id,
+                            },
                           );
                         },
                         onFavoriteTap: () {},

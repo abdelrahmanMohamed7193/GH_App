@@ -3,8 +3,10 @@ import 'package:aqarat/features/real_estate/data/models/property_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../data/models/properties_details_model.dart';
+
 class DetailsDescriptionSection extends StatelessWidget {
-  final PropertyModel property;
+  final PropertiesDetailsModel property;
 
   const DetailsDescriptionSection({super.key, required this.property});
 
@@ -26,9 +28,9 @@ class DetailsDescriptionSection extends StatelessWidget {
           ),
           SizedBox(height: 10.h),
           Text(
-            'Beautiful property located in ${property.location}. '
-            'This stunning home features ${property.beds} bedrooms, '
-            '${property.baths} bathrooms, and spans ${property.area.toInt()} square meters. '
+            'Beautiful property located in ${property.city}. '
+            'This stunning home features ${"5"} bedrooms, '
+            '${"5"} bathrooms, and spans ${property.areaInMeters.toInt()} square meters. '
             'Perfect for those seeking a luxurious lifestyle in a prime location.',
             style: TextStyle(
               fontSize: 13.5.sp,

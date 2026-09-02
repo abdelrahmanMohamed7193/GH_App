@@ -1,0 +1,48 @@
+
+class PropertiesDetailsModel {
+  int? id;
+  String? title;
+  String? description;
+  String? category;
+  String? status;
+  dynamic price;
+  String? city;
+  String? address;
+  dynamic areaInMeters;
+  String? createdAt;
+  List<String>? imageUrls;
+
+  PropertiesDetailsModel({this.id, this.title, this.description, this.category, this.status, this.price, this.city, this.address, this.areaInMeters, this.createdAt, this.imageUrls});
+
+  PropertiesDetailsModel.fromJson(Map<String, dynamic> json) {
+    id = json["id"];
+    title = json["title"];
+    description = json["description"];
+    category = json["category"];
+    status = json["status"];
+    price = json["price"];
+    city = json["city"];
+    address = json["address"];
+    areaInMeters = json["areaInMeters"];
+    createdAt = json["createdAt"];
+    imageUrls = json["imageUrls"] == null ? null : List<String>.from(json["imageUrls"]);
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> _data = <String, dynamic>{};
+    _data["id"] = id;
+    _data["title"] = title;
+    _data["description"] = description;
+    _data["category"] = category;
+    _data["status"] = status;
+    _data["price"] = price;
+    _data["city"] = city;
+    _data["address"] = address;
+    _data["areaInMeters"] = areaInMeters;
+    _data["createdAt"] = createdAt;
+    if(imageUrls != null) {
+      _data["imageUrls"] = imageUrls;
+    }
+    return _data;
+  }
+}

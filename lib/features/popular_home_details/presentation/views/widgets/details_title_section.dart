@@ -3,8 +3,10 @@ import 'package:aqarat/features/real_estate/data/models/property_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../data/models/properties_details_model.dart';
+
 class DetailsTitleSection extends StatelessWidget {
-  final PropertyModel property;
+  final PropertiesDetailsModel property;
 
   const DetailsTitleSection({super.key, required this.property});
 
@@ -19,7 +21,7 @@ class DetailsTitleSection extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  property.price,
+                  property.price.toString(),
                   style: TextStyle(
                     fontSize: 28.sp,
                     fontWeight: FontWeight.bold,
@@ -28,7 +30,7 @@ class DetailsTitleSection extends StatelessWidget {
                   ),
                 ),
               ),
-              _StatusBadge(status: property.status),
+              _StatusBadge(status: property.status.toString()),
             ],
           ),
           SizedBox(height: 6.h),
@@ -41,7 +43,7 @@ class DetailsTitleSection extends StatelessWidget {
               ),
               SizedBox(width: 4.w),
               Text(
-                property.location,
+                property.city.toString(),
                 style: TextStyle(
                   fontSize: 14.sp,
                   color: AppColors.textSecondary,

@@ -44,6 +44,7 @@ class CompanyFormationView extends StatelessWidget {
                           context.pushNamed(
                             Routes.popularHomeDetails,
                             arguments: property,
+
                           );
                         },
                         onFavoriteTap: () {},

@@ -25,7 +25,6 @@ class LoginCubit extends Cubit<LoginState> {
 
   Future<void> login() async {
     if (!formKey.currentState!.validate()) return;
-
     emit(LoginLoading());
     final result = await loginRepo.login(
       email: emailController.text.trim(),

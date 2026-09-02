@@ -45,7 +45,9 @@ class HomeView extends StatelessWidget {
               onPropertyTap: (property) {
                 context.pushNamed(
                   Routes.popularHomeDetails,
-                  arguments: property,
+                  arguments: {
+                    'propertyId': property.id,
+                  },
                 );
               },
               onSeeAllTap: () {

@@ -3,8 +3,10 @@ import 'package:aqarat/features/real_estate/data/models/property_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../data/models/properties_details_model.dart';
+
 class DetailsSpecsCard extends StatelessWidget {
-  final PropertyModel property;
+  final PropertiesDetailsModel property;
 
   const DetailsSpecsCard({super.key, required this.property});
 
@@ -24,21 +26,21 @@ class DetailsSpecsCard extends StatelessWidget {
           children: [
             _SpecItem(
               icon: Icons.bed_outlined,
-              value: property.beds,
+              value: 5,
               label: 'Bed',
               color: const Color(0xFF8C7355),
             ),
             _VerticalDivider(),
             _SpecItem(
               icon: Icons.bathtub_outlined,
-              value: property.baths,
+              value: 5,
               label: 'Bath',
               color: const Color(0xFF64748B),
             ),
             _VerticalDivider(),
             _SpecItem(
               icon: Icons.square_foot_rounded,
-              value: property.area.toInt(),
+              value: property.areaInMeters.toInt(),
               label: 'Sq.m',
               color: const Color(0xFF5A738E),
             ),

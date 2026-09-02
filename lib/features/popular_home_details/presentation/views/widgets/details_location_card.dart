@@ -3,8 +3,10 @@ import 'package:aqarat/features/real_estate/data/models/property_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../data/models/properties_details_model.dart';
+
 class DetailsLocationCard extends StatelessWidget {
-  final PropertyModel property;
+  final PropertiesDetailsModel property;
 
   const DetailsLocationCard({super.key, required this.property});
 
@@ -41,7 +43,7 @@ class DetailsLocationCard extends StatelessWidget {
                 ),
                 SizedBox(height: 8.h),
                 Text(
-                  property.location,
+                  property.city.toString(),
                   style: TextStyle(
                     fontSize: 15.sp,
                     fontWeight: FontWeight.w600,
