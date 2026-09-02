@@ -1,5 +1,5 @@
 import 'package:aqarat/core/constants/app_colors.dart';
-import 'package:aqarat/features/layout/data/models/property_model.dart';
+import 'package:aqarat/features/real_estate/data/models/property_model.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';

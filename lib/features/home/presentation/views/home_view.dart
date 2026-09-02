@@ -2,11 +2,11 @@ import 'package:aqarat/core/extensions/navigation_extension.dart';
 import 'package:aqarat/core/router/app_routes.dart';
 import 'package:aqarat/features/company_services/presentation/views/widgets/company_services_section_widget.dart';
 import 'package:aqarat/features/home/presentation/views/widgets/home_search_bar_widget.dart';
-import 'package:aqarat/features/home/presentation/views/widgets/popular_homes_section_widget.dart';
+import 'package:aqarat/features/real_estate/presentation/views/widgets/special_offers_section_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../../layout/presentation/views/widgets/sell_rent_banner_widget.dart';
+import 'package:aqarat/features/home/presentation/views/widgets/sell_rent_banner_widget.dart';
 
 class HomeView extends StatelessWidget {
   const HomeView({super.key});
@@ -39,9 +39,9 @@ class HomeView extends StatelessWidget {
           ),
           SizedBox(height: 3.h),
 
-          // 3. Popular Homes Section (Expanded to take remaining screen space)
+          // 3. Special Offers Section (Expanded to take remaining screen space)
           Expanded(
-            child: PopularHomesSectionWidget(
+            child: SpecialOffersSectionWidget(
               onPropertyTap: (property) {
                 context.pushNamed(
                   Routes.popularHomeDetails,

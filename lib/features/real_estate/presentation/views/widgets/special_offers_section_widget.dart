@@ -1,21 +1,21 @@
 import 'package:aqarat/core/constants/app_colors.dart';
 import 'package:aqarat/core/constants/app_properties.dart';
-import 'package:aqarat/core/widgets/property_horizontal_card.dart';
 import 'package:aqarat/features/home/presentation/views/widgets/home_offer_badge.dart';
-import 'package:aqarat/features/layout/data/models/property_model.dart';
+import 'package:aqarat/features/real_estate/data/models/property_model.dart';
+import 'package:aqarat/features/real_estate/presentation/views/widgets/real_estate_card.dart';
 import 'package:aqarat/lang/lang_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-class PopularHomesSectionWidget extends StatelessWidget {
+class SpecialOffersSectionWidget extends StatelessWidget {
   final List<PropertyModel>? properties;
   final ValueChanged<PropertyModel>? onPropertyTap;
   final ValueChanged<PropertyModel>? onFavoriteTap;
   final VoidCallback? onSeeAllTap;
   final bool isExpanded;
 
-  const PopularHomesSectionWidget({
+  const SpecialOffersSectionWidget({
     super.key,
     this.properties,
     this.onPropertyTap,
@@ -116,7 +116,7 @@ class PopularHomesSectionWidget extends StatelessWidget {
         child: Stack(
           fit: StackFit.expand,
           children: [
-            PropertyHorizontalCard(
+            RealEstateCard(
               property: property,
               onTap: () => onPropertyTap?.call(property),
               onFavoriteTap: () => onFavoriteTap?.call(property),

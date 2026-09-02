@@ -6,8 +6,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../lang/lang_keys.dart';
 import '../../../home/presentation/views/home_view.dart';
 import '../../../profile/presentation/views/widgets/profile_view_body.dart';
-import '../views/screens/booking_view.dart';
-import '../views/screens/search_view.dart';
+import 'package:aqarat/when_we_need_them/booking_view.dart';
+import 'package:aqarat/when_we_need_them/search_view.dart';
 import 'layout_states.dart';
 
 class LayoutCubit extends Cubit<LayoutStates> {

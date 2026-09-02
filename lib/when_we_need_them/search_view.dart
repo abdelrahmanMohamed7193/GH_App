@@ -1,6 +1,6 @@
 import 'package:aqarat/core/constants/app_colors.dart';
 import 'package:aqarat/core/widgets/custom_text_field.dart';
-import 'package:aqarat/features/layout/presentation/views/widgets/property_card.dart';
+import 'package:aqarat/features/real_estate/presentation/views/widgets/property_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 

@@ -1,5 +1,5 @@
 import 'package:aqarat/core/extensions/navigation_extension.dart';
-import 'package:aqarat/features/layout/data/models/property_model.dart';
+import 'package:aqarat/features/real_estate/data/models/property_model.dart';
 import 'package:aqarat/features/popular_home_details/presentation/views/widgets/details_bottom_bar.dart';
 import 'package:aqarat/features/popular_home_details/presentation/views/widgets/details_description_section.dart';
 import 'package:aqarat/features/popular_home_details/presentation/views/widgets/details_image_header.dart';

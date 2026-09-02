@@ -1,6 +1,6 @@
 import 'package:aqarat/core/constants/app_colors.dart';
 import 'package:aqarat/features/layout/presentation/views/widgets/bottom_navigation_bar_widget.dart';
-import 'package:aqarat/features/layout/presentation/views/widgets/profile_name_and_notification_icon.dart';
+import 'package:aqarat/features/home/presentation/views/widgets/profile_name_and_notification_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 

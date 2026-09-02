@@ -1,5 +1,5 @@
 import 'package:aqarat/core/constants/app_colors.dart';
-import 'package:aqarat/features/layout/data/models/property_model.dart';
+import 'package:aqarat/features/real_estate/data/models/property_model.dart';
 import 'package:aqarat/lang/lang_keys.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -7,16 +7,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:shimmer/shimmer.dart';
 
-class PropertyHorizontalCard extends StatelessWidget {
+class RealEstateCard extends StatelessWidget {
   final PropertyModel property;
   final VoidCallback onTap;
   final VoidCallback onFavoriteTap;
+  final bool isGrid;
 
-  const PropertyHorizontalCard({
+  const RealEstateCard({
     super.key,
     required this.property,
     required this.onTap,
     required this.onFavoriteTap,
+    this.isGrid = false,
   });
 
   @override
@@ -24,7 +26,6 @@ class PropertyHorizontalCard extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        width: 260.w,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(22.r),
           boxShadow: [
@@ -112,7 +113,10 @@ class PropertyHorizontalCard extends StatelessWidget {
 
   Widget _buildStatusBadge() {
     return Container(
-      padding: EdgeInsetsDirectional.symmetric(horizontal: 12.w, vertical: 6.h),
+      padding: EdgeInsetsDirectional.symmetric(
+        horizontal: isGrid ? 8.w : 12.w,
+        vertical: isGrid ? 4.h : 6.h,
+      ),
       decoration: BoxDecoration(
         color: Colors.white.withValues(alpha: 0.9),
         borderRadius: BorderRadius.circular(20.r),
@@ -123,14 +127,15 @@ class PropertyHorizontalCard extends StatelessWidget {
           Icon(
             Icons.star_rounded,
             size: 17.sp,
-            // color: AppColors.secondaryLight,
             color: Colors.amber.shade700,
           ),
           SizedBox(width: 4.w),
           Text(
             _getLocalizedStatus(property.status),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
             style: TextStyle(
-              fontSize: 11.sp,
+              fontSize: isGrid ? 9.sp : 11.sp,
               fontWeight: FontWeight.bold,
               color: AppColors.textPrimary,
               fontFamily: 'Cairo',
@@ -167,6 +172,7 @@ class PropertyHorizontalCard extends StatelessWidget {
     return PositionedDirectional(
       start: 12.w,
       bottom: 58.h,
+      end: 12.w,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
@@ -182,8 +188,10 @@ class PropertyHorizontalCard extends StatelessWidget {
             ),
             child: Text(
               property.price,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: TextStyle(
-                fontSize: 13.sp,
+                fontSize: isGrid ? 10.sp : 13.sp,
                 fontWeight: FontWeight.bold,
                 color: AppColors.textPrimary,
                 fontFamily: 'Cairo',
@@ -209,13 +217,17 @@ class PropertyHorizontalCard extends StatelessWidget {
                   color: AppColors.textPrimary,
                 ),
                 SizedBox(width: 4.w),
-                Text(
-                  property.location,
-                  style: TextStyle(
-                    fontSize: 11.sp,
-                    fontWeight: FontWeight.w600,
-                    color: AppColors.textPrimary,
-                    fontFamily: 'Cairo',
+                Flexible(
+                  child: Text(
+                    property.location,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: isGrid ? 9.sp : 11.sp,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.textPrimary,
+                      fontFamily: 'Cairo',
+                    ),
                   ),
                 ),
               ],
@@ -233,34 +245,37 @@ class PropertyHorizontalCard extends StatelessWidget {
       bottom: 10.h,
       child: Container(
         padding: EdgeInsetsDirectional.symmetric(
-          horizontal: 12.w,
+          horizontal: isGrid ? 4.w : 12.w,
           vertical: 7.h,
         ),
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(14.r),
         ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-          children: [
-            _buildSpecItem(
-              icon: Icons.bed_outlined,
-              text: '${property.beds} ${LangKeys.bed.tr()}',
-              color: AppColors.specBed,
-            ),
-            _buildDivider(),
-            _buildSpecItem(
-              icon: Icons.bathtub_outlined,
-              text: '${property.baths} ${LangKeys.bath.tr()}',
-              color: AppColors.specBath,
-            ),
-            _buildDivider(),
-            _buildSpecItem(
-              icon: Icons.square_foot_rounded,
-              text: '${property.area.toInt()} ${LangKeys.sqm.tr()}',
-              color: AppColors.specArea,
-            ),
-          ],
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              _buildSpecItem(
+                icon: Icons.bed_outlined,
+                text: '${property.beds} ${LangKeys.bed.tr()}',
+                color: AppColors.specBed,
+              ),
+              _buildDivider(),
+              _buildSpecItem(
+                icon: Icons.bathtub_outlined,
+                text: '${property.baths} ${LangKeys.bath.tr()}',
+                color: AppColors.specBath,
+              ),
+              _buildDivider(),
+              _buildSpecItem(
+                icon: Icons.square_foot_rounded,
+                text: '${property.area.toInt()} ${LangKeys.sqm.tr()}',
+                color: AppColors.specArea,
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -273,12 +288,14 @@ class PropertyHorizontalCard extends StatelessWidget {
   }) {
     return Row(
       children: [
-        Icon(icon, size: 16.sp, color: color),
+        Icon(icon, size: isGrid ? 12.sp : 16.sp, color: color),
         SizedBox(width: 4.w),
         Text(
           text,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
           style: TextStyle(
-            fontSize: 11.sp,
+            fontSize: isGrid ? 9.sp : 11.sp,
             fontWeight: FontWeight.bold,
             color: AppColors.textPrimary,
             fontFamily: 'Cairo',

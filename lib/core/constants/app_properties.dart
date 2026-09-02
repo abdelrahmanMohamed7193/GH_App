@@ -1,4 +1,4 @@
-import 'package:aqarat/features/layout/data/models/property_model.dart';
+import 'package:aqarat/features/real_estate/data/models/property_model.dart';
 
 class AppProperties {
   AppProperties._();
