@@ -1,3 +1,5 @@
+import 'package:aqarat/core/extensions/navigation_extension.dart';
+import 'package:aqarat/core/router/app_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -5,6 +7,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../../../../core/constants/app_colors.dart';
 import '../../../../../../../core/utils/validators.dart';
 import '../../../../../../../core/widgets/custom_text_field.dart';
+import '../../../../../../core/router/app_routes.dart';
 import '../../view_model/login_cubit.dart';
 import '../../view_model/login_states.dart';
 
@@ -48,7 +51,9 @@ class LoginForm extends StatelessWidget {
               Align(
                 alignment: Alignment.centerLeft,
                 child: TextButton(
-                  onPressed: () {},
+                  onPressed: () {
+                    context.pushNamed(Routes.forgetPassword);
+                  },
                   child: Text(
                     'نسيت كلمة المرور؟',
                     style: TextStyle(

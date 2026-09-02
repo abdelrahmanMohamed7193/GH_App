@@ -1,0 +1,129 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../view_model/forget_password_cubit.dart';
+import '../view_model/forget_password_states.dart';
+
+class ForgetPasswordForm extends StatefulWidget {
+  const ForgetPasswordForm({
+    super.key,
+  });
+
+  @override
+  State<ForgetPasswordForm> createState() =>
+      _ForgetPasswordFormState();
+}
+
+class _ForgetPasswordFormState
+    extends State<ForgetPasswordForm> {
+  final GlobalKey<FormState> _formKey =
+  GlobalKey<FormState>();
+
+  final TextEditingController _emailController =
+  TextEditingController();
+
+  @override
+  void dispose() {
+    _emailController.dispose();
+    super.dispose();
+  }
+
+  void _submit() {
+    if (!_formKey.currentState!.validate()) {
+      return;
+    }
+
+    context
+        .read<ForgetPasswordCubit>()
+        .sendPasswordResetEmail(
+      email: _emailController.text,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<ForgetPasswordCubit, ForgetPasswordState>(
+      builder: (context, state) {
+        final isLoading =
+        state is ForgetPasswordLoading;
+
+        return Form(
+          key: _formKey,
+          child: Column(
+            children: [
+              TextFormField(
+                controller: _emailController,
+                keyboardType: TextInputType.emailAddress,
+                textInputAction: TextInputAction.done,
+                decoration: const InputDecoration(
+                  labelText: 'البريد الإلكتروني',
+                  hintText: 'example@email.com',
+                  prefixIcon: Icon(
+                    Icons.email_outlined,
+                  ),
+                  border: OutlineInputBorder(),
+                ),
+                validator: (value) {
+                  if (value == null ||
+                      value.trim().isEmpty) {
+                    return 'أدخل البريد الإلكتروني';
+                  }
+
+                  final emailRegex = RegExp(
+                    r'^[^@\s]+@[^@\s]+\.[^@\s]+$',
+                  );
+
+                  if (!emailRegex.hasMatch(
+                    value.trim(),
+                  )) {
+                    return 'أدخل بريدًا إلكترونيًا صحيحًا';
+                  }
+
+                  return null;
+                },
+                onFieldSubmitted: (_) {
+                  if (!isLoading) {
+                    _submit();
+                  }
+                },
+              ),
+
+              const SizedBox(height: 24),
+
+              SizedBox(
+                width: double.infinity,
+                height: 52,
+                child: ElevatedButton(
+                  onPressed: isLoading ? null : _submit,
+                  child: isLoading
+                      ? const SizedBox(
+                    width: 22,
+                    height: 22,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2,
+                    ),
+                  )
+                      : const Text(
+                    'إرسال رابط الاستعادة',
+                  ),
+                ),
+              ),
+
+              if (state is ForgetPasswordError) ...[
+                const SizedBox(height: 16),
+
+                Text(
+                  state.message,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    color: Colors.red,
+                  ),
+                ),
+              ],
+            ],
+          ),
+        );
+      },
+    );
+  }
+}

@@ -19,4 +19,5 @@ class Routes {
   static const String workspaces = '/workspaces';
   static const String companyFormation = '/company-formation';
   static const String listProperty = '/list-property';
+  static const String forgetPassword = '/forgetPassword';
 }

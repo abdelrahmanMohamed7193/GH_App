@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
 
+import '../../../features/auth/forget_password/data/repos/forget_password_repo_impl.dart';
 import '../../../features/auth/login/data/repos/login_repos_imple.dart';
 import '../../../features/auth/register/data/repos/register_repos_imple.dart';
 import '../../../features/auth/verify_email/data/repos/verify_email_repos_imple.dart';
@@ -22,5 +23,8 @@ void setup() {
   );
   getIt.registerSingleton<HomeRepoImpl>(
     HomeRepoImpl(getIt.get<ApiService>()),
+  );
+  getIt.registerSingleton<ForgetPasswordRepoImpl>(
+    ForgetPasswordRepoImpl(getIt.get<ApiService>()),
   );
 }

@@ -1,3 +1,4 @@
+import 'package:aqarat/features/auth/forget_password/presentation/views/forget_password_view.dart';
 import 'package:aqarat/features/company_formation/presentation/views/company_formation_view.dart';
 import 'package:aqarat/features/hotel_rooms/presentation/views/hotel_rooms_view.dart';
 import 'package:aqarat/features/list_property/presentation/views/list_property_view.dart';
@@ -70,6 +71,11 @@ class AppRouter {
       case Routes.popularHomes:
         return transition(
           screen: const PopularHomesView(),
+          type: PageTransitionType.rightToLeft,
+        );
+      case Routes.forgetPassword:
+        return transition(
+          screen: const ForgetPasswordView(),
           type: PageTransitionType.rightToLeft,
         );
       case Routes.allCompanyServices:

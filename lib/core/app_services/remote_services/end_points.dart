@@ -4,4 +4,5 @@ class EndPoints {
   static const String register = 'auth/register';
   static const String verifyEmail = 'auth/verify-email';
   static const String resendCode = 'auth/resend-code';
+  static const String forgotPassword = 'auth/forgot-password';
 }
