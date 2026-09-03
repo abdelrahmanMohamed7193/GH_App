@@ -1,5 +1,6 @@
 import 'package:aqarat/core/constants/app_colors.dart';
 import 'package:aqarat/core/extensions/log_util.dart';
+import 'package:aqarat/core/shared_cubits/lang_cubit/lang_cubit.dart';
 import 'package:aqarat/features/layout/presentation/views/widgets/bottom_navigation_bar_widget.dart';
 import 'package:aqarat/features/home/presentation/views/widgets/profile_name_and_notification_icon.dart';
 import 'package:flutter/material.dart';
@@ -24,35 +25,35 @@ class _LayoutViewState extends State<LayoutView> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<LayoutCubit, LayoutStates>(
-      builder: (context, state) {
-        logSuccess(CacheTokenManger.userToken.toString());
-        var layoutCubit = LayoutCubit.get(context);
-        return PopScope(
-          canPop: false,
-          onPopInvokedWithResult: (didPop, result) async {
-            layoutCubit.onPopInvoked(didPop, context);
+    return BlocBuilder<LanguageCubit, Locale>(
+      builder: (context, locale) {
+        return BlocBuilder<LayoutCubit, LayoutStates>(
+          builder: (context, state) {
+            logSuccess(CacheTokenManger.userToken.toString());
+            var layoutCubit = LayoutCubit.get(context);
+            return PopScope(
+              canPop: false,
+              onPopInvokedWithResult: (didPop, result) async {
+                layoutCubit.onPopInvoked(didPop, context);
+              },
+              child: Scaffold(
+                backgroundColor: AppColors.background,
+                appBar: AppBar(
+                  scrolledUnderElevation: 0,
+                  automaticallyImplyLeading: false,
+                  elevation: 0,
+                  backgroundColor: AppColors.background,
+                  foregroundColor: AppColors.background,
+                  title: const ProfileNameAndNotificationIcon(),
+                ),
+                body: Container(
+                  color: AppColors.background,
+                  child: layoutCubit.screens[LayoutCubit.pageIndex],
+                ),
+                bottomNavigationBar: const BottomNavigationBarWidget(),
+              ),
+            );
           },
-          child: Scaffold(
-            backgroundColor: AppColors.background,
-            appBar: AppBar(
-              scrolledUnderElevation: 0,
-              automaticallyImplyLeading: false,
-              elevation: 0,
-              backgroundColor: AppColors.background,
-              foregroundColor: AppColors.background,
-              title: const ProfileNameAndNotificationIcon(),
-              // bottom: PreferredSize(
-              //   preferredSize: Size.fromHeight(1.h),
-              //   child: Container(color: AppColors.divider, height: 1.h),
-              // ),
-            ),
-            body: Container(
-              color: AppColors.background,
-              child: layoutCubit.screens[LayoutCubit.pageIndex],
-            ),
-            bottomNavigationBar: const BottomNavigationBarWidget(),
-          ),
         );
       },
     );
