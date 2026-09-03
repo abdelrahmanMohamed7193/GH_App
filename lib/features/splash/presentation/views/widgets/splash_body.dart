@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../../../core/constants/app_assets.dart';
 import '../../../../../core/constants/app_colors.dart';
 
 class SplashBody extends StatelessWidget {
@@ -40,10 +41,13 @@ class SplashBody extends StatelessWidget {
               ],
             ),
             child: Center(
-              child: Icon(
-                Icons.apartment_rounded,
-                size: 60.sp,
-                color: AppColors.primary,
+              child: SizedBox(
+                width: 120.w,
+                height: 120.w,
+                child: ClipRRect(
+                    borderRadius: BorderRadius.circular(30.r),
+
+                    child: Image.asset(AppAssets.logo,fit: BoxFit.cover,)),
               ),
             ),
           )
