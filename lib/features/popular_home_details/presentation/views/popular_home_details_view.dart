@@ -2,6 +2,7 @@ import 'package:aqarat/core/constants/app_colors.dart';
 import 'package:aqarat/core/extensions/navigation_extension.dart';
 import 'package:aqarat/features/popular_home_details/presentation/view_model/properties_details_cubit.dart';
 import 'package:aqarat/features/popular_home_details/presentation/view_model/properties_details_states.dart';
+import 'package:aqarat/features/popular_home_details/presentation/views/widgets/booking_bottom_sheet.dart';
 import 'package:aqarat/features/popular_home_details/presentation/views/widgets/details_bottom_bar.dart';
 import 'package:aqarat/features/popular_home_details/presentation/views/widgets/details_description_section.dart';
 import 'package:aqarat/features/popular_home_details/presentation/views/widgets/details_image_header.dart';
@@ -129,45 +130,87 @@ class PopularHomeDetailsView extends StatelessWidget {
           // Success
           // =====================================================
 
-          return Scaffold(
-            backgroundColor: AppColors.scaffoldBackground,
-
-            body: CustomScrollView(
-              physics: const BouncingScrollPhysics(),
-              slivers: [
-                DetailsImageHeader(
-                  property: property,
-                  onBackTap: () => context.pop(),
-                  onFavoriteTap: () {},
-                ),
-
-                SliverToBoxAdapter(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      SizedBox(height: 16.h),
-                      DetailsTitleSection(property: property),
-                      SizedBox(height: 16.h),
-                      DetailsSpecsCard(property: property),
-                      SizedBox(height: 24.h),
-                      DetailsDescriptionSection(property: property),
-                      SizedBox(height: 24.h),
-                      DetailsLocationCard(property: property),
-                      SizedBox(height: 120.h),
-                    ],
+          return BlocListener<PropertiesDetailCubit, PropertiesDetailsState>(
+            listenWhen: (prev, curr) =>
+                curr is BookingPropertyLoading ||
+                curr is BookingPropertySuccessState ||
+                curr is BookingPropertyError,
+            listener: (context, state) {
+              if (state is BookingPropertyLoading) {
+                showDialog(
+                  context: context,
+                  barrierDismissible: false,
+                  builder: (_) => const Center(
+                    child: CircularProgressIndicator(),
                   ),
+                );
+              } else if (state is BookingPropertySuccessState) {
+                Navigator.of(context).pop();
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(
+                      'Booking confirmed successfully!',
+                      style: TextStyle(fontFamily: 'Cairo', fontSize: 13.sp),
+                    ),
+                    backgroundColor: AppColors.success,
+                  ),
+                );
+              } else if (state is BookingPropertyError) {
+                Navigator.of(context).pop();
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(
+                      state.message,
+                      style: TextStyle(fontFamily: 'Cairo', fontSize: 13.sp),
+                    ),
+                    backgroundColor: AppColors.error,
+                  ),
+                );
+              }
+            },
+            child: Scaffold(
+              backgroundColor: AppColors.scaffoldBackground,
+
+              body: CustomScrollView(
+                physics: const BouncingScrollPhysics(),
+                slivers: [
+                  DetailsImageHeader(
+                    property: property,
+                    onBackTap: () => context.pop(),
+                    onFavoriteTap: () {},
+                  ),
+
+                  SliverToBoxAdapter(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        SizedBox(height: 16.h),
+                        DetailsTitleSection(property: property),
+                        SizedBox(height: 16.h),
+                        DetailsSpecsCard(property: property),
+                        SizedBox(height: 24.h),
+                        DetailsDescriptionSection(property: property),
+                        SizedBox(height: 24.h),
+                        DetailsLocationCard(property: property),
+                        SizedBox(height: 120.h),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+
+              // =====================================================
+              // Bottom Bar
+              // =====================================================
+
+              bottomSheet: DetailsBottomBar(
+                onCallTap: () {},
+                onChatTap: () {},
+                onBookTap: () => BookingBottomSheet.show(
+                  context,
+                  propertyId: property.id!,
                 ),
-              ],
-            ),
-
-            // =====================================================
-            // Bottom Bar
-            // =====================================================
-
-            bottomSheet: DetailsBottomBar(
-              onCallTap: () {},
-              onChatTap: () {},
-              onBookTap: () {},
+              ),
             ),
           );
         },

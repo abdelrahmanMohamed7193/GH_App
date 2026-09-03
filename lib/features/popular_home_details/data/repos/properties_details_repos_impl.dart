@@ -4,6 +4,7 @@ import '../../../../../core/app_services/remote_services/api_service.dart';
 import '../../../../../core/app_services/remote_services/end_points.dart';
 import '../../../../../core/errors/error_handler.dart';
 import '../../../../../core/errors/failure.dart';
+import '../models/booking_model.dart';
 import '../models/properties_details_model.dart';
 
 class PropertiesDetailsRepoImpl implements PropertiesDetailsRepo {
@@ -25,4 +26,34 @@ class PropertiesDetailsRepoImpl implements PropertiesDetailsRepo {
       return left(handleError(e));
     }
   }
+
+
+
+  @override
+  Future<Either<Failure, BookingModel>> bookingProperty({
+    required int propertyId,
+    required String checkInDate,
+    required String checkOutDate,
+    required String notes,
+    required String contactPhone,
+  }) async {
+    try {
+
+      final response = await apiService!.postData(
+        endPoint: EndPoints.bookings,
+        data: {
+          'propertyId': propertyId,
+          'checkInDate': checkInDate,
+          'checkOutDate': checkOutDate,
+          'notes': notes,
+          'contactPhone': contactPhone,
+        },
+      );
+      final result = BookingModel.fromJson(response.data);
+      return right(result);
+    } catch (e) {
+      return left(handleError(e));
+    }
+  }
+
 }

@@ -1,3 +1,4 @@
+import 'package:aqarat/features/popular_home_details/data/models/booking_model.dart';
 import 'package:aqarat/features/popular_home_details/presentation/view_model/properties_details_states.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -28,4 +29,32 @@ class PropertiesDetailCubit extends Cubit<PropertiesDetailsState> {
       },
     );
   }
+
+
+  BookingModel? bookingModel;
+  Future<void> bookingProperty({
+    required int propertyId,
+    required String checkInDate,
+    required String checkOutDate,
+    required String notes,
+    required String contactPhone,}) async {
+    emit(BookingPropertyLoading());
+    final result = await propertiesDetailsRepo.bookingProperty(
+        propertyId: propertyId,
+        checkInDate: checkInDate,
+        checkOutDate: checkOutDate,
+        notes: notes,
+        contactPhone: contactPhone,
+    );
+    result.fold(
+          (failure) {
+        emit(BookingPropertyError(failure.errMessage));
+      },
+          (message) {
+            bookingModel = message;
+        emit(BookingPropertySuccessState(message));
+      },
+    );
+  }
+
 }

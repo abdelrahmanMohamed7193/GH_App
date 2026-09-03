@@ -1,9 +1,11 @@
 import 'package:aqarat/core/constants/app_colors.dart';
+import 'package:aqarat/core/extensions/log_util.dart';
 import 'package:aqarat/features/layout/presentation/views/widgets/bottom_navigation_bar_widget.dart';
 import 'package:aqarat/features/home/presentation/views/widgets/profile_name_and_notification_icon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/app_services/local_services/cache_token.dart';
 import '../view_model/layout_cubit.dart';
 import '../view_model/layout_states.dart';
 
@@ -24,6 +26,7 @@ class _LayoutViewState extends State<LayoutView> {
   Widget build(BuildContext context) {
     return BlocBuilder<LayoutCubit, LayoutStates>(
       builder: (context, state) {
+        logSuccess(CacheTokenManger.userToken.toString());
         var layoutCubit = LayoutCubit.get(context);
         return PopScope(
           canPop: false,

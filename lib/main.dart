@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'core/app_services/local_services/cache_helper.dart';
+import 'core/app_services/local_services/cache_token.dart';
 import 'core/app_services/remote_services/service_locator.dart';
 import 'core/constants/app_colors.dart';
 import 'core/router/app_router.dart';
@@ -35,7 +36,6 @@ Future<void> main() async {
   }
   setup();
   Bloc.observer = AppBlocObserver();
-
   runApp(
     EasyLocalization(
       startLocale: const Locale('ar'),
