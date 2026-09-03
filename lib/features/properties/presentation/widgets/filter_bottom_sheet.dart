@@ -1,0 +1,304 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../../../../core/constants/app_colors.dart';
+import '../../../../core/widgets/custom_text_field.dart';
+import '../view_model/properties_cubit.dart';
+
+class FilterBottomSheet extends StatefulWidget {
+  const FilterBottomSheet({super.key, required this.cubit});
+
+  final PropertiesCubit cubit;
+
+  static void show(BuildContext context) {
+    final cubit = context.read<PropertiesCubit>();
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (_) => FilterBottomSheet(cubit: cubit),
+    );
+  }
+
+  @override
+  State<FilterBottomSheet> createState() => _FilterBottomSheetState();
+}
+
+class _FilterBottomSheetState extends State<FilterBottomSheet> {
+  late final TextEditingController _cityController;
+  late final TextEditingController _minPriceController;
+  late final TextEditingController _maxPriceController;
+  late final TextEditingController _minAreaController;
+  late final TextEditingController _maxAreaController;
+
+  @override
+  void initState() {
+    super.initState();
+    final cubit = widget.cubit;
+    _cityController = TextEditingController(text: cubit.city ?? '');
+    _minPriceController = TextEditingController(
+      text: cubit.minPrice?.toStringAsFixed(0) ?? '',
+    );
+    _maxPriceController = TextEditingController(
+      text: cubit.maxPrice?.toStringAsFixed(0) ?? '',
+    );
+    _minAreaController = TextEditingController(
+      text: cubit.minArea?.toStringAsFixed(0) ?? '',
+    );
+    _maxAreaController = TextEditingController(
+      text: cubit.maxArea?.toStringAsFixed(0) ?? '',
+    );
+  }
+
+  @override
+  void dispose() {
+    _cityController.dispose();
+    _minPriceController.dispose();
+    _maxPriceController.dispose();
+    _minAreaController.dispose();
+    _maxAreaController.dispose();
+    super.dispose();
+  }
+
+  void _applyFilters() {
+    final city = _cityController.text.trim();
+    final minPrice = double.tryParse(_minPriceController.text.trim());
+    final maxPrice = double.tryParse(_maxPriceController.text.trim());
+    final minArea = double.tryParse(_minAreaController.text.trim());
+    final maxArea = double.tryParse(_maxAreaController.text.trim());
+
+    widget.cubit.applyFilters(
+      category: widget.cubit.category,
+      city: city.isEmpty ? null : city,
+      minPrice: minPrice,
+      maxPrice: maxPrice,
+      minArea: minArea,
+      maxArea: maxArea,
+    );
+
+    Navigator.of(context).pop();
+  }
+
+  void _clearFilters() {
+    widget.cubit.clearFiltersAndReload();
+    Navigator.of(context).pop();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      constraints: BoxConstraints(
+        maxHeight: MediaQuery.of(context).size.height * 0.85,
+      ),
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20.r)),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          _buildHandle(),
+          _buildHeader(),
+          Flexible(
+            child: SingleChildScrollView(
+              padding: EdgeInsets.symmetric(horizontal: 20.w),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _buildSectionTitle('City'),
+                  SizedBox(height: 8.h),
+                  CustomTextField(
+                    controller: _cityController,
+                    hintText: 'Enter city name',
+                    prefixIcon: Icons.location_city_outlined,
+                    textInputAction: TextInputAction.next,
+                  ),
+                  SizedBox(height: 20.h),
+                  _buildSectionTitle('Price Range'),
+                  SizedBox(height: 8.h),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: CustomTextField(
+                          controller: _minPriceController,
+                          hintText: 'Min',
+                          prefixIcon: Icons.attach_money,
+                          keyboardType: TextInputType.number,
+                          textInputAction: TextInputAction.next,
+                        ),
+                      ),
+                      SizedBox(width: 12.w),
+                      Expanded(
+                        child: CustomTextField(
+                          controller: _maxPriceController,
+                          hintText: 'Max',
+                          prefixIcon: Icons.attach_money,
+                          keyboardType: TextInputType.number,
+                          textInputAction: TextInputAction.next,
+                        ),
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: 20.h),
+                  _buildSectionTitle('Area (m²)'),
+                  SizedBox(height: 8.h),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: CustomTextField(
+                          controller: _minAreaController,
+                          hintText: 'Min',
+                          prefixIcon: Icons.square_foot,
+                          keyboardType: TextInputType.number,
+                          textInputAction: TextInputAction.next,
+                        ),
+                      ),
+                      SizedBox(width: 12.w),
+                      Expanded(
+                        child: CustomTextField(
+                          controller: _maxAreaController,
+                          hintText: 'Max',
+                          prefixIcon: Icons.square_foot,
+                          keyboardType: TextInputType.number,
+                          textInputAction: TextInputAction.done,
+                        ),
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: 24.h),
+                ],
+              ),
+            ),
+          ),
+          _buildButtons(),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildHandle() {
+    return Center(
+      child: Container(
+        margin: EdgeInsets.only(top: 12.h),
+        width: 40.w,
+        height: 4.h,
+        decoration: BoxDecoration(
+          color: AppColors.grey300,
+          borderRadius: BorderRadius.circular(2.r),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildHeader() {
+    return Padding(
+      padding: EdgeInsets.fromLTRB(20.w, 16.h, 20.w, 8.h),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              'Filters',
+              style: TextStyle(
+                fontSize: 18.sp,
+                fontWeight: FontWeight.bold,
+                color: AppColors.textPrimary,
+                fontFamily: 'Cairo',
+              ),
+            ),
+          ),
+          GestureDetector(
+            onTap: _clearFilters,
+            child: Text(
+              'Clear All',
+              style: TextStyle(
+                fontSize: 14.sp,
+                fontWeight: FontWeight.w600,
+                color: AppColors.error,
+                fontFamily: 'Cairo',
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildSectionTitle(String title) {
+    return Text(
+      title,
+      style: TextStyle(
+        fontSize: 14.sp,
+        fontWeight: FontWeight.w600,
+        color: AppColors.textPrimary,
+        fontFamily: 'Cairo',
+      ),
+    );
+  }
+
+  Widget _buildButtons() {
+    return Container(
+      padding: EdgeInsets.fromLTRB(20.w, 12.h, 20.w, 24.h),
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.05),
+            blurRadius: 10,
+            offset: const Offset(0, -2),
+          ),
+        ],
+      ),
+      child: SafeArea(
+        child: Row(
+          children: [
+            Expanded(
+              child: OutlinedButton(
+                onPressed: _clearFilters,
+                style: OutlinedButton.styleFrom(
+                  minimumSize: Size(0, 48.h),
+                  side: const BorderSide(color: AppColors.primary),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12.r),
+                  ),
+                ),
+                child: Text(
+                  'Reset',
+                  style: TextStyle(
+                    fontFamily: 'Cairo',
+                    fontSize: 15.sp,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.primary,
+                  ),
+                ),
+              ),
+            ),
+            SizedBox(width: 12.w),
+            Expanded(
+              child: ElevatedButton(
+                onPressed: _applyFilters,
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppColors.primary,
+                  foregroundColor: AppColors.textWhite,
+                  minimumSize: Size(0, 48.h),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12.r),
+                  ),
+                  elevation: 0,
+                ),
+                child: Text(
+                  'Apply',
+                  style: TextStyle(
+                    fontFamily: 'Cairo',
+                    fontSize: 15.sp,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

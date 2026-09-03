@@ -3,6 +3,7 @@ import 'package:aqarat/core/extensions/navigation_extension.dart';
 import 'package:aqarat/features/properties/data/models/properties_model.dart';
 import 'package:aqarat/features/properties/presentation/view_model/properties_cubit.dart';
 import 'package:aqarat/features/properties/presentation/view_model/properties_states.dart';
+import 'package:aqarat/features/properties/presentation/widgets/filter_bottom_sheet.dart';
 import 'package:aqarat/features/properties/presentation/widgets/property_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -61,6 +62,15 @@ class _PropertiesViewState extends State<PropertiesView> {
       ..dispose();
 
     super.dispose();
+  }
+
+  bool _hasActiveFilters() {
+    final cubit = context.read<PropertiesCubit>();
+    return cubit.city != null ||
+        cubit.minPrice != null ||
+        cubit.maxPrice != null ||
+        cubit.minArea != null ||
+        cubit.maxArea != null;
   }
 
   // =========================================================
@@ -359,20 +369,37 @@ class _PropertiesViewState extends State<PropertiesView> {
           // ===================================================
 
           GestureDetector(
-            onTap: () {
-              // TODO: Open Filters
-            },
-            child: Container(
-              padding: EdgeInsets.all(8.w),
-              decoration: const BoxDecoration(
-                color: AppColors.surfaceVariant,
-                shape: BoxShape.circle,
-              ),
-              child: Icon(
-                Icons.filter_list_rounded,
-                size: 18.sp,
-                color: AppColors.textPrimary,
-              ),
+            onTap: () => FilterBottomSheet.show(context),
+            child: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                Container(
+                  padding: EdgeInsets.all(8.w),
+                  decoration: const BoxDecoration(
+                    color: AppColors.surfaceVariant,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(
+                    Icons.filter_list_rounded,
+                    size: 18.sp,
+                    color: AppColors.textPrimary,
+                  ),
+                ),
+                if (_hasActiveFilters())
+                  Positioned(
+                    top: 0,
+                    right: 0,
+                    child: Container(
+                      width: 10.w,
+                      height: 10.w,
+                      decoration: BoxDecoration(
+                        color: AppColors.secondary,
+                        shape: BoxShape.circle,
+                        border: Border.all(color: AppColors.surface, width: 2),
+                      ),
+                    ),
+                  ),
+              ],
             ),
           ),
         ],
