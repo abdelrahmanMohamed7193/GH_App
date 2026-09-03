@@ -23,6 +23,7 @@ class CompanyServicesSectionWidget extends StatelessWidget {
     const ServiceModel(
       id: 1,
       title: LangKeys.realEstate,
+      value:  "Luxury",
       icon: 'real_estate',
       imagePath:
           'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=400&q=80',
@@ -30,6 +31,7 @@ class CompanyServicesSectionWidget extends StatelessWidget {
     const ServiceModel(
       id: 2,
       title: LangKeys.hotelRooms,
+      value:  "HotelRoom",
       icon: 'hotel',
       imagePath:
           'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=400&q=80',
@@ -37,6 +39,7 @@ class CompanyServicesSectionWidget extends StatelessWidget {
     const ServiceModel(
       id: 3,
       title: LangKeys.studentHousing,
+      value:  "StudentHousing",
       icon: 'student',
       imagePath:
           'https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=400&q=80',
@@ -44,6 +47,7 @@ class CompanyServicesSectionWidget extends StatelessWidget {
     const ServiceModel(
       id: 4,
       title: LangKeys.workspaces,
+      value:  "Workspace",
       icon: 'workspace',
       imagePath:
           'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=400&q=80',
@@ -51,6 +55,7 @@ class CompanyServicesSectionWidget extends StatelessWidget {
     const ServiceModel(
       id: 5,
       title: LangKeys.companyFormation,
+      value: "",
       icon: 'company',
       imagePath:
           'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=400&q=80',
@@ -58,6 +63,7 @@ class CompanyServicesSectionWidget extends StatelessWidget {
     const ServiceModel(
       id: 6,
       title: LangKeys.listProperty,
+      value: "",
       icon: 'list_property',
       imagePath:
           'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=400&q=80',

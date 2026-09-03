@@ -79,8 +79,9 @@ class AppRouter {
       case Routes.properties:
         final args = settings.arguments as Map<String, dynamic>;
         final String categoryName = args['categoryName'] as String;
+        final String value = args['value'] as String;
         return transition(
-          screen: PropertiesView(categoryName : categoryName),
+          screen: PropertiesView(categoryName : categoryName,value: value,),
           type: PageTransitionType.rightToLeft,
         );
       case Routes.popularHomes:

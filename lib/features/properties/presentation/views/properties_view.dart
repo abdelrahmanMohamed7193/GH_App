@@ -4,19 +4,15 @@ import 'package:aqarat/features/properties/data/models/properties_model.dart';
 import 'package:aqarat/features/properties/presentation/view_model/properties_cubit.dart';
 import 'package:aqarat/features/properties/presentation/view_model/properties_states.dart';
 import 'package:aqarat/features/properties/presentation/widgets/property_card.dart';
-import 'package:aqarat/lang/lang_keys.dart';
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
-import '../../../../core/app_services/remote_services/service_locator.dart';
 import '../../../../core/router/app_routes.dart';
-import '../../data/repos/properties_repos_impl.dart';
 
 class PropertiesView extends StatefulWidget {
-  const PropertiesView({super.key, required this.categoryName});
+  const PropertiesView({super.key, required this.categoryName, required this.value});
   final String categoryName;
+  final String value;
   @override
   State<PropertiesView> createState() => _PropertiesViewState();
 }
@@ -33,8 +29,14 @@ class _PropertiesViewState extends State<PropertiesView> {
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
+      final cubit = context.read<PropertiesCubit>();
 
-      context.read<PropertiesCubit>().getAllProperties();
+      cubit.clearFilters();
+      cubit.setFilters(
+        category: widget.value,
+      );
+
+      cubit.getAllProperties(refresh: true);
     });
   }
 
@@ -84,7 +86,7 @@ class _PropertiesViewState extends State<PropertiesView> {
           // ===================================================
 
           if (state is PropertiesLoading) {
-            return _buildLoading();
+            return _buildLoading( widget.categoryName);
           }
 
           // ===================================================
@@ -94,6 +96,7 @@ class _PropertiesViewState extends State<PropertiesView> {
           if (state is PropertiesFailure) {
             return _buildFailure(
               message: state.message,
+                title: widget.categoryName
             );
           }
 
@@ -105,6 +108,7 @@ class _PropertiesViewState extends State<PropertiesView> {
             return _buildContent(
               properties: state.properties,
               hasMore: state.hasMore,
+              title: widget.categoryName
             );
           }
 
@@ -147,6 +151,7 @@ class _PropertiesViewState extends State<PropertiesView> {
     required bool hasMore,
     bool showPaginationLoader = false,
     String? paginationError,
+    String? title,
   }) {
     final items = properties.items ?? [];
 
@@ -160,6 +165,7 @@ class _PropertiesViewState extends State<PropertiesView> {
           _buildTopBar(
             context,
             properties.totalCount ?? 0,
+              title.toString(),
           ),
           Expanded(
             child: _buildEmpty(),
@@ -176,7 +182,7 @@ class _PropertiesViewState extends State<PropertiesView> {
       children: [
         _buildTopBar(
           context,
-          properties.totalCount ?? items.length,
+          properties.totalCount ?? items.length,   widget.categoryName
         ),
 
         Expanded(
@@ -272,6 +278,7 @@ class _PropertiesViewState extends State<PropertiesView> {
   Widget _buildTopBar(
       BuildContext context,
       int count,
+      String title,
       ) {
     return Container(
       padding: EdgeInsets.fromLTRB(
@@ -324,7 +331,7 @@ class _PropertiesViewState extends State<PropertiesView> {
               CrossAxisAlignment.start,
               children: [
                 Text(
-                  LangKeys.realEstate.tr(),
+                  title,
                   style: TextStyle(
                     fontSize: 18.sp,
                     fontWeight: FontWeight.bold,
@@ -377,10 +384,10 @@ class _PropertiesViewState extends State<PropertiesView> {
   // Loading
   // =========================================================
 
-  Widget _buildLoading() {
+  Widget _buildLoading(String title) {
     return Column(
       children: [
-        _buildTopBar(context, 0),
+        _buildTopBar(context, 0,title),
 
         Expanded(
           child: LayoutBuilder(
@@ -567,10 +574,11 @@ class _PropertiesViewState extends State<PropertiesView> {
 
   Widget _buildFailure({
     required String message,
+    required String title,
   }) {
     return Column(
       children: [
-        _buildTopBar(context, 0),
+        _buildTopBar(context, 0,title),
 
         Expanded(
           child: Center(

@@ -33,6 +33,7 @@ class HomeView extends StatelessWidget {
             onServiceTap: (service) {
               context.pushNamed(Routes.properties,arguments: {
                 "categoryName" : service.title,
+                "value" : service.value,
               });
               // context.pushNamed(
               //   _getRouteForServiceId(service.id),

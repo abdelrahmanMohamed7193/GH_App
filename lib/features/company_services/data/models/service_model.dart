@@ -1,12 +1,14 @@
 class ServiceModel {
   final int id;
   final String title;
+  final String value;
   final String? imagePath;
   final String? icon;
 
   const ServiceModel({
     required this.id,
     required this.title,
+    required this.value,
     this.imagePath,
     this.icon,
   });
@@ -15,6 +17,7 @@ class ServiceModel {
     return ServiceModel(
       id: json['id'] as int? ?? 0,
       title: json['title'] as String? ?? '',
+      value: json['value'] as String? ?? '',
       imagePath: json['imagePath'] as String?,
       icon: json['icon'] as String?,
     );
@@ -24,6 +27,7 @@ class ServiceModel {
     return {
       'id': id,
       'title': title,
+      'value': value,
       if (imagePath != null) 'imagePath': imagePath,
       if (icon != null) 'icon': icon,
     };
