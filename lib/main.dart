@@ -68,8 +68,8 @@ class AqaratApp extends StatelessWidget {
           ],
           child: BlocBuilder<LanguageCubit, Locale>(
             builder: (context, locale) {
-              context.setLocale(locale);
               return MaterialApp(
+                key: ValueKey(locale.languageCode),
                 title: 'GH Real Estate',
                 debugShowCheckedModeBanner: false,
                 navigatorKey: navigatorKey,
