@@ -25,7 +25,7 @@ class OnboardingHeader extends StatelessWidget {
         child: Stack(
           alignment: Alignment.center,
           children: [
-            Image.asset(AppAssets.logo, height: 70.h, fit: BoxFit.contain),
+            // Image.asset(AppAssets.logo, height: 70.h, fit: BoxFit.contain),
             if (!isLastPage)
               Align(
                 alignment: AlignmentDirectional.centerEnd,
