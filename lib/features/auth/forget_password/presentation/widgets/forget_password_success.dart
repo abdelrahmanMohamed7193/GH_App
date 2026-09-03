@@ -1,3 +1,5 @@
+import 'package:aqarat/lang/lang_keys.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class ForgetPasswordSuccess extends StatelessWidget {
@@ -29,8 +31,8 @@ class ForgetPasswordSuccess extends StatelessWidget {
 
             const SizedBox(height: 24),
 
-            const Text(
-              'تم إرسال رابط الاستعادة',
+            Text(
+              context.tr(LangKeys.resetLinkSent),
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 24,
@@ -40,10 +42,8 @@ class ForgetPasswordSuccess extends StatelessWidget {
 
             const SizedBox(height: 12),
 
-            const Text(
-              'تم إرسال رابط لإعادة تعيين كلمة المرور '
-                  'إلى بريدك الإلكتروني.\n'
-                  'يرجى التحقق من البريد الوارد أو مجلد الرسائل غير المرغوب فيها.',
+            Text(
+              context.tr(LangKeys.resetLinkSentDesc),
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 15,
@@ -61,8 +61,8 @@ class ForgetPasswordSuccess extends StatelessWidget {
                 onPressed: () {
                   Navigator.pop(context);
                 },
-                child: const Text(
-                  'العودة لتسجيل الدخول',
+                child: Text(
+                  context.tr(LangKeys.backToLogin),
                 ),
               ),
             ),

@@ -175,7 +175,7 @@ class _HomeBannerSliderState extends State<HomeBannerSlider> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            banner.title.tr(),
+            context.tr(banner.title),
             style: TextStyle(
               fontSize: 20.sp,
               fontWeight: FontWeight.bold,
@@ -185,7 +185,7 @@ class _HomeBannerSliderState extends State<HomeBannerSlider> {
           ),
           SizedBox(height: 4.h),
           Text(
-            banner.subtitle.tr(),
+            context.tr(banner.subtitle),
             style: TextStyle(
               fontSize: 12.sp,
               color: Colors.white.withValues(alpha: 0.85),

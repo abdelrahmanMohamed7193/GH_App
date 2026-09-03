@@ -32,7 +32,7 @@ class HomeOfferBadge extends StatelessWidget {
         ],
       ),
       child: Text(
-        LangKeys.offerTag.tr(),
+        context.tr(LangKeys.offerTag),
         style: AppTextStyles.caption.copyWith(
           color: AppColors.textWhite,
           fontWeight: FontWeight.w700,

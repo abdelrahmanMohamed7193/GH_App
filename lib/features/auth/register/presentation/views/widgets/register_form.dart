@@ -1,3 +1,5 @@
+import 'package:aqarat/lang/lang_keys.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -49,8 +51,8 @@ class _RegisterFormState extends State<RegisterForm> {
             children: [
               CustomTextField(
                 controller: registerCubit.nameController,
-                hintText: 'الاسم الكامل',
-                labelText: 'الاسم',
+                hintText: context.tr(LangKeys.fullNameHint),
+                labelText: context.tr(LangKeys.name),
                 prefixIcon: Icons.person_outline,
                 keyboardType: TextInputType.name,
                 textInputAction: TextInputAction.next,
@@ -60,7 +62,7 @@ class _RegisterFormState extends State<RegisterForm> {
               CustomTextField(
                 controller: registerCubit.emailController,
                 hintText: 'example@email.com',
-                labelText: 'البريد الإلكتروني',
+                labelText: context.tr(LangKeys.email),
                 prefixIcon: Icons.email_outlined,
                 keyboardType: TextInputType.emailAddress,
                 textInputAction: TextInputAction.next,
@@ -69,8 +71,8 @@ class _RegisterFormState extends State<RegisterForm> {
               SizedBox(height: 16.h),
               CustomTextField(
                 controller: registerCubit.phoneController,
-                hintText: '01XXXXXXXXX',
-                labelText: 'رقم الهاتف',
+                hintText: context.tr(LangKeys.phoneHint),
+                labelText: context.tr(LangKeys.phone),
                 prefixIcon: Icons.phone_outlined,
                 keyboardType: TextInputType.phone,
                 textInputAction: TextInputAction.next,
@@ -80,7 +82,7 @@ class _RegisterFormState extends State<RegisterForm> {
               CustomTextField(
                 controller: registerCubit.passwordController,
                 hintText: '••••••••',
-                labelText: 'كلمة المرور',
+                labelText: context.tr(LangKeys.password),
                 prefixIcon: Icons.lock_outline,
                 suffixIcon: registerCubit.obscurePassword
                     ? Icons.visibility_off_outlined
@@ -91,12 +93,12 @@ class _RegisterFormState extends State<RegisterForm> {
                 validator: AppValidators.password,
               ),
               SizedBox(height: 6.h),
-              _buildPasswordHints(_password),
+              _buildPasswordHints(context, _password),
               SizedBox(height: 16.h),
               CustomTextField(
                 controller: registerCubit.confirmPasswordController,
                 hintText: '••••••••',
-                labelText: 'تأكيد كلمة المرور',
+                labelText: context.tr(LangKeys.confirmPassword),
                 prefixIcon: Icons.lock_outline,
                 suffixIcon: registerCubit.obscureConfirmPassword
                     ? Icons.visibility_off_outlined
@@ -121,24 +123,24 @@ class _RegisterFormState extends State<RegisterForm> {
     );
   }
 
-  Widget _buildPasswordHints(String password) {
+  Widget _buildPasswordHints(BuildContext context, String password) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildHint('8 أحرف على الأقل', password.length >= 8),
+        _buildHint(context, context.tr(LangKeys.hintEightChars), password.length >= 8),
         SizedBox(height: 2.h),
-        _buildHint('حرف كبير (A-Z)', RegExp(r'[A-Z]').hasMatch(password)),
+        _buildHint(context, context.tr(LangKeys.hintUpperCase), RegExp(r'[A-Z]').hasMatch(password)),
         SizedBox(height: 2.h),
-        _buildHint('حرف صغير (a-z)', RegExp(r'[a-z]').hasMatch(password)),
+        _buildHint(context, context.tr(LangKeys.hintLowerCase), RegExp(r'[a-z]').hasMatch(password)),
         SizedBox(height: 2.h),
-        _buildHint('رقم (0-9)', RegExp(r'[0-9]').hasMatch(password)),
+        _buildHint(context, context.tr(LangKeys.hintNumber), RegExp(r'[0-9]').hasMatch(password)),
         SizedBox(height: 2.h),
-        _buildHint('رمز خاص (!@#\$%^&*)', RegExp(r'[!@#$%^&*(),.?":{}|<>]').hasMatch(password)),
+        _buildHint(context, context.tr(LangKeys.hintSpecialChar), RegExp(r'[!@#$%^&*(),.?":{}|<>]').hasMatch(password)),
       ],
     );
   }
 
-  Widget _buildHint(String text, bool isValid) {
+  Widget _buildHint(BuildContext context, String text, bool isValid) {
     return Row(
       children: [
         Icon(

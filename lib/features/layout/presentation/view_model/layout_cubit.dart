@@ -42,7 +42,7 @@ class LayoutCubit extends Cubit<LayoutStates> {
         _lastPressed = now;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(LangKeys.exit.tr()),
+            content: Text(context.tr(LangKeys.exit)),
             duration: const Duration(seconds: 2),
           ),
         );

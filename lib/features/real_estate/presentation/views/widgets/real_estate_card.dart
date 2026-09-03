@@ -1,8 +1,6 @@
 import 'package:aqarat/core/constants/app_colors.dart';
 import 'package:aqarat/features/real_estate/data/models/property_model.dart';
-import 'package:aqarat/lang/lang_keys.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:shimmer/shimmer.dart';
@@ -131,7 +129,7 @@ class RealEstateCard extends StatelessWidget {
           ),
           SizedBox(width: 4.w),
           Text(
-            _getLocalizedStatus(property.status),
+            property.status,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
@@ -259,19 +257,19 @@ class RealEstateCard extends StatelessWidget {
             children: [
               _buildSpecItem(
                 icon: Icons.bed_outlined,
-                text: '${property.beds} ${LangKeys.bed.tr()}',
+                text: '${property.beds} Bed',
                 color: AppColors.specBed,
               ),
               _buildDivider(),
               _buildSpecItem(
                 icon: Icons.bathtub_outlined,
-                text: '${property.baths} ${LangKeys.bath.tr()}',
+                text: '${property.baths} Bath',
                 color: AppColors.specBath,
               ),
               _buildDivider(),
               _buildSpecItem(
                 icon: Icons.square_foot_rounded,
-                text: '${property.area.toInt()} ${LangKeys.sqm.tr()}',
+                text: '${property.area.toInt()} sqm',
                 color: AppColors.specArea,
               ),
             ],
@@ -307,14 +305,5 @@ class RealEstateCard extends StatelessWidget {
 
   Widget _buildDivider() {
     return Container(height: 12.h, width: 1, color: AppColors.grey300);
-  }
-
-  String _getLocalizedStatus(String status) {
-    if (status == 'forRent' ||
-        status.toLowerCase().contains('rent') ||
-        status.contains('إيجار')) {
-      return LangKeys.forRent.tr();
-    }
-    return LangKeys.forBuy.tr();
   }
 }

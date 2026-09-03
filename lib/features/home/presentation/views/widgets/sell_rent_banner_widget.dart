@@ -54,7 +54,7 @@ class SellRentBannerWidget extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  LangKeys.wantToSellOrRent.tr(),
+                  context.tr(LangKeys.wantToSellOrRent),
                   style: TextStyle(
                     fontSize: 14.sp,
                     fontWeight: FontWeight.bold,
@@ -64,7 +64,7 @@ class SellRentBannerWidget extends StatelessWidget {
                 ),
                 SizedBox(height: 2.h),
                 Text(
-                  LangKeys.listYourPropertyWithUs.tr(),
+                  context.tr(LangKeys.listYourPropertyWithUs),
                   style: TextStyle(
                     fontSize: 11.sp,
                     color: Colors.white70,
@@ -99,7 +99,7 @@ class SellRentBannerWidget extends StatelessWidget {
                   ],
                 ),
                 child: Text(
-                  LangKeys.listNow.tr(),
+                  context.tr(LangKeys.listNow),
                   style: TextStyle(
                     fontSize: 13.sp,
                     fontWeight: FontWeight.bold,

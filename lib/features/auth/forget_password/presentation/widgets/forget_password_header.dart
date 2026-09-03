@@ -1,3 +1,5 @@
+import 'package:aqarat/lang/lang_keys.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class ForgetPasswordHeader extends StatelessWidget {
@@ -21,8 +23,8 @@ class ForgetPasswordHeader extends StatelessWidget {
 
         const SizedBox(height: 30),
 
-        const Text(
-          'نسيت كلمة المرور؟',
+        Text(
+          context.tr(LangKeys.forgotPasswordTitle),
           style: TextStyle(
             fontSize: 28,
             fontWeight: FontWeight.bold,
@@ -31,9 +33,8 @@ class ForgetPasswordHeader extends StatelessWidget {
 
         const SizedBox(height: 12),
 
-        const Text(
-          'أدخل البريد الإلكتروني المرتبط بحسابك، '
-              'وسنرسل لك رابطًا لإعادة تعيين كلمة المرور.',
+        Text(
+          context.tr(LangKeys.forgotPasswordSubtitle),
           style: TextStyle(
             fontSize: 15,
             height: 1.6,

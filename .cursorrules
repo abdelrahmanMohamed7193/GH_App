@@ -38,7 +38,7 @@ Shared logic lives under `lib/core/` (services, constants, theme, router, utils,
   - Declare translation string constants in `lib/core/lang/lang_keys.dart`.
   - Add Arabic dictionary entries in `lib/core/lang/ar_lang.dart` under `ArLang.ar`.
   - Add English dictionary entries in `lib/core/lang/en_lang.dart` under `EnLang.en`.
-  - Never hardcode raw UI strings. Always use `LangKeys.yourKey.tr()`.
+  - Never hardcode raw UI strings. Always use `context.tr(LangKeys.profile)` style via `easy_localization` with `LangKeys`.
 - **Dependency Injection**:
   - Register repositories and services in `lib/core/services/service_locator.dart` (or `setup()`) using `getIt`.
   - Prefer `registerSingleton` for ApiServices & Repositories.

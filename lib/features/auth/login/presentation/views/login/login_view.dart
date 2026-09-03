@@ -1,4 +1,6 @@
 import 'package:aqarat/core/extensions/navigation_extension.dart';
+import 'package:aqarat/lang/lang_keys.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -25,18 +27,18 @@ class LoginView extends StatelessWidget {
         listener: (context, state) {
           if (state is LoginSuccess) {
             Toast.showSuccessToast(
-              msg: 'تم تسجيل الدخول بنجاح',
+              msg: context.tr(LangKeys.loginSuccess),
               context: context,
             );
             context.pushNamedAndRemoveUntil(Routes.layout);
           } else if (state is LoginUnverifiedEmailState) {
-            Toast.showErrorToast(msg: state.message, context: context);
+            Toast.showErrorToast(msg: context.tr(state.message), context: context);
             context.pushNamed(
               Routes.verifyEmail,
               arguments: context.read<LoginCubit>().emailController.text.trim(),
             );
           } else if (state is LoginError) {
-            Toast.showErrorToast(msg: state.message, context: context);
+            Toast.showErrorToast(msg: context.tr(state.message), context: context);
           }
         },
         child: Scaffold(
@@ -56,7 +58,7 @@ class LoginView extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Text(
-                        'ليس لديك حساب؟ ',
+                        context.tr(LangKeys.dontHaveAccount),
                         style: TextStyle(
                           fontSize: 14.sp,
                           color: AppColors.textSecondary,
@@ -68,7 +70,7 @@ class LoginView extends StatelessWidget {
                           Navigator.pushNamed(context, '/register');
                         },
                         child: Text(
-                          'سجل الآن',
+                          context.tr(LangKeys.registerNow),
                           style: TextStyle(
                             fontSize: 14.sp,
                             color: AppColors.primary,

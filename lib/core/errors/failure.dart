@@ -1,5 +1,7 @@
 import 'package:dio/dio.dart';
 
+import '../../lang/lang_keys.dart';
+
 abstract class Failure {
   final String errMessage;
   Failure(this.errMessage);
@@ -11,13 +13,13 @@ class ServerFailure extends Failure {
   factory ServerFailure.fromDioError(DioException dioException) {
     switch (dioException.type) {
       case DioExceptionType.connectionTimeout:
-        return ServerFailure("connectionTimeOut");
+        return ServerFailure(LangKeys.connectionTimeOut);
 
       case DioExceptionType.sendTimeout:
-        return ServerFailure("sendTimeOut");
+        return ServerFailure(LangKeys.sendTimeOut);
 
       case DioExceptionType.receiveTimeout:
-        return ServerFailure("receiveTimeOut");
+        return ServerFailure(LangKeys.receiveTimeOut);
 
       case DioExceptionType.badResponse:
         return ServerFailure.fromResponse(
@@ -26,21 +28,21 @@ class ServerFailure extends Failure {
         );
 
       case DioExceptionType.cancel:
-        return ServerFailure("requestCanceled");
+        return ServerFailure(LangKeys.requestCanceled);
 
       case DioExceptionType.unknown:
         if (dioException.error.toString().contains("SocketException")) {
-          return ServerFailure("noInternet");
+          return ServerFailure(LangKeys.noInternet);
         }
-        return ServerFailure("unexpectedError");
+        return ServerFailure(LangKeys.unexpectedError);
 
       default:
-        return ServerFailure("Something went wrong. Try again");
+        return ServerFailure(LangKeys.somethingWentWrong);
     }
   }
 
   factory ServerFailure.fromResponse(int statusCode, dynamic response) {
-    String errorMessage = "Something went wrong. Please try again";
+    String errorMessage = LangKeys.somethingWentWrong;
 
     if (response is Map<String, dynamic>) {
 

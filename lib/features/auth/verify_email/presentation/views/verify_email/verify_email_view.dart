@@ -1,3 +1,5 @@
+import 'package:aqarat/lang/lang_keys.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -39,16 +41,16 @@ class _VerifyEmailViewState extends State<VerifyEmailView> {
         listener: (context, state) {
           if (state is VerifyEmailSuccess) {
             Toast.showSuccessToast(
-              msg: "تم التحقق من الحساب بنجاح",
+              msg: context.tr(LangKeys.verifySuccess),
               context: context,
             );
             context.pushNamedAndRemoveUntil(Routes.layout);
           } else if (state is VerifyEmailError) {
-            Toast.showErrorToast(msg: state.message, context: context);
+            Toast.showErrorToast(msg: context.tr(state.message), context: context);
           } else if (state is ResendCodeSuccess) {
-            Toast.showSuccessToast(msg: state.message, context: context);
+            Toast.showSuccessToast(msg: context.tr(state.message), context: context);
           } else if (state is ResendCodeError) {
-            Toast.showErrorToast(msg: state.message, context: context);
+            Toast.showErrorToast(msg: context.tr(state.message), context: context);
           }
         },
         builder: (context, state) {
@@ -98,7 +100,7 @@ class _VerifyEmailViewState extends State<VerifyEmailView> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
-                          'لم تتلقى الرمز؟ ',
+                          context.tr(LangKeys.didntReceiveCode),
                           style: TextStyle(
                             fontSize: 14.sp,
                             color: AppColors.textSecondary,
@@ -112,7 +114,7 @@ class _VerifyEmailViewState extends State<VerifyEmailView> {
                             );
                           },
                           child: Text(
-                            'إعادة الإرسال',
+                            context.tr(LangKeys.resendCode),
                             style: TextStyle(
                               fontSize: 14.sp,
                               color: AppColors.primary,

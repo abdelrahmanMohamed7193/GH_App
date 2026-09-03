@@ -40,7 +40,7 @@ class SpecialOffersSectionWidget extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Text(
-                LangKeys.popularHomes.tr(),
+                context.tr(LangKeys.popularHomes),
                 style: TextStyle(
                   fontSize: 16.sp,
                   fontWeight: FontWeight.bold,
@@ -57,7 +57,7 @@ class SpecialOffersSectionWidget extends StatelessWidget {
                     vertical: 2.h,
                   ),
                   child: Text(
-                    LangKeys.seeAll.tr(),
+                    context.tr(LangKeys.seeAll),
                     style: TextStyle(
                       fontSize: 13.sp,
                       fontWeight: FontWeight.w500,

@@ -6,6 +6,7 @@ import 'package:flutter_svg/svg.dart';
 
 class TabItemBuilder {
   static BottomNavigationBarItem buildTabItem({
+    required BuildContext context,
     required String icon,
     required String title,
     required int index,
@@ -30,7 +31,7 @@ class TabItemBuilder {
           BlendMode.srcIn,
         ),
       ),
-      label: title.tr(),
+      label: context.tr(title),
     );
   }
 }

@@ -24,7 +24,7 @@ class ProfileNameAndNotificationIcon extends StatelessWidget {
             Padding(
               padding: EdgeInsetsDirectional.symmetric(horizontal: 10.w),
               child: Text(
-                LangKeys.realEstate.tr(),
+                context.tr(LangKeys.realEstate),
                 style: AppTextStyles.subtitle1,
               ),
             ),

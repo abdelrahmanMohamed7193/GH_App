@@ -1,3 +1,5 @@
+import 'package:aqarat/lang/lang_keys.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -32,7 +34,7 @@ class VerifyEmailHeader extends StatelessWidget {
         ),
         SizedBox(height: 24.h),
         Text(
-          'تحقق من بريدك الإلكتروني',
+          context.tr(LangKeys.verifyEmailTitle),
           style: TextStyle(
             fontSize: 26.sp,
             fontWeight: FontWeight.bold,
@@ -42,7 +44,7 @@ class VerifyEmailHeader extends StatelessWidget {
         ),
         SizedBox(height: 8.h),
         Text(
-          'أدخل الرمز المكون من 6 أرقام المرسل إلى بريدك',
+          context.tr(LangKeys.verifyEmailSubtitle),
           textAlign: TextAlign.center,
           style: TextStyle(
             fontSize: 14.sp,

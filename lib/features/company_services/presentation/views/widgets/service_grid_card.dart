@@ -40,7 +40,7 @@ class ServiceGridCard extends StatelessWidget {
               _buildBackgroundImage(),
               _buildGradientOverlay(),
               _buildIconCenter(),
-              _buildTitle(),
+              _buildTitle(context),
             ],
           ),
         ),
@@ -113,7 +113,7 @@ class ServiceGridCard extends StatelessWidget {
     );
   }
 
-  Widget _buildTitle() {
+  Widget _buildTitle(BuildContext context) {
     return Positioned(
       bottom: 0,
       left: 0,
@@ -128,7 +128,7 @@ class ServiceGridCard extends StatelessWidget {
           ),
         ),
         child: Text(
-          category.title.tr(),
+          context.tr(category.title),
           textAlign: TextAlign.center,
           maxLines: 2,
           overflow: TextOverflow.ellipsis,

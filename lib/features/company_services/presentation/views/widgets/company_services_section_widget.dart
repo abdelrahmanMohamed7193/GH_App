@@ -83,7 +83,7 @@ class CompanyServicesSectionWidget extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Text(
-                LangKeys.ourServices.tr(),
+                context.tr(LangKeys.ourServices),
                 style: TextStyle(
                   fontSize: 16.sp,
                   fontWeight: FontWeight.bold,
@@ -100,7 +100,7 @@ class CompanyServicesSectionWidget extends StatelessWidget {
                     vertical: 2.h,
                   ),
                   child: Text(
-                    LangKeys.seeAll.tr(),
+                    context.tr(LangKeys.seeAll),
                     style: TextStyle(
                       fontSize: 13.sp,
                       fontWeight: FontWeight.w500,
@@ -222,7 +222,7 @@ class CompanyServicesSectionWidget extends StatelessWidget {
             ),
             SizedBox(height: 6.h),
             Text(
-              service.title.tr(),
+              context.tr(service.title),
               textAlign: TextAlign.center,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,

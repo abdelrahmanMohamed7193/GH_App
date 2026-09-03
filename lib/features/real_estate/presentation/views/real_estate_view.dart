@@ -4,6 +4,7 @@ import 'package:aqarat/core/extensions/navigation_extension.dart';
 import 'package:aqarat/core/router/app_routes.dart';
 import 'package:aqarat/features/company_services/data/models/service_model.dart';
 import 'package:aqarat/features/real_estate/presentation/views/widgets/real_estate_card.dart';
+import 'package:aqarat/lang/lang_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -80,7 +81,7 @@ class RealEstateView extends StatelessWidget {
   }
 
   Widget _buildAppBar(BuildContext context, ServiceModel? service, int count) {
-    final title = service?.title.tr() ?? 'Real Estate';
+    final title = service != null ? context.tr(service.title) : 'Real Estate';
     return Container(
       padding: EdgeInsets.fromLTRB(16.w, 48.h, 16.w, 16.h),
       decoration: BoxDecoration(
@@ -126,7 +127,8 @@ class RealEstateView extends StatelessWidget {
                 ),
                 SizedBox(height: 2.h),
                 Text(
-                  '$count properties',
+                  context.tr(LangKeys.propertiesCount,
+                      namedArgs: {'count': count.toString()}),
                   style: TextStyle(
                     fontSize: 12.sp,
                     color: AppColors.textSecondary,

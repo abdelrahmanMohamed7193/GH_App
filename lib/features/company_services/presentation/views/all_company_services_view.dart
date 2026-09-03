@@ -110,7 +110,7 @@ class AllCompanyServicesView extends StatelessWidget {
           SizedBox(width: 12.w),
           Expanded(
             child: Text(
-              LangKeys.allServices.tr(),
+              context.tr(LangKeys.allServices),
               style: TextStyle(
                 fontSize: 18.sp,
                 fontWeight: FontWeight.bold,
@@ -120,7 +120,7 @@ class AllCompanyServicesView extends StatelessWidget {
             ),
           ),
           Text(
-            '${CompanyServicesSectionWidget.defaultServices.length} ${LangKeys.services.tr()}',
+            '${CompanyServicesSectionWidget.defaultServices.length} ${context.tr(LangKeys.services)}',
             style: TextStyle(
               fontSize: 12.sp,
               color: AppColors.textSecondary,

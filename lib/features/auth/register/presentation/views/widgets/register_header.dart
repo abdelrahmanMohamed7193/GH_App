@@ -1,3 +1,5 @@
+import 'package:aqarat/lang/lang_keys.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -32,7 +34,7 @@ class RegisterHeader extends StatelessWidget {
         ),
         SizedBox(height: 24.h),
         Text(
-          'إنشاء حساب جديد',
+          context.tr(LangKeys.createAccount),
           style: TextStyle(
             fontSize: 26.sp,
             fontWeight: FontWeight.bold,
@@ -42,7 +44,7 @@ class RegisterHeader extends StatelessWidget {
         ),
         SizedBox(height: 8.h),
         Text(
-          'أدخل بياناتك لإنشاء حساب',
+          context.tr(LangKeys.createAccountSubtitle),
           style: TextStyle(
             fontSize: 14.sp,
             color: AppColors.textSecondary,

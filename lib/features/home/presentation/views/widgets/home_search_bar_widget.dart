@@ -66,7 +66,7 @@ class HomeSearchBarWidget extends StatelessWidget {
                       fontFamily: 'Cairo',
                     ),
                     decoration: InputDecoration(
-                      hintText: hintText ?? LangKeys.searchYourPlace.tr(),
+                      hintText: hintText ?? context.tr(LangKeys.searchYourPlace),
                       hintStyle: TextStyle(
                         fontSize: 14.sp,
                         color: AppColors.textHint,

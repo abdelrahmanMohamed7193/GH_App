@@ -1,5 +1,7 @@
 import 'package:aqarat/core/extensions/navigation_extension.dart';
 import 'package:aqarat/core/router/app_router.dart';
+import 'package:aqarat/lang/lang_keys.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -27,7 +29,7 @@ class LoginForm extends StatelessWidget {
               CustomTextField(
                 controller: cubit.emailController,
                 hintText: 'example@email.com',
-                labelText: 'البريد الإلكتروني',
+                labelText: context.tr(LangKeys.email),
                 prefixIcon: Icons.email_outlined,
                 keyboardType: TextInputType.emailAddress,
                 textInputAction: TextInputAction.next,
@@ -37,7 +39,7 @@ class LoginForm extends StatelessWidget {
               CustomTextField(
                 controller: cubit.passwordController,
                 hintText: '••••••••',
-                labelText: 'كلمة المرور',
+                labelText: context.tr(LangKeys.password),
                 prefixIcon: Icons.lock_outline,
                 suffixIcon: cubit.obscurePassword
                     ? Icons.visibility_off_outlined
@@ -55,7 +57,7 @@ class LoginForm extends StatelessWidget {
                     context.pushNamed(Routes.forgetPassword);
                   },
                   child: Text(
-                    'نسيت كلمة المرور؟',
+                    context.tr(LangKeys.forgotPasswordQuestion),
                     style: TextStyle(
                       fontSize: 13.sp,
                       color: AppColors.primary,

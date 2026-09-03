@@ -1,5 +1,7 @@
 import 'package:aqarat/core/extensions/navigation_extension.dart';
+import 'package:aqarat/lang/lang_keys.dart';
 import 'package:conditional_builder_null_safety/conditional_builder_null_safety.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../../../../core/widgets/custom_button.dart';
@@ -25,12 +27,12 @@ class _RegisterButtonState extends State<RegisterButton> {
     return BlocConsumer<RegisterCubit , RegisterState>(
       listener: (context,state){
         if(state is RegisterSuccess){
-          Toast.showSuccessToast(msg: state.registerModel.message.toString(),
+          Toast.showSuccessToast(msg: context.tr(state.registerModel.message.toString()),
               context: context);
           context.pushNamed(Routes.verifyEmail, arguments: _savedEmail);
         }
         else if(state is RegisterError){
-          Toast.showErrorToast(msg: state.message.toString(),
+          Toast.showErrorToast(msg: context.tr(state.message.toString()),
               context: context);
         }
       },
@@ -42,7 +44,7 @@ class _RegisterButtonState extends State<RegisterButton> {
           fallback: (context)=>LoadingWidget(),
           builder: (context){
             return  CustomButton(
-              text: "انشاء حساب",
+              text: context.tr(LangKeys.createAccountButton),
               onPressed: (){
                 if (widget.formKey.currentState!.validate()) {
                     _savedEmail = registerCubit.emailController.text;

@@ -1,3 +1,5 @@
+import 'package:aqarat/lang/lang_keys.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -55,8 +57,8 @@ class _ForgetPasswordFormState
                 controller: _emailController,
                 keyboardType: TextInputType.emailAddress,
                 textInputAction: TextInputAction.done,
-                decoration: const InputDecoration(
-                  labelText: 'البريد الإلكتروني',
+                decoration: InputDecoration(
+                  labelText: context.tr(LangKeys.email),
                   hintText: 'example@email.com',
                   prefixIcon: Icon(
                     Icons.email_outlined,
@@ -66,7 +68,7 @@ class _ForgetPasswordFormState
                 validator: (value) {
                   if (value == null ||
                       value.trim().isEmpty) {
-                    return 'أدخل البريد الإلكتروني';
+                    return context.tr(LangKeys.enterEmail);
                   }
 
                   final emailRegex = RegExp(
@@ -76,7 +78,7 @@ class _ForgetPasswordFormState
                   if (!emailRegex.hasMatch(
                     value.trim(),
                   )) {
-                    return 'أدخل بريدًا إلكترونيًا صحيحًا';
+                    return context.tr(LangKeys.enterValidEmail);
                   }
 
                   return null;
@@ -103,8 +105,8 @@ class _ForgetPasswordFormState
                       strokeWidth: 2,
                     ),
                   )
-                      : const Text(
-                    'إرسال رابط الاستعادة',
+                      : Text(
+                    context.tr(LangKeys.sendResetLink),
                   ),
                 ),
               ),
@@ -113,7 +115,7 @@ class _ForgetPasswordFormState
                 const SizedBox(height: 16),
 
                 Text(
-                  state.message,
+                  context.tr(state.message),
                   textAlign: TextAlign.center,
                   style: const TextStyle(
                     color: Colors.red,

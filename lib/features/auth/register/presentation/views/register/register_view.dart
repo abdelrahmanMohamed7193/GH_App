@@ -1,3 +1,5 @@
+import 'package:aqarat/lang/lang_keys.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -52,7 +54,7 @@ class _RegisterViewState extends State<RegisterView> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
-                          'لديك حساب بالفعل؟ ',
+                          context.tr(LangKeys.alreadyHaveAccount),
                           style: TextStyle(
                             fontSize: 14.sp,
                             color: AppColors.textSecondary,
@@ -62,7 +64,7 @@ class _RegisterViewState extends State<RegisterView> {
                         GestureDetector(
                           onTap: () => Navigator.pop(context),
                           child: Text(
-                            'سجل الدخول',
+                            context.tr(LangKeys.signIn),
                             style: TextStyle(
                               fontSize: 14.sp,
                               color: AppColors.primary,

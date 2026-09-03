@@ -1,3 +1,5 @@
+import 'package:aqarat/lang/lang_keys.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../../../../core/widgets/custom_button.dart';
@@ -15,7 +17,7 @@ class LoginButton extends StatelessWidget {
         cubit. emailController.text = "mustafa.bahr12323@gmail.com";
         cubit.  passwordController.text = "Mm@123456";
         return CustomButton(
-          text: 'تسجيل الدخول',
+          text: context.tr(LangKeys.login),
           isLoading: state is LoginLoading,
           onPressed: () => cubit.login(),
         );
