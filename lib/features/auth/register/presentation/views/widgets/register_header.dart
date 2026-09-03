@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../../../../core/constants/app_colors.dart';
+import '../../../../../../core/constants/app_assets.dart';
 
 class RegisterHeader extends StatelessWidget {
   const RegisterHeader({super.key});
@@ -26,10 +27,14 @@ class RegisterHeader extends StatelessWidget {
               ),
             ],
           ),
-          child: Icon(
-            Icons.apartment_rounded,
-            size: 40.sp,
-            color: AppColors.textWhite,
+          child:Center(
+            child: SizedBox(
+              width: 80.w,
+              height: 80.w,
+              child: ClipRRect(
+                  borderRadius: BorderRadius.circular(20.r),
+                  child: Image.asset(AppAssets.logo,fit: BoxFit.cover,)),
+            ),
           ),
         ),
         SizedBox(height: 24.h),
