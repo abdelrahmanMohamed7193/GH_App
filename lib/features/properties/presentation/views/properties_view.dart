@@ -66,7 +66,8 @@ class _PropertiesViewState extends State<PropertiesView> {
 
   bool _hasActiveFilters() {
     final cubit = context.read<PropertiesCubit>();
-    return cubit.city != null ||
+    return cubit.searchQuery != null ||
+        cubit.city != null ||
         cubit.minPrice != null ||
         cubit.maxPrice != null ||
         cubit.minArea != null ||

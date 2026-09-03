@@ -15,6 +15,7 @@ class PropertiesRepoImpl implements PropertiesRepo {
   Future<Either<Failure, PropertiesModel>> getAllProperties({
     required int pageNumber,
     required int pageSize,
+    String? name,
     String? category,
     String? city,
     double? minPrice,
@@ -27,6 +28,10 @@ class PropertiesRepoImpl implements PropertiesRepo {
         'pageNumber': pageNumber,
         'pageSize': pageSize,
       };
+
+      if (name != null && name.isNotEmpty) {
+        queryParams['name'] = name;
+      }
 
       if (category != null && category.isNotEmpty) {
         queryParams['category'] = category;

@@ -6,6 +6,7 @@ abstract class PropertiesRepo {
   Future<Either<Failure, PropertiesModel>> getAllProperties({
     required int pageNumber,
     required int pageSize,
+    String? name,
     String? category,
     String? city,
     double? minPrice,

@@ -32,6 +32,8 @@ class PropertiesCubit extends Cubit<PropertiesState> {
   // Filters
   // =========================================================
 
+  String? searchQuery;
+
   String? category;
 
   String? city;
@@ -90,6 +92,7 @@ class PropertiesCubit extends Cubit<PropertiesState> {
     final result = await propertiesRepo.getAllProperties(
       pageNumber: currentPage,
       pageSize: pageSize,
+      name: searchQuery,
       category: category,
       city: city,
       minPrice: minPrice,
@@ -198,6 +201,7 @@ class PropertiesCubit extends Cubit<PropertiesState> {
   // =========================================================
 
   void setFilters({
+    String? searchQuery,
     String? category,
     String? city,
     double? minPrice,
@@ -205,6 +209,7 @@ class PropertiesCubit extends Cubit<PropertiesState> {
     double? minArea,
     double? maxArea,
   }) {
+    this.searchQuery = searchQuery;
     this.category = category;
     this.city = city;
 
@@ -220,6 +225,7 @@ class PropertiesCubit extends Cubit<PropertiesState> {
   // =========================================================
 
   Future<void> applyFilters({
+    String? searchQuery,
     String? category,
     String? city,
     double? minPrice,
@@ -228,6 +234,7 @@ class PropertiesCubit extends Cubit<PropertiesState> {
     double? maxArea,
   }) async {
     setFilters(
+      searchQuery: searchQuery,
       category: category,
       city: city,
       minPrice: minPrice,
@@ -246,6 +253,7 @@ class PropertiesCubit extends Cubit<PropertiesState> {
   // =========================================================
 
   void clearFilters() {
+    searchQuery = null;
     category = null;
     city = null;
 

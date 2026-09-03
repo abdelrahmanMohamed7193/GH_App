@@ -19,7 +19,7 @@ class LayoutCubit extends Cubit<LayoutStates> {
 
   List<Widget> screens = [
     const HomeView(),
-    const SearchView(),
+    SearchView(),
     const BookingView(),
     const ProfileViewBody(),
   ];

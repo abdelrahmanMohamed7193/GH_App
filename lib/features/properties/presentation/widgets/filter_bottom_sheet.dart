@@ -26,16 +26,27 @@ class FilterBottomSheet extends StatefulWidget {
 }
 
 class _FilterBottomSheetState extends State<FilterBottomSheet> {
+  late final TextEditingController _searchController;
   late final TextEditingController _cityController;
   late final TextEditingController _minPriceController;
   late final TextEditingController _maxPriceController;
   late final TextEditingController _minAreaController;
   late final TextEditingController _maxAreaController;
+  String? _selectedCategory;
+
+  static const List<String> _categories = [
+    'Luxury',
+    'HotelRoom',
+    'StudentHousing',
+    'Workspace',
+  ];
 
   @override
   void initState() {
     super.initState();
     final cubit = widget.cubit;
+    _searchController = TextEditingController(text: cubit.searchQuery ?? '');
+    _selectedCategory = cubit.category;
     _cityController = TextEditingController(text: cubit.city ?? '');
     _minPriceController = TextEditingController(
       text: cubit.minPrice?.toStringAsFixed(0) ?? '',
@@ -53,6 +64,7 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
 
   @override
   void dispose() {
+    _searchController.dispose();
     _cityController.dispose();
     _minPriceController.dispose();
     _maxPriceController.dispose();
@@ -62,6 +74,7 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
   }
 
   void _applyFilters() {
+    final searchQuery = _searchController.text.trim();
     final city = _cityController.text.trim();
     final minPrice = double.tryParse(_minPriceController.text.trim());
     final maxPrice = double.tryParse(_maxPriceController.text.trim());
@@ -69,7 +82,8 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
     final maxArea = double.tryParse(_maxAreaController.text.trim());
 
     widget.cubit.applyFilters(
-      category: widget.cubit.category,
+      searchQuery: searchQuery.isEmpty ? null : searchQuery,
+      category: _selectedCategory,
       city: city.isEmpty ? null : city,
       minPrice: minPrice,
       maxPrice: maxPrice,
@@ -106,6 +120,19 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  _buildSectionTitle('Search by Name'),
+                  SizedBox(height: 8.h),
+                  CustomTextField(
+                    controller: _searchController,
+                    hintText: 'Enter property name',
+                    prefixIcon: Icons.search_rounded,
+                    textInputAction: TextInputAction.next,
+                  ),
+                  SizedBox(height: 20.h),
+                  _buildSectionTitle('Category'),
+                  SizedBox(height: 8.h),
+                  _buildCategoryDropdown(),
+                  SizedBox(height: 20.h),
                   _buildSectionTitle('City'),
                   SizedBox(height: 8.h),
                   CustomTextField(
@@ -232,6 +259,52 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
         fontWeight: FontWeight.w600,
         color: AppColors.textPrimary,
         fontFamily: 'Cairo',
+      ),
+    );
+  }
+
+  Widget _buildCategoryDropdown() {
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 16.w),
+      decoration: BoxDecoration(
+        color: AppColors.grey50,
+        borderRadius: BorderRadius.circular(12.r),
+        border: Border.all(color: AppColors.grey200),
+      ),
+      child: DropdownButtonHideUnderline(
+        child: DropdownButton<String>(
+          value: _selectedCategory,
+          isExpanded: true,
+          hint: Text(
+            'Select category',
+            style: TextStyle(
+              fontFamily: 'Cairo',
+              fontSize: 14.sp,
+              color: AppColors.textHint,
+            ),
+          ),
+          icon: Icon(
+            Icons.keyboard_arrow_down_rounded,
+            color: AppColors.grey400,
+            size: 22.sp,
+          ),
+          style: TextStyle(
+            fontFamily: 'Cairo',
+            fontSize: 14.sp,
+            color: AppColors.textPrimary,
+          ),
+          items: _categories.map((String category) {
+            return DropdownMenuItem<String>(
+              value: category,
+              child: Text(category),
+            );
+          }).toList(),
+          onChanged: (String? value) {
+            setState(() {
+              _selectedCategory = value;
+            });
+          },
+        ),
       ),
     );
   }

@@ -2,8 +2,10 @@ import 'package:aqarat/core/extensions/navigation_extension.dart';
 import 'package:aqarat/core/router/app_routes.dart';
 import 'package:aqarat/features/company_services/presentation/views/widgets/company_services_section_widget.dart';
 import 'package:aqarat/features/home/presentation/views/widgets/home_search_bar_widget.dart';
+import 'package:aqarat/features/layout/presentation/view_model/layout_cubit.dart';
 import 'package:aqarat/features/real_estate/presentation/views/widgets/special_offers_section_widget.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:aqarat/features/home/presentation/views/widgets/sell_rent_banner_widget.dart';
@@ -21,7 +23,12 @@ class HomeView extends StatelessWidget {
           // 1. Search Bar Section (Fixed at top)
           Padding(
             padding: EdgeInsetsDirectional.symmetric(horizontal: 16.w),
-            child: const HomeSearchBarWidget(),
+            child: HomeSearchBarWidget(
+              readOnly: true,
+              onTap: () {
+                context.read<LayoutCubit>().changeBottomNav(1, context);
+              },
+            ),
           ),
           SizedBox(height: 12.h),
 
