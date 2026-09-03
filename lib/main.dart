@@ -70,7 +70,7 @@ class AqaratApp extends StatelessWidget {
             builder: (context, locale) {
               context.setLocale(locale);
               return MaterialApp(
-                title: 'عقارات',
+                title: 'GH Real Estate',
                 debugShowCheckedModeBanner: false,
                 navigatorKey: navigatorKey,
                 localizationsDelegates: context.localizationDelegates,
