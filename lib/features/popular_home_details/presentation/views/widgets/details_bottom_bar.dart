@@ -6,13 +6,22 @@ class DetailsBottomBar extends StatelessWidget {
   final VoidCallback onCallTap;
   final VoidCallback onChatTap;
   final VoidCallback onBookTap;
+  final VoidCallback? onCancelTap;
+  final String? status;
 
   const DetailsBottomBar({
     super.key,
     required this.onCallTap,
     required this.onChatTap,
     required this.onBookTap,
+    this.onCancelTap,
+    this.status,
   });
+
+  bool get _isBooked {
+    final s = status?.toLowerCase() ?? '';
+    return s == 'approved' || s == 'pending';
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -45,9 +54,9 @@ class DetailsBottomBar extends StatelessWidget {
             SizedBox(width: 16.w),
             Expanded(
               child: ElevatedButton(
-                onPressed: onBookTap,
+                onPressed: _isBooked ? onCancelTap : onBookTap,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.primary,
+                  backgroundColor: _isBooked ? AppColors.error : AppColors.primary,
                   foregroundColor: AppColors.textWhite,
                   minimumSize: Size(0, 52.h),
                   shape: RoundedRectangleBorder(
@@ -56,7 +65,7 @@ class DetailsBottomBar extends StatelessWidget {
                   elevation: 0,
                 ),
                 child: Text(
-                  'Book Now',
+                  _isBooked ? 'Cancel Booking' : 'Book Now',
                   style: TextStyle(
                     fontSize: 16.sp,
                     fontWeight: FontWeight.bold,

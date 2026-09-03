@@ -57,4 +57,19 @@ class PropertiesDetailCubit extends Cubit<PropertiesDetailsState> {
     );
   }
 
+  Future<void> cancelBooking({required int propertyId}) async {
+    emit(CancelBookingLoading());
+    final result = await propertiesDetailsRepo.cancelBooking(
+      propertyId: propertyId,
+    );
+    result.fold(
+      (failure) {
+        emit(CancelBookingError(failure.errMessage));
+      },
+      (message) {
+        emit(CancelBookingSuccess(message));
+      },
+    );
+  }
+
 }

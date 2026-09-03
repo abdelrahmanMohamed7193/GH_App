@@ -7,4 +7,5 @@ class EndPoints {
   static const String forgotPassword = 'auth/forgot-password';
   static const String properties = 'properties';
   static const String bookings = 'bookings';
+  static const String cancelBooking = 'bookings/cancel';
 }

@@ -31,3 +31,15 @@ class BookingPropertyError extends PropertiesDetailsState {
   BookingPropertyError(this.message);
 }
 
+class CancelBookingLoading extends PropertiesDetailsState {}
+
+class CancelBookingSuccess extends PropertiesDetailsState {
+  final String message;
+  CancelBookingSuccess(this.message);
+}
+
+class CancelBookingError extends PropertiesDetailsState {
+  final String message;
+  CancelBookingError(this.message);
+}
+

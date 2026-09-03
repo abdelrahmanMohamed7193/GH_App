@@ -134,9 +134,12 @@ class PopularHomeDetailsView extends StatelessWidget {
             listenWhen: (prev, curr) =>
                 curr is BookingPropertyLoading ||
                 curr is BookingPropertySuccessState ||
-                curr is BookingPropertyError,
+                curr is BookingPropertyError ||
+                curr is CancelBookingLoading ||
+                curr is CancelBookingSuccess ||
+                curr is CancelBookingError,
             listener: (context, state) {
-              if (state is BookingPropertyLoading) {
+              if (state is BookingPropertyLoading || state is CancelBookingLoading) {
                 showDialog(
                   context: context,
                   barrierDismissible: false,
@@ -155,7 +158,32 @@ class PopularHomeDetailsView extends StatelessWidget {
                     backgroundColor: AppColors.success,
                   ),
                 );
+              } else if (state is CancelBookingSuccess) {
+                Navigator.of(context).pop();
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(
+                      state.message,
+                      style: TextStyle(fontFamily: 'Cairo', fontSize: 13.sp),
+                    ),
+                    backgroundColor: AppColors.success,
+                  ),
+                );
+                context.read<PropertiesDetailCubit>().getPropertiesDetails(
+                      propertyId: propertyId,
+                    );
               } else if (state is BookingPropertyError) {
+                Navigator.of(context).pop();
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(
+                      state.message,
+                      style: TextStyle(fontFamily: 'Cairo', fontSize: 13.sp),
+                    ),
+                    backgroundColor: AppColors.error,
+                  ),
+                );
+              } else if (state is CancelBookingError) {
                 Navigator.of(context).pop();
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
@@ -204,16 +232,70 @@ class PopularHomeDetailsView extends StatelessWidget {
               // =====================================================
 
               bottomSheet: DetailsBottomBar(
+                status: property.status,
                 onCallTap: () {},
                 onChatTap: () {},
                 onBookTap: () => BookingBottomSheet.show(
                   context,
                   propertyId: property.id!,
                 ),
+                onCancelTap: () {
+                  _showCancelDialog(context, property.id!);
+                },
               ),
             ),
           );
         },
+      ),
+    );
+  }
+
+  void _showCancelDialog(BuildContext context, int propertyId) {
+    showDialog(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16.r),
+        ),
+        title: Text(
+          'Cancel Booking',
+          style: TextStyle(
+            fontFamily: 'Cairo',
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        content: Text(
+          'Are you sure you want to cancel this booking?',
+          style: TextStyle(fontFamily: 'Cairo'),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(),
+            child: Text(
+              'No',
+              style: TextStyle(
+                fontFamily: 'Cairo',
+                color: AppColors.textSecondary,
+              ),
+            ),
+          ),
+          TextButton(
+            onPressed: () {
+              Navigator.of(dialogContext).pop();
+              context.read<PropertiesDetailCubit>().cancelBooking(
+                    propertyId: propertyId,
+                  );
+            },
+            child: Text(
+              'Yes, Cancel',
+              style: TextStyle(
+                fontFamily: 'Cairo',
+                color: AppColors.error,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
