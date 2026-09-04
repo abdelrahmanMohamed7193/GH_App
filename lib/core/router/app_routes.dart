@@ -21,4 +21,5 @@ class Routes {
   static const String listProperty = '/list-property';
   static const String forgetPassword = '/forgetPassword';
   static const String properties = '/properties';
+  static const String myBookings = '/myBookings';
 }

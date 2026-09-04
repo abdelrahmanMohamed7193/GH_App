@@ -7,6 +7,8 @@ class ArLang {
     "booking": "الحجوزات",
     "search": "بحث",
     "bookings": "حجوزاتي",
+    "myBookings": "حجوزاتي",
+    "bookingsCount": "{count} حجوزات",
 
     // Home Feature
     "categories": "التصنيفات",
@@ -113,6 +115,16 @@ class ArLang {
     "requestCanceled": "تم إلغاء الطلب",
     "noInternet": "لا يوجد اتصال بالإنترنت",
     "somethingWentWrong": "حدث خطأ ما. حاول مرة أخرى",
+    "customer_name": "العميل",
+    "check_in": "تاريخ الوصول",
+    "check_out": "تاريخ المغادرة",
+    "total_price": "المبلغ الإجمالي",
+    "notes": "الملاحظات",
+    "status_confirmed": "مؤكد",
+    "status_pending": "قيد الانتظار",
+    "status_completed": "مكتمل",
+    "status_cancelled": "ملغي",
+    "status_unknown": "غير محدد",
 
     "skip": "تخطي",
     "next": "التالي",

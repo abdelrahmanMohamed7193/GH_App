@@ -1,5 +1,6 @@
 class EndPoints {
-  static const String baseUrl = 'https://realestateapi202-001-site1.jtempurl.com/api/';
+  static const String baseUrl =
+      'https://realestateapi202-001-site1.jtempurl.com/api/';
   static const String login = 'auth/login';
   static const String register = 'auth/register';
   static const String verifyEmail = 'auth/verify-email';
@@ -7,5 +8,6 @@ class EndPoints {
   static const String forgotPassword = 'auth/forgot-password';
   static const String properties = 'properties';
   static const String bookings = 'bookings';
+  static const String myBookings = 'bookings/my-bookings';
   static const String cancelBooking = 'bookings/cancel';
 }

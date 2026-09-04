@@ -5,8 +5,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../lang/lang_keys.dart';
 import '../../../home/presentation/views/home_view.dart';
+import '../../../my_bookings/presentation/view_model/my_bookings_cubit.dart';
+import '../../../my_bookings/presentation/views/my_bookings_view.dart';
 import '../../../profile/presentation/views/widgets/profile_view_body.dart';
-import 'package:aqarat/when_we_need_them/booking_view.dart';
+import 'package:aqarat/core/app_services/remote_services/service_locator.dart';
 import 'package:aqarat/when_we_need_them/search_view.dart';
 import 'layout_states.dart';
 
@@ -20,7 +22,10 @@ class LayoutCubit extends Cubit<LayoutStates> {
   List<Widget> screens = [
     const HomeView(),
     SearchView(),
-    const BookingView(),
+    BlocProvider(
+      create: (context) => getIt<MyBookingsCubit>()..getMyBookings(),
+      child: const MyBookingsView(isEmbeddedInBottomNav: true),
+    ),
     const ProfileViewBody(),
   ];
 

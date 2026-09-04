@@ -7,6 +7,9 @@ import 'package:aqarat/features/popular_homes/presentation/views/popular_homes_v
 import 'package:aqarat/features/real_estate/presentation/views/real_estate_view.dart';
 import 'package:aqarat/features/student_housing/presentation/views/student_housing_view.dart';
 import 'package:aqarat/features/workspaces/presentation/views/workspaces_view.dart';
+import 'package:aqarat/core/app_services/remote_services/service_locator.dart';
+import 'package:aqarat/features/my_bookings/presentation/view_model/my_bookings_cubit.dart';
+import 'package:aqarat/features/my_bookings/presentation/views/my_bookings_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:page_transition/page_transition.dart';
@@ -135,6 +138,14 @@ class AppRouter {
         return transition(
           screen: const ListPropertyView(),
           type: PageTransitionType.rightToLeft,
+        );
+      case Routes.myBookings:
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider(
+            create: (context) => getIt<MyBookingsCubit>()..getMyBookings(),
+            child: const MyBookingsView(isEmbeddedInBottomNav: false),
+          ),
+          settings: settings,
         );
       case Routes.categoryProperties:
         return transition(

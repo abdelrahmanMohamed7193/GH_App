@@ -38,6 +38,8 @@ abstract class LangKeys {
   static const services = "services";
   static const listProperty = "listProperty";
   static const propertiesCount = "propertiesCount";
+  static const myBookings = "myBookings";
+  static const bookingsCount = "bookingsCount";
   static const noPropertiesFound = "noPropertiesFound";
   static const noPropertiesDescription = "noPropertiesDescription";
   static const tryAgain = "tryAgain";
@@ -110,6 +112,18 @@ abstract class LangKeys {
   static const requestCanceled = "requestCanceled";
   static const noInternet = "noInternet";
   static const somethingWentWrong = "somethingWentWrong";
+
+  // My Bookings Feature Keys
+  static const customerName = "customer_name";
+  static const checkIn = "check_in";
+  static const checkOut = "check_out";
+  static const totalPrice = "total_price";
+  static const notes = "notes";
+  static const statusConfirmed = "status_confirmed";
+  static const statusPending = "status_pending";
+  static const statusCompleted = "status_completed";
+  static const statusCancelled = "status_cancelled";
+  static const statusUnknown = "status_unknown";
 
   static const skip = "skip";
   static const next = "next";

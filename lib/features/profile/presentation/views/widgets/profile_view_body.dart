@@ -1,5 +1,7 @@
 import 'package:aqarat/core/constants/app_assets.dart';
 import 'package:aqarat/core/constants/app_colors.dart';
+import 'package:aqarat/core/extensions/navigation_extension.dart';
+import 'package:aqarat/core/router/app_routes.dart';
 import 'package:aqarat/core/widgets/custom_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -21,7 +23,7 @@ class ProfileViewBody extends StatelessWidget {
                 SizedBox(height: 24.h),
                 _buildStats(),
                 SizedBox(height: 24.h),
-                _buildMenu(),
+                _buildMenu(context),
                 SizedBox(height: 24.h),
                 CustomButton(
                   text: 'تسجيل الخروج',
@@ -147,7 +149,7 @@ class ProfileViewBody extends StatelessWidget {
     );
   }
 
-  Widget _buildMenu() {
+  Widget _buildMenu(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
         color: AppColors.surface,
@@ -158,7 +160,9 @@ class ProfileViewBody extends StatelessWidget {
         children: [
           _buildMenuItem(Icons.person_outline, 'تعديل الملف الشخصي', () {}),
           _buildMenuItem(Icons.bookmark_border, 'عقاراتي', () {}),
-          _buildMenuItem(Icons.calendar_today_outlined, 'حجوزاتي', () {}),
+          _buildMenuItem(Icons.calendar_today_outlined, 'حجوزاتي', () {
+            context.pushNamed(Routes.myBookings);
+          }),
           _buildMenuItem(Icons.settings_outlined, 'الإعدادات', () {}),
           _buildMenuItem(Icons.help_outline, 'المساعدة', () {}),
         ],

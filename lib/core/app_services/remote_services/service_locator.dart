@@ -6,6 +6,8 @@ import '../../../features/auth/login/data/repos/login_repos_imple.dart';
 import '../../../features/auth/register/data/repos/register_repos_imple.dart';
 import '../../../features/auth/verify_email/data/repos/verify_email_repos_imple.dart';
 import '../../../features/home/data/repos/home_repos_imple.dart';
+import '../../../features/my_bookings/data/repos/my_bookings_repo_impl.dart'; // <--- Import الجديد
+import '../../../features/my_bookings/presentation/view_model/my_bookings_cubit.dart';
 import '../../../features/popular_home_details/data/repos/properties_details_repos_impl.dart';
 import '../../../features/properties/data/repos/properties_repos_impl.dart';
 import 'api_service.dart';
@@ -14,6 +16,7 @@ final getIt = GetIt.instance;
 
 void setup() {
   getIt.registerSingleton<ApiService>(ApiService(Dio()));
+
   getIt.registerSingleton<RegisterRepoImpl>(
     RegisterRepoImpl(getIt.get<ApiService>()),
   );
@@ -23,9 +26,7 @@ void setup() {
   getIt.registerSingleton<LoginRepoImpl>(
     LoginRepoImpl(getIt.get<ApiService>()),
   );
-  getIt.registerSingleton<HomeRepoImpl>(
-    HomeRepoImpl(getIt.get<ApiService>()),
-  );
+  getIt.registerSingleton<HomeRepoImpl>(HomeRepoImpl(getIt.get<ApiService>()));
   getIt.registerSingleton<ForgetPasswordRepoImpl>(
     ForgetPasswordRepoImpl(getIt.get<ApiService>()),
   );
@@ -34,5 +35,14 @@ void setup() {
   );
   getIt.registerSingleton<PropertiesRepoImpl>(
     PropertiesRepoImpl(getIt.get<ApiService>()),
+  );
+
+  // My Bookings
+  getIt.registerSingleton<MyBookingsRepoImpl>(
+    MyBookingsRepoImpl(getIt.get<ApiService>()),
+  );
+
+  getIt.registerFactory<MyBookingsCubit>(
+    () => MyBookingsCubit(getIt<MyBookingsRepoImpl>()),
   );
 }
