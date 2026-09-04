@@ -39,6 +39,11 @@ class EnLang {
     "services": "Services",
     "listProperty": "List Property",
     "propertiesCount": "{count} properties",
+    "noPropertiesFound": "No properties found",
+    "noPropertiesDescription": "There are no properties available at the moment.",
+    "tryAgain": "Try Again",
+    "retry": "Retry",
+    "failedToLoadMore": "Failed to load more",
 
     // Auth Feature
     "welcomeBack": "Welcome Back",

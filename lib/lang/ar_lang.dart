@@ -39,6 +39,11 @@ class ArLang {
     "services": "خدمات",
     "listProperty": "أضف عقارك",
     "propertiesCount": "{count} عقار",
+    "noPropertiesFound": "لم يتم العثور على عقارات",
+    "noPropertiesDescription": "لا توجد عقارات متاحة في الوقت الحالي.",
+    "tryAgain": "حاول مرة أخرى",
+    "retry": "إعادة المحاولة",
+    "failedToLoadMore": "فشل تحميل المزيد",
 
     // Auth Feature
     "welcomeBack": "مرحباً بعودتك",

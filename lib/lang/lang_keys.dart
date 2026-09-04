@@ -38,6 +38,11 @@ abstract class LangKeys {
   static const services = "services";
   static const listProperty = "listProperty";
   static const propertiesCount = "propertiesCount";
+  static const noPropertiesFound = "noPropertiesFound";
+  static const noPropertiesDescription = "noPropertiesDescription";
+  static const tryAgain = "tryAgain";
+  static const retry = "retry";
+  static const failedToLoadMore = "failedToLoadMore";
 
   // Auth Feature Keys
   static const welcomeBack = "welcomeBack";

@@ -1,6 +1,8 @@
 import 'package:aqarat/core/constants/app_colors.dart';
 import 'package:aqarat/core/extensions/navigation_extension.dart';
 import 'package:aqarat/features/properties/data/models/properties_model.dart';
+import 'package:aqarat/lang/lang_keys.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:aqarat/features/properties/presentation/view_model/properties_cubit.dart';
 import 'package:aqarat/features/properties/presentation/view_model/properties_states.dart';
 import 'package:aqarat/features/properties/presentation/widgets/filter_bottom_sheet.dart';
@@ -354,7 +356,8 @@ class _PropertiesViewState extends State<PropertiesView> {
                 SizedBox(height: 2.h),
 
                 Text(
-                  '$count properties',
+                  context.tr(LangKeys.propertiesCount,
+                      namedArgs: {'count': count.toString()}),
                   style: TextStyle(
                     fontSize: 12.sp,
                     color: AppColors.textSecondary,
@@ -553,7 +556,7 @@ class _PropertiesViewState extends State<PropertiesView> {
             SizedBox(height: 20.h),
 
             Text(
-              'No properties found',
+              context.tr(LangKeys.noPropertiesFound),
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 18.sp,
@@ -566,7 +569,7 @@ class _PropertiesViewState extends State<PropertiesView> {
             SizedBox(height: 8.h),
 
             Text(
-              'There are no properties available at the moment.',
+              context.tr(LangKeys.noPropertiesDescription),
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 13.sp,
@@ -586,8 +589,8 @@ class _PropertiesViewState extends State<PropertiesView> {
               icon: const Icon(
                 Icons.refresh_rounded,
               ),
-              label: const Text(
-                'Try Again',
+              label: Text(
+                context.tr(LangKeys.tryAgain),
               ),
             ),
           ],
@@ -627,7 +630,7 @@ class _PropertiesViewState extends State<PropertiesView> {
                   SizedBox(height: 16.h),
 
                   Text(
-                    'Something went wrong',
+                    context.tr(LangKeys.somethingWentWrong),
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 18.sp,
@@ -662,8 +665,8 @@ class _PropertiesViewState extends State<PropertiesView> {
                     icon: const Icon(
                       Icons.refresh_rounded,
                     ),
-                    label: const Text(
-                      'Retry',
+                    label: Text(
+                      context.tr(LangKeys.retry),
                     ),
                   ),
                 ],
@@ -718,7 +721,7 @@ class _PropertiesViewState extends State<PropertiesView> {
           SizedBox(height: 8.h),
 
           Text(
-            'Failed to load more',
+            context.tr(LangKeys.failedToLoadMore),
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: 12.sp,
