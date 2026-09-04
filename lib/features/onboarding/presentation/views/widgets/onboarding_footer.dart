@@ -40,7 +40,9 @@ class OnboardingFooter extends StatelessWidget {
           ),
           SizedBox(height: 32.h),
           CustomButton(
-            text: isLastPage ? LangKeys.startNow.tr() : LangKeys.next.tr(),
+            text: isLastPage
+                ? context.tr(LangKeys.startNow)
+                : context.tr(LangKeys.next),
             onPressed: onPressed,
           ),
           SizedBox(height: 32.h),

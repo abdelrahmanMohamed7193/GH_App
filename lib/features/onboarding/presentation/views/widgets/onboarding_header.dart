@@ -32,7 +32,7 @@ class OnboardingHeader extends StatelessWidget {
                 child: TextButton(
                   onPressed: onSkip,
                   child: Text(
-                    LangKeys.skip.tr(),
+                    context.tr(LangKeys.skip),
                     style: AppTextStyles.subtitle2.copyWith(
                       color: AppColors.textSecondary,
                     ),

@@ -20,13 +20,13 @@ class OnboardingPageWidget extends StatelessWidget {
           _OnboardingImageFrame(imagePath: data.imagePath),
           SizedBox(height: 36.h),
           Text(
-            data.titleKey.tr(),
+            context.tr(data.titleKey),
             textAlign: TextAlign.center,
             style: AppTextStyles.h2.copyWith(height: 1.35),
           ),
           SizedBox(height: 12.h),
           Text(
-            data.subTitleKey.tr(),
+            context.tr(data.subTitleKey),
             textAlign: TextAlign.center,
             style: AppTextStyles.body2.copyWith(height: 1.6),
           ),
