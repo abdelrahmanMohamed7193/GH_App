@@ -42,22 +42,24 @@ class _FavViewState extends State<FavView> {
               return const SizedBox.shrink();
             }
 
-            if (state is FavLoading) {
-              return _buildLoading();
-            }
-
             if (state is FavError) {
               return _buildFailure(message: state.message);
             }
 
-            if (state is FavSuccess) {
-              final favorites = state.favorites;
-              if (favorites.isEmpty) {
-                return _buildEmpty();
+            final cubit = context.read<FavCubit>();
+            final favorites = cubit.favorites;
+
+            if (state is FavLoading) {
+              if (favorites.isNotEmpty) {
+                return _buildContent(favorites: favorites, state: state);
               }
-              return _buildContent(favorites: favorites, state: state);
+              return _buildLoading();
             }
-            return const SizedBox.shrink();
+
+            if (favorites.isEmpty) {
+              return _buildEmpty();
+            }
+            return _buildContent(favorites: favorites, state: state);
           },
         ),
       ),

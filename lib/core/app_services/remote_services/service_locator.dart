@@ -53,7 +53,7 @@ void setup() {
     FavRepoImpl(getIt.get<ApiService>()),
   );
 
-  getIt.registerFactory<FavCubit>(
+  getIt.registerLazySingleton<FavCubit>(
     () => FavCubit(getIt<FavRepoImpl>()),
   );
 }

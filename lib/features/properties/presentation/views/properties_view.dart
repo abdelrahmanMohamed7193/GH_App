@@ -87,8 +87,8 @@ class _PropertiesViewState extends State<PropertiesView> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider<FavCubit>(
-      create: (context) => getIt<FavCubit>(),
+    return BlocProvider<FavCubit>.value(
+      value: getIt<FavCubit>(),
       child: FavoritesLoader(
         child: Scaffold(
           backgroundColor: AppColors.scaffoldBackground,

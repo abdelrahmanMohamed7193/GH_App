@@ -5,8 +5,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 class FavoritesLoader extends StatefulWidget {
   final Widget child;
+  final bool showToasts;
 
-  const FavoritesLoader({super.key, required this.child});
+  const FavoritesLoader({super.key, required this.child, this.showToasts = true});
 
   @override
   State<FavoritesLoader> createState() => _FavoritesLoaderState();
@@ -24,6 +25,9 @@ class _FavoritesLoaderState extends State<FavoritesLoader> {
 
   @override
   Widget build(BuildContext context) {
-    return FavToastListener(child: widget.child);
+    if (widget.showToasts) {
+      return FavToastListener(child: widget.child);
+    }
+    return widget.child;
   }
 }

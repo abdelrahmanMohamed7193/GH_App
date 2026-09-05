@@ -17,9 +17,10 @@ class ProfileViewBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider<FavCubit>(
-      create: (context) => getIt<FavCubit>(),
+    return BlocProvider<FavCubit>.value(
+      value: getIt<FavCubit>(),
       child: const FavoritesLoader(
+        showToasts: false,
         child: _ProfileViewContent(),
       ),
     );

@@ -134,8 +134,8 @@ class PopularHomeDetailsView extends StatelessWidget {
           // Success
           // =====================================================
 
-          return BlocProvider<FavCubit>(
-            create: (context) => getIt<FavCubit>(),
+          return BlocProvider<FavCubit>.value(
+            value: getIt<FavCubit>(),
             child: FavoritesLoader(
               child: BlocListener<PropertiesDetailCubit, PropertiesDetailsState>(
             listenWhen: (prev, curr) =>

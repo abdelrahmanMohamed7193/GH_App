@@ -39,8 +39,8 @@ class RealEstateView extends StatelessWidget {
             .toList()
         : AppProperties.defaultProperties;
 
-    return BlocProvider<FavCubit>(
-      create: (context) => getIt<FavCubit>(),
+    return BlocProvider<FavCubit>.value(
+      value: getIt<FavCubit>(),
       child: FavoritesLoader(
         child: Scaffold(
           backgroundColor: AppColors.scaffoldBackground,

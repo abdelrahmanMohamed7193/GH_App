@@ -151,8 +151,8 @@ class AppRouter {
         );
       case Routes.favorites:
         return MaterialPageRoute(
-          builder: (_) => BlocProvider(
-            create: (context) => getIt<FavCubit>(),
+          builder: (_) => BlocProvider<FavCubit>.value(
+            value: getIt<FavCubit>(),
             child: const FavView(),
           ),
           settings: settings,

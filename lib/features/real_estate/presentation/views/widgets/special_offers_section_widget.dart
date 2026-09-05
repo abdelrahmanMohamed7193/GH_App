@@ -36,8 +36,8 @@ class SpecialOffersSectionWidget extends StatelessWidget {
         ? properties!
         : AppProperties.defaultProperties;
 
-    return BlocProvider<FavCubit>(
-      create: (context) => getIt<FavCubit>(),
+    return BlocProvider<FavCubit>.value(
+      value: getIt<FavCubit>(),
       child: FavoritesLoader(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
