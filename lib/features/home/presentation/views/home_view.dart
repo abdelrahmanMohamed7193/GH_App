@@ -3,6 +3,9 @@ import 'package:aqarat/core/router/app_routes.dart';
 import 'package:aqarat/features/company_services/presentation/views/widgets/company_services_section_widget.dart';
 import 'package:aqarat/features/home/presentation/views/widgets/home_search_bar_widget.dart';
 import 'package:aqarat/features/layout/presentation/view_model/layout_cubit.dart';
+import 'package:aqarat/features/properties/presentation/view_model/properties_cubit.dart';
+import 'package:aqarat/features/properties/presentation/view_model/properties_states.dart';
+import 'package:aqarat/features/real_estate/data/models/property_model.dart';
 import 'package:aqarat/features/real_estate/presentation/views/widgets/special_offers_section_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -10,8 +13,25 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'package:aqarat/features/home/presentation/views/widgets/sell_rent_banner_widget.dart';
 
-class HomeView extends StatelessWidget {
+class HomeView extends StatefulWidget {
   const HomeView({super.key});
+
+  @override
+  State<HomeView> createState() => _HomeViewState();
+}
+
+class _HomeViewState extends State<HomeView> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final cubit = context.read<PropertiesCubit>();
+      if (cubit.properties.isEmpty) {
+        cubit.getAllProperties();
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -52,19 +72,30 @@ class HomeView extends StatelessWidget {
 
           // 3. Special Offers Section (Expanded to take remaining screen space)
           Expanded(
-            child: SpecialOffersSectionWidget(
-              onPropertyTap: (property) {
-                context.pushNamed(
-                  Routes.popularHomeDetails,
-                  arguments: {
-                    'propertyId': property.id,
+            child: BlocBuilder<PropertiesCubit, PropertiesState>(
+              builder: (context, state) {
+                final properties = context
+                    .read<PropertiesCubit>()
+                    .properties
+                    .map((item) => PropertyModel.fromItems(item))
+                    .toList();
+
+                return SpecialOffersSectionWidget(
+                  properties: properties,
+                  onPropertyTap: (property) {
+                    context.pushNamed(
+                      Routes.popularHomeDetails,
+                      arguments: {
+                        'propertyId': property.id,
+                      },
+                    );
                   },
-                );
-              },
-              onSeeAllTap: () {
-                context.pushNamed(
-                  Routes.realEstate,
-                  arguments: const {'showOffersOnly': true},
+                  onSeeAllTap: () {
+                    context.pushNamed(
+                      Routes.realEstate,
+                      arguments: const {'showOffersOnly': true},
+                    );
+                  },
                 );
               },
             ),

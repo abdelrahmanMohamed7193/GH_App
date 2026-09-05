@@ -6,10 +6,20 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class HomeOfferBadge extends StatelessWidget {
-  const HomeOfferBadge({super.key});
+  final double offerPercentage;
+
+  const HomeOfferBadge({super.key, this.offerPercentage = 0.0});
 
   @override
   Widget build(BuildContext context) {
+    final showDiscount = offerPercentage != 0.0;
+    final String label = showDiscount
+        ? context.tr(
+            LangKeys.offerDiscount,
+            namedArgs: {'percentage': _formatDiscount(offerPercentage)},
+          )
+        : context.tr(LangKeys.offerTag);
+
     return Container(
       padding: EdgeInsetsDirectional.only(
         start: 15.w,
@@ -32,7 +42,7 @@ class HomeOfferBadge extends StatelessWidget {
         ],
       ),
       child: Text(
-        context.tr(LangKeys.offerTag),
+        label,
         style: AppTextStyles.caption.copyWith(
           color: AppColors.textWhite,
           fontWeight: FontWeight.w700,
@@ -42,5 +52,10 @@ class HomeOfferBadge extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  String _formatDiscount(double value) {
+    final double percentage = value >= 1 ? value : value * 100;
+    return percentage.toStringAsFixed(0);
   }
 }

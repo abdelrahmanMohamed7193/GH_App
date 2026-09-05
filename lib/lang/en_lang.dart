@@ -34,6 +34,7 @@ class EnLang {
     "specialOffers": "Special Offers",
     "specialOffersSubtitle": "Up to 20% off on select properties",
     "offerTag": "OFFER",
+    "offerDiscount": "{percentage}% OFF",
     "newArrivals": "New Arrivals",
     "newArrivalsSubtitle": "Check out the latest listings",
 

@@ -34,6 +34,7 @@ class ArLang {
     "specialOffers": "عروض حصرية",
     "specialOffersSubtitle": "خصومات حتى 20% على عقارات مختارة",
     "offerTag": "خصم",
+    "offerDiscount": "خصم {percentage}%",
     "newArrivals": "أحدث العقارات",
     "newArrivalsSubtitle": "تصفح أحدث العقارات المضافة",
 

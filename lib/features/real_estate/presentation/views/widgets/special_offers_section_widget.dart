@@ -149,11 +149,14 @@ class SpecialOffersSectionWidget extends StatelessWidget {
                 );
               },
             ),
-            const PositionedDirectional(
-              top: 0,
-              start: 0,
-              child: HomeOfferBadge(),
-            ),
+            if (property.offerPercentage != 0.0)
+              PositionedDirectional(
+                top: 0,
+                start: 0,
+                child: HomeOfferBadge(
+                  offerPercentage: property.offerPercentage,
+                ),
+              ),
           ],
         ),
       ),

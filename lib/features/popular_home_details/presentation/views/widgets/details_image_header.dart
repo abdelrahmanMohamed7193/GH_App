@@ -1,4 +1,6 @@
+import 'package:aqarat/core/app_services/remote_services/end_points.dart';
 import 'package:aqarat/core/constants/app_colors.dart';
+import 'package:aqarat/core/widgets/custom_cached_network_image.dart';
 import 'package:aqarat/features/real_estate/data/models/property_model.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
@@ -48,22 +50,11 @@ class DetailsImageHeader extends StatelessWidget {
         background: Stack(
           fit: StackFit.expand,
           children: [
-            CachedNetworkImage(
-              imageUrl:property.imageUrls!.isNotEmpty ?  property.imageUrls!.first : "",
+            CustomNetWorkImage(
+              imageUrl:property.imageUrls!.isNotEmpty ? "${EndPoints.imageStorage}/${ property.imageUrls!.first}" : "",
               fit: BoxFit.cover,
-              placeholder: (_, _) => Shimmer.fromColors(
-                baseColor: Colors.grey.shade300,
-                highlightColor: Colors.grey.shade100,
-                child: Container(color: Colors.white),
-              ),
-              errorWidget: (_, _, _) => Container(
-                color: AppColors.primarySoft,
-                child: Icon(
-                  Icons.home_work_outlined,
-                  color: AppColors.primary,
-                  size: 60.sp,
-                ),
-              ),
+             raduis: 0,
+
             ),
             Container(
               decoration: BoxDecoration(

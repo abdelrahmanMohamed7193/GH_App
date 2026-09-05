@@ -1,3 +1,5 @@
+import 'package:aqarat/features/properties/data/models/properties_model.dart';
+
 class PropertyModel {
   final int id;
   final String price;
@@ -9,6 +11,7 @@ class PropertyModel {
   final String imagePath;
   final bool isFavorite;
   final bool hasOffer;
+  final double offerPercentage;
 
   const PropertyModel({
     required this.id,
@@ -21,6 +24,7 @@ class PropertyModel {
     required this.imagePath,
     this.isFavorite = false,
     this.hasOffer = false,
+    this.offerPercentage = 0.0,
   });
 
   factory PropertyModel.fromJson(Map<String, dynamic> json) {
@@ -35,6 +39,7 @@ class PropertyModel {
       imagePath: json['imagePath'] as String? ?? '',
       isFavorite: json['isFavorite'] as bool? ?? false,
       hasOffer: json['hasOffer'] as bool? ?? false,
+      offerPercentage: (json['offerPercentage'] as num?)?.toDouble() ?? 0.0,
     );
   }
 
@@ -50,6 +55,7 @@ class PropertyModel {
       'imagePath': imagePath,
       'isFavorite': isFavorite,
       'hasOffer': hasOffer,
+      'offerPercentage': offerPercentage,
     };
   }
 
@@ -64,6 +70,7 @@ class PropertyModel {
     String? imagePath,
     bool? isFavorite,
     bool? hasOffer,
+    double? offerPercentage,
   }) {
     return PropertyModel(
       id: id ?? this.id,
@@ -76,6 +83,34 @@ class PropertyModel {
       imagePath: imagePath ?? this.imagePath,
       isFavorite: isFavorite ?? this.isFavorite,
       hasOffer: hasOffer ?? this.hasOffer,
+      offerPercentage: offerPercentage ?? this.offerPercentage,
+    );
+  }
+
+  factory PropertyModel.fromItems(Items item) {
+    double toDouble(dynamic value) {
+      if (value is num) return value.toDouble();
+      if (value is String) return double.tryParse(value) ?? 0.0;
+      return 0.0;
+    }
+
+    final double offer = toDouble(item.offerPercentage);
+    final String firstImage = (item.imageUrls?.isNotEmpty ?? false)
+        ? item.imageUrls!.first.toString()
+        : '';
+
+    return PropertyModel(
+      id: item.id ?? 0,
+      price: item.price?.toString() ?? '',
+      location: item.city ?? item.address ?? '',
+      beds: 0,
+      baths: 0,
+      area: toDouble(item.areaInMeters),
+      status: item.status ?? '',
+      imagePath: firstImage,
+      isFavorite: false,
+      hasOffer: offer != 0.0,
+      offerPercentage: offer,
     );
   }
 }

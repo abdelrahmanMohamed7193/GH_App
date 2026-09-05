@@ -39,9 +39,15 @@ class Items {
   String? address;
   dynamic areaInMeters;
   String? createdAt;
+  String? listingType;
+  dynamic offerPercentage;
+  dynamic longitude;
+  dynamic latitude;
   List<dynamic>? imageUrls;
 
-  Items({this.id, this.title, this.description, this.category, this.status, this.price, this.city, this.address, this.areaInMeters, this.createdAt, this.imageUrls});
+  Items({this.id, this.title, this.description, this.category, this.status, this.price, this.city, this.address, this.areaInMeters, this.createdAt,
+    this.listingType, this.offerPercentage,this.latitude,this.longitude,
+    this.imageUrls});
 
   Items.fromJson(Map<String, dynamic> json) {
     id = json["id"];
@@ -54,6 +60,10 @@ class Items {
     address = json["address"];
     areaInMeters = json["areaInMeters"];
     createdAt = json["createdAt"];
+    longitude = json["longitude"];
+    latitude = json["latitude"];
+    offerPercentage = json["offerPercentage"];
+    listingType = json["listingType"];
     imageUrls = json["imageUrls"] ?? [];
   }
 
@@ -69,6 +79,10 @@ class Items {
     _data["address"] = address;
     _data["areaInMeters"] = areaInMeters;
     _data["createdAt"] = createdAt;
+    _data["listingType"] = listingType;
+    _data["longitude"] = longitude;
+    _data["latitude"] = latitude;
+    _data["offerPercentage"] = offerPercentage;
     if(imageUrls != null) {
       _data["imageUrls"] = imageUrls;
     }

@@ -31,6 +31,7 @@ abstract class LangKeys {
   static const specialOffers = "specialOffers";
   static const specialOffersSubtitle = "specialOffersSubtitle";
   static const offerTag = "offerTag";
+  static const offerDiscount = "offerDiscount";
   static const newArrivals = "newArrivals";
   static const newArrivalsSubtitle = "newArrivalsSubtitle";
 

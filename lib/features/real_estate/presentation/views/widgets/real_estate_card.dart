@@ -1,9 +1,9 @@
+import 'package:aqarat/core/app_services/remote_services/end_points.dart';
 import 'package:aqarat/core/constants/app_colors.dart';
+import 'package:aqarat/core/widgets/custom_cached_network_image.dart';
 import 'package:aqarat/features/real_estate/data/models/property_model.dart';
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:shimmer/shimmer.dart';
 
 class RealEstateCard extends StatelessWidget {
   final PropertyModel property;
@@ -52,33 +52,13 @@ class RealEstateCard extends StatelessWidget {
   }
 
   Widget _buildImage() {
-    if (property.imagePath.startsWith('http')) {
-      return CachedNetworkImage(
-        imageUrl: property.imagePath,
+      return CustomNetWorkImage(
+        imageUrl: "${EndPoints.imageStorage}/${property.imagePath}",
         fit: BoxFit.cover,
-        placeholder: (_, _) => Shimmer.fromColors(
-          baseColor: Colors.grey.shade300,
-          highlightColor: Colors.grey.shade100,
-          child: Container(color: Colors.white),
-        ),
-        errorWidget: (_, _, _) => _buildPlaceholder(),
+        raduis: 0,
       );
-    }
-    return _buildPlaceholder();
   }
 
-  Widget _buildPlaceholder() {
-    return Container(
-      color: AppColors.primarySoft,
-      child: Center(
-        child: Icon(
-          Icons.home_work_outlined,
-          color: AppColors.primary,
-          size: 40.sp,
-        ),
-      ),
-    );
-  }
 
   Widget _buildGradientOverlay() {
     return Container(
