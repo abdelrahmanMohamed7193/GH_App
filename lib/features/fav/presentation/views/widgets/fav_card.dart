@@ -1,4 +1,6 @@
+import 'package:aqarat/core/app_services/remote_services/end_points.dart';
 import 'package:aqarat/core/constants/app_colors.dart';
+import 'package:aqarat/core/widgets/custom_cached_network_image.dart';
 import 'package:aqarat/lang/lang_keys.dart';
 import 'package:aqarat/features/fav/data/models/fav_model.dart';
 import 'package:cached_network_image/cached_network_image.dart';
@@ -82,11 +84,10 @@ class FavCard extends StatelessWidget {
     final String imageUrl = _getFirstImage();
 
     if (imageUrl.isNotEmpty && imageUrl.startsWith('http')) {
-      return CachedNetworkImage(
-        imageUrl: imageUrl,
+      return CustomNetWorkImage(
+        imageUrl: "${EndPoints.imageStorage}$imageUrl",
         fit: BoxFit.cover,
-        placeholder: (_, _) => _buildShimmer(),
-        errorWidget: (_, _, _) => _buildPlaceholder(),
+        raduis: 0,
       );
     }
 

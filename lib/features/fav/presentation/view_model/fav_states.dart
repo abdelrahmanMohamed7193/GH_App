@@ -27,3 +27,9 @@ class FavToggleError extends FavState {
   FavToggleError(this.propertyId, this.message);
 }
 
+class FavToggleSuccess extends FavState {
+  final int propertyId;
+  final bool isFavorite;
+  FavToggleSuccess(this.propertyId, this.isFavorite);
+}
+

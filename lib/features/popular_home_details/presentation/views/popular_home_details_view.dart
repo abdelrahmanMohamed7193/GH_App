@@ -3,6 +3,7 @@ import 'package:aqarat/core/extensions/navigation_extension.dart';
 import 'package:aqarat/features/fav/data/models/fav_model.dart';
 import 'package:aqarat/features/fav/presentation/view_model/fav_cubit.dart';
 import 'package:aqarat/features/fav/presentation/view_model/fav_states.dart';
+import 'package:aqarat/features/fav/presentation/views/widgets/favorites_loader.dart';
 import 'package:aqarat/features/popular_home_details/presentation/view_model/properties_details_cubit.dart';
 import 'package:aqarat/features/popular_home_details/presentation/view_model/properties_details_states.dart';
 import 'package:aqarat/features/popular_home_details/presentation/views/widgets/booking_bottom_sheet.dart';
@@ -135,7 +136,8 @@ class PopularHomeDetailsView extends StatelessWidget {
 
           return BlocProvider<FavCubit>(
             create: (context) => getIt<FavCubit>(),
-            child: BlocListener<PropertiesDetailCubit, PropertiesDetailsState>(
+            child: FavoritesLoader(
+              child: BlocListener<PropertiesDetailCubit, PropertiesDetailsState>(
             listenWhen: (prev, curr) =>
                 curr is BookingPropertyLoading ||
                 curr is BookingPropertySuccessState ||
@@ -276,8 +278,9 @@ class PopularHomeDetailsView extends StatelessWidget {
                 },
               ),
             ),
-            ),
-          );
+          ),
+          ),
+        );
         },
       ),
     );

@@ -43,8 +43,7 @@ class FavRepoImpl implements FavRepo {
   Future<Either<Failure, AddAndRemoveToFavModel>> addFavorite(int propertyId) async {
     try {
       final response = await apiService!.postData(
-        endPoint: EndPoints.favorites,
-        data: {'propertyId': propertyId},
+        endPoint:"${ EndPoints.favorites}/$propertyId",
       );
       final result = AddAndRemoveToFavModel.fromJson(response.data);
       return right(result);

@@ -17,6 +17,7 @@ class FavCubit extends Cubit<FavState> {
 
   Future<void> getAllFavProperties() async {
     if (isLoading) return;
+    if (isClosed) return;
 
     isLoading = true;
     emit(FavLoading());
@@ -26,11 +27,13 @@ class FavCubit extends Cubit<FavState> {
     result.fold(
       (failure) {
         isLoading = false;
+        if (isClosed) return;
         emit(FavError(failure.errMessage));
       },
       (data) {
         isLoading = false;
         favorites = data;
+        if (isClosed) return;
         emit(FavSuccess(List<FavModel>.from(favorites)));
       },
     );
@@ -71,11 +74,14 @@ class FavCubit extends Cubit<FavState> {
         } else {
           favorites.removeWhere((item) => item.id == propertyId);
         }
+        if (isClosed) return;
         emit(FavSuccess(List<FavModel>.from(favorites)));
         emit(FavToggleError(propertyId, failure.errMessage));
       },
       (_) {
+        if (isClosed) return;
         emit(FavSuccess(List<FavModel>.from(favorites)));
+        emit(FavToggleSuccess(propertyId, !wasFavorite));
       },
     );
   }

@@ -4,6 +4,7 @@ import 'package:aqarat/features/fav/data/models/fav_model.dart';
 import 'package:aqarat/features/fav/presentation/view_model/fav_cubit.dart';
 import 'package:aqarat/features/fav/presentation/view_model/fav_states.dart';
 import 'package:aqarat/features/fav/presentation/views/widgets/fav_card.dart';
+import 'package:aqarat/features/fav/presentation/views/widgets/fav_toast_listener.dart';
 import 'package:aqarat/lang/lang_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -32,31 +33,33 @@ class _FavViewState extends State<FavView> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.scaffoldBackground,
-      body: BlocBuilder<FavCubit, FavState>(
-        builder: (context, state) {
-          if (state is FavInitial) {
-            return const SizedBox.shrink();
-          }
-
-          if (state is FavLoading) {
-            return _buildLoading();
-          }
-
-          if (state is FavError) {
-            return _buildFailure(message: state.message);
-          }
-
-          if (state is FavSuccess) {
-            final favorites = state.favorites;
-            if (favorites.isEmpty) {
-              return _buildEmpty();
+    return FavToastListener(
+      child: Scaffold(
+        backgroundColor: AppColors.scaffoldBackground,
+        body: BlocBuilder<FavCubit, FavState>(
+          builder: (context, state) {
+            if (state is FavInitial) {
+              return const SizedBox.shrink();
             }
-            return _buildContent(favorites: favorites, state: state);
-          }
-          return const SizedBox.shrink();
-        },
+
+            if (state is FavLoading) {
+              return _buildLoading();
+            }
+
+            if (state is FavError) {
+              return _buildFailure(message: state.message);
+            }
+
+            if (state is FavSuccess) {
+              final favorites = state.favorites;
+              if (favorites.isEmpty) {
+                return _buildEmpty();
+              }
+              return _buildContent(favorites: favorites, state: state);
+            }
+            return const SizedBox.shrink();
+          },
+        ),
       ),
     );
   }

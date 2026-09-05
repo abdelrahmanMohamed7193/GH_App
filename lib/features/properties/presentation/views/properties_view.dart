@@ -3,6 +3,7 @@ import 'package:aqarat/core/extensions/navigation_extension.dart';
 import 'package:aqarat/features/fav/data/models/fav_model.dart';
 import 'package:aqarat/features/fav/presentation/view_model/fav_cubit.dart';
 import 'package:aqarat/features/fav/presentation/view_model/fav_states.dart';
+import 'package:aqarat/features/fav/presentation/views/widgets/favorites_loader.dart';
 import 'package:aqarat/features/properties/data/models/properties_model.dart';
 import 'package:aqarat/lang/lang_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -88,21 +89,7 @@ class _PropertiesViewState extends State<PropertiesView> {
   Widget build(BuildContext context) {
     return BlocProvider<FavCubit>(
       create: (context) => getIt<FavCubit>(),
-      child: BlocListener<FavCubit, FavState>(
-        listenWhen: (prev, curr) => curr is FavToggleError,
-        listener: (context, state) {
-          if (state is FavToggleError) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(
-                  context.tr(LangKeys.favoriteActionFailed),
-                  style: const TextStyle(fontFamily: 'Cairo'),
-                ),
-                backgroundColor: AppColors.error,
-              ),
-            );
-          }
-        },
+      child: FavoritesLoader(
         child: Scaffold(
           backgroundColor: AppColors.scaffoldBackground,
           body: BlocBuilder<PropertiesCubit, PropertiesState>(
@@ -275,33 +262,43 @@ class _PropertiesViewState extends State<PropertiesView> {
 
                     final property = items[index];
 
-                    return PropertyCard(
-                      property: property,
-                      onTap: () {
-                        context.pushNamed(
-                          Routes.popularHomeDetails,
-                          arguments: {
-                            'propertyId': property.id,
+                    return BlocBuilder<FavCubit, FavState>(
+                      builder: (context, favState) {
+                        final favCubit = context.read<FavCubit>();
+                        final isFav = property.id != null
+                            ? favCubit.isFavorite(property.id!)
+                            : false;
+
+                        return PropertyCard(
+                          property: property,
+                          isFavorite: isFav,
+                          onTap: () {
+                            context.pushNamed(
+                              Routes.popularHomeDetails,
+                              arguments: {
+                                'propertyId': property.id,
+                              },
+                            );
+                          },
+                          onFavoriteTap: () {
+                            final fav = FavModel(
+                              id: property.id,
+                              title: property.title,
+                              description: property.description,
+                              category: property.category,
+                              status: property.status,
+                              price: property.price,
+                              city: property.city,
+                              address: property.address,
+                              areaInMeters: property.areaInMeters,
+                              createdAt: property.createdAt,
+                              imageUrls: property.imageUrls
+                                  ?.map((e) => e.toString())
+                                  .toList(),
+                            );
+                            favCubit.toggleFavorite(fav);
                           },
                         );
-                      },
-                      onFavoriteTap: () {
-                        final fav = FavModel(
-                          id: property.id,
-                          title: property.title,
-                          description: property.description,
-                          category: property.category,
-                          status: property.status,
-                          price: property.price,
-                          city: property.city,
-                          address: property.address,
-                          areaInMeters: property.areaInMeters,
-                          createdAt: property.createdAt,
-                          imageUrls: property.imageUrls
-                              ?.map((e) => e.toString())
-                              .toList(),
-                        );
-                        context.read<FavCubit>().toggleFavorite(fav);
                       },
                     );
                   },

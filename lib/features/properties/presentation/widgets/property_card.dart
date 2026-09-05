@@ -12,12 +12,14 @@ class PropertyCard extends StatelessWidget {
 
   final VoidCallback? onTap;
   final VoidCallback? onFavoriteTap;
+  final bool isFavorite;
 
   const PropertyCard({
     super.key,
     required this.property,
     this.onTap,
     this.onFavoriteTap,
+    this.isFavorite = false,
   });
 
   @override
@@ -221,9 +223,9 @@ class PropertyCard extends StatelessWidget {
           shape: BoxShape.circle,
         ),
         child: Icon(
-          Icons.favorite_border_rounded,
+          isFavorite ? Icons.favorite_rounded : Icons.favorite_border_rounded,
           size: 16.sp,
-          color: AppColors.textPrimary,
+          color: isFavorite ? AppColors.error : AppColors.textPrimary,
         ),
       ),
     );

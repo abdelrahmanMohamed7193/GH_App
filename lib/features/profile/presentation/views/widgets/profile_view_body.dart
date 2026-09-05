@@ -1,14 +1,33 @@
+import 'package:aqarat/core/app_services/remote_services/service_locator.dart';
 import 'package:aqarat/core/constants/app_assets.dart';
 import 'package:aqarat/core/constants/app_colors.dart';
 import 'package:aqarat/core/extensions/navigation_extension.dart';
 import 'package:aqarat/core/router/app_routes.dart';
 import 'package:aqarat/core/widgets/custom_button.dart';
+import 'package:aqarat/features/fav/presentation/view_model/fav_cubit.dart';
+import 'package:aqarat/features/fav/presentation/view_model/fav_states.dart';
+import 'package:aqarat/features/fav/presentation/views/widgets/favorites_loader.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class ProfileViewBody extends StatelessWidget {
   const ProfileViewBody({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocProvider<FavCubit>(
+      create: (context) => getIt<FavCubit>(),
+      child: const FavoritesLoader(
+        child: _ProfileViewContent(),
+      ),
+    );
+  }
+}
+
+class _ProfileViewContent extends StatelessWidget {
+  const _ProfileViewContent();
 
   @override
   Widget build(BuildContext context) {
@@ -96,23 +115,30 @@ class ProfileViewBody extends StatelessWidget {
   }
 
   Widget _buildStats() {
-    return Container(
-      padding: EdgeInsets.symmetric(vertical: 16.h),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(16.r),
-        boxShadow: AppColors.softShadow,
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-        children: [
-          _buildStatItem('12', 'العقارات'),
-          _buildDivider(),
-          _buildStatItem('8', 'الحجوزات'),
-          _buildDivider(),
-          _buildStatItem('24', 'المفضلة'),
-        ],
-      ),
+    return BlocBuilder<FavCubit, FavState>(
+      builder: (context, _) {
+        final favCount =
+            context.read<FavCubit>().favorites.length.toString();
+
+        return Container(
+          padding: EdgeInsets.symmetric(vertical: 16.h),
+          decoration: BoxDecoration(
+            color: AppColors.surface,
+            borderRadius: BorderRadius.circular(16.r),
+            boxShadow: AppColors.softShadow,
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              _buildStatItem('12', 'العقارات'),
+              _buildDivider(),
+              _buildStatItem('8', 'الحجوزات'),
+              _buildDivider(),
+              _buildStatItem(favCount, 'المفضلة'),
+            ],
+          ),
+        );
+      },
     );
   }
 
