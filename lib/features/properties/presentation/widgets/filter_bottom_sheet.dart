@@ -27,12 +27,12 @@ class FilterBottomSheet extends StatefulWidget {
 
 class _FilterBottomSheetState extends State<FilterBottomSheet> {
   late final TextEditingController _searchController;
-  late final TextEditingController _cityController;
   late final TextEditingController _minPriceController;
   late final TextEditingController _maxPriceController;
   late final TextEditingController _minAreaController;
   late final TextEditingController _maxAreaController;
   String? _selectedCategory;
+  String? _selectedCity;
 
   static const List<String> _categories = [
     'Luxury',
@@ -47,7 +47,7 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
     final cubit = widget.cubit;
     _searchController = TextEditingController(text: cubit.searchQuery ?? '');
     _selectedCategory = cubit.category;
-    _cityController = TextEditingController(text: cubit.city ?? '');
+    _selectedCity = cubit.city;
     _minPriceController = TextEditingController(
       text: cubit.minPrice?.toStringAsFixed(0) ?? '',
     );
@@ -60,12 +60,23 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
     _maxAreaController = TextEditingController(
       text: cubit.maxArea?.toStringAsFixed(0) ?? '',
     );
+    _loadCities();
+  }
+
+  Future<void> _loadCities() async {
+    await widget.cubit.getCities();
+    if (!mounted) return;
+    setState(() {
+      if (_selectedCity != null &&
+          !widget.cubit.cities.contains(_selectedCity)) {
+        _selectedCity = null;
+      }
+    });
   }
 
   @override
   void dispose() {
     _searchController.dispose();
-    _cityController.dispose();
     _minPriceController.dispose();
     _maxPriceController.dispose();
     _minAreaController.dispose();
@@ -75,7 +86,6 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
 
   void _applyFilters() {
     final searchQuery = _searchController.text.trim();
-    final city = _cityController.text.trim();
     final minPrice = double.tryParse(_minPriceController.text.trim());
     final maxPrice = double.tryParse(_maxPriceController.text.trim());
     final minArea = double.tryParse(_minAreaController.text.trim());
@@ -84,7 +94,7 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
     widget.cubit.applyFilters(
       searchQuery: searchQuery.isEmpty ? null : searchQuery,
       category: _selectedCategory,
-      city: city.isEmpty ? null : city,
+      city: _selectedCity,
       minPrice: minPrice,
       maxPrice: maxPrice,
       minArea: minArea,
@@ -135,12 +145,7 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
                   SizedBox(height: 20.h),
                   _buildSectionTitle('City'),
                   SizedBox(height: 8.h),
-                  CustomTextField(
-                    controller: _cityController,
-                    hintText: 'Enter city name',
-                    prefixIcon: Icons.location_city_outlined,
-                    textInputAction: TextInputAction.next,
-                  ),
+                  _buildCityDropdown(),
                   SizedBox(height: 20.h),
                   _buildSectionTitle('Price Range'),
                   SizedBox(height: 8.h),
@@ -306,6 +311,79 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
           },
         ),
       ),
+    );
+  }
+
+  Widget _buildCityDropdown() {
+    final cities = widget.cubit.cities;
+
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 16.w),
+      decoration: BoxDecoration(
+        color: AppColors.grey50,
+        borderRadius: BorderRadius.circular(12.r),
+        border: Border.all(color: AppColors.grey200),
+      ),
+      child: cities.isEmpty
+          ? Padding(
+              padding: EdgeInsets.symmetric(vertical: 16.h),
+              child: Row(
+                children: [
+                  SizedBox(
+                    width: 18.w,
+                    height: 18.w,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2.w,
+                      color: AppColors.primary,
+                    ),
+                  ),
+                  SizedBox(width: 12.w),
+                  Text(
+                    'Loading cities...',
+                    style: TextStyle(
+                      fontFamily: 'Cairo',
+                      fontSize: 14.sp,
+                      color: AppColors.textHint,
+                    ),
+                  ),
+                ],
+              ),
+            )
+          : DropdownButtonHideUnderline(
+              child: DropdownButton<String>(
+                value: _selectedCity,
+                isExpanded: true,
+                hint: Text(
+                  'Select city',
+                  style: TextStyle(
+                    fontFamily: 'Cairo',
+                    fontSize: 14.sp,
+                    color: AppColors.textHint,
+                  ),
+                ),
+                icon: Icon(
+                  Icons.keyboard_arrow_down_rounded,
+                  color: AppColors.grey400,
+                  size: 22.sp,
+                ),
+                style: TextStyle(
+                  fontFamily: 'Cairo',
+                  fontSize: 14.sp,
+                  color: AppColors.textPrimary,
+                ),
+                items: cities.map((String city) {
+                  return DropdownMenuItem<String>(
+                    value: city,
+                    child: Text(city),
+                  );
+                }).toList(),
+                onChanged: (String? value) {
+                  setState(() {
+                    _selectedCity = value;
+                  });
+                },
+              ),
+            ),
     );
   }
 

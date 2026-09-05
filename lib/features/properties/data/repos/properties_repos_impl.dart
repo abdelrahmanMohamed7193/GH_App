@@ -2,6 +2,7 @@ import 'package:aqarat/features/properties/data/repos/properties_repos.dart';
 import 'package:dartz/dartz.dart';
 
 import '../../../../../core/app_services/remote_services/api_service.dart';
+import '../../../../../core/app_services/remote_services/end_points.dart';
 import '../../../../../core/errors/error_handler.dart';
 import '../../../../../core/errors/failure.dart';
 import '../models/properties_model.dart';
@@ -67,6 +68,31 @@ class PropertiesRepoImpl implements PropertiesRepo {
       );
 
       return right(result);
+    } catch (e) {
+      return left(handleError(e));
+    }
+  }
+
+  @override
+  Future<Either<Failure, List<String>>> getCities() async {
+    try {
+      final response = await apiService.getData(
+        endPoint: EndPoints.cities,
+      );
+
+      final dynamic data = response.data;
+      final List<String> cities = [];
+
+      if (data is List) {
+        cities.addAll(data.map((item) => item.toString()));
+      } else if (data is Map<String, dynamic>) {
+        final items = data['data'] ?? data['cities'] ?? data['items'];
+        if (items is List) {
+          cities.addAll(items.map((item) => item.toString()));
+        }
+      }
+
+      return right(cities);
     } catch (e) {
       return left(handleError(e));
     }

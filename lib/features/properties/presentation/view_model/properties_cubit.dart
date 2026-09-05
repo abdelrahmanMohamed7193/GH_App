@@ -47,6 +47,25 @@ class PropertiesCubit extends Cubit<PropertiesState> {
   double? maxArea;
 
   // =========================================================
+  // Cities
+  // =========================================================
+
+  final List<String> cities = [];
+
+  Future<void> getCities() async {
+    if (cities.isNotEmpty) return;
+
+    final result = await propertiesRepo.getCities();
+
+    result.fold(
+      (failure) {},
+      (loadedCities) {
+        cities..clear()..addAll(loadedCities);
+      },
+    );
+  }
+
+  // =========================================================
   // Get Properties
   // =========================================================
 

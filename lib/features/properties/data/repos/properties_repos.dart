@@ -14,4 +14,6 @@ abstract class PropertiesRepo {
     double? minArea,
     double? maxArea,
   });
+
+  Future<Either<Failure, List<String>>> getCities();
 }
