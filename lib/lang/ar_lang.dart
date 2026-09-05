@@ -136,6 +136,25 @@ class ArLang {
     "favoriteRemoved": "تمت الإزالة من المفضلة",
     "favoriteActionFailed": "تعذر تحديث المفضلة. حاول مرة أخرى.",
 
+    "companyName": "اسم الشركة",
+    "companyType": "نوع الشركة",
+    "companyTypeLLC": "ذات مسؤولية محدودة (LLC)",
+    "companyTypeSoleProprietorship": "مؤسسة فردية",
+    "companyTypeJointStock": "مساهمة",
+    "hqStatus": "حالة المقر",
+    "hasHQ": "نعم، أملك مقراً",
+    "needsVirtualOffice": "لا - أحتاج مقر افتراضي / Virtual Office",
+    "needsWorkspace": "لا - وأريد حجز مكتب من مساحات العمل لديكم / Workspace",
+    "documentAttachment": "إرفاق المستندات",
+    "documentAttachmentHint":
+        "اختر ملف (PDF, JPG, PNG حتى 5MB) - جواز السفر أو الهوية",
+    "additionalNotes": "ملاحظات إضافية",
+    "submitCompanyRequest": "إرسال الطلب",
+    "companyFormationDescription":
+        "نقدم لك خدمة تأسيس شركتك بكل سهولة مع متابعة كاملة للإجراءات القانونية",
+    "serviceFee": "رسوم الخدمة",
+    "phoneWhatsapp": "رقم الهاتف / واتساب",
+
     "skip": "تخطي",
     "next": "التالي",
     "startNow": "ابدأ الآن",

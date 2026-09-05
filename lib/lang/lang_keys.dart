@@ -135,6 +135,23 @@ abstract class LangKeys {
   static const favoriteRemoved = "favoriteRemoved";
   static const favoriteActionFailed = "favoriteActionFailed";
 
+  static const companyName = "companyName";
+  static const companyType = "companyType";
+  static const companyTypeLLC = "companyTypeLLC";
+  static const companyTypeSoleProprietorship = "companyTypeSoleProprietorship";
+  static const companyTypeJointStock = "companyTypeJointStock";
+  static const hqStatus = "hqStatus";
+  static const hasHQ = "hasHQ";
+  static const needsVirtualOffice = "needsVirtualOffice";
+  static const needsWorkspace = "needsWorkspace";
+  static const documentAttachment = "documentAttachment";
+  static const documentAttachmentHint = "documentAttachmentHint";
+  static const additionalNotes = "additionalNotes";
+  static const submitCompanyRequest = "submitCompanyRequest";
+  static const companyFormationDescription = "companyFormationDescription";
+  static const serviceFee = "serviceFee";
+  static const phoneWhatsapp = "phoneWhatsapp";
+
   static const skip = "skip";
   static const next = "next";
   static const startNow = "startNow";
