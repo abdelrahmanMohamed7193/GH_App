@@ -11,12 +11,14 @@ class DetailsImageHeader extends StatelessWidget {
   final PropertiesDetailsModel property;
   final VoidCallback onBackTap;
   final VoidCallback onFavoriteTap;
+  final bool isFavorite;
 
   const DetailsImageHeader({
     super.key,
     required this.property,
     required this.onBackTap,
     required this.onFavoriteTap,
+    this.isFavorite = false,
   });
 
   @override
@@ -34,9 +36,10 @@ class DetailsImageHeader extends StatelessWidget {
         Padding(
           padding: EdgeInsets.only(right: 16.w),
           child: _CircleButton(
-            icon: true
+            icon: isFavorite
                 ? Icons.favorite_rounded
                 : Icons.favorite_border_rounded,
+            color: isFavorite ? AppColors.error : null,
             onTap: onFavoriteTap,
           ),
         ),
@@ -86,8 +89,9 @@ class DetailsImageHeader extends StatelessWidget {
 class _CircleButton extends StatelessWidget {
   final IconData icon;
   final VoidCallback onTap;
+  final Color? color;
 
-  const _CircleButton({required this.icon, required this.onTap});
+  const _CircleButton({required this.icon, required this.onTap, this.color});
 
   @override
   Widget build(BuildContext context) {
@@ -106,7 +110,7 @@ class _CircleButton extends StatelessWidget {
             ),
           ],
         ),
-        child: Icon(icon, size: 20.sp, color: AppColors.textPrimary),
+        child: Icon(icon, size: 20.sp, color: color ?? AppColors.textPrimary),
       ),
     );
   }

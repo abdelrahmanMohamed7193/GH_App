@@ -1,5 +1,8 @@
 import 'package:aqarat/core/constants/app_colors.dart';
 import 'package:aqarat/core/extensions/navigation_extension.dart';
+import 'package:aqarat/features/fav/data/models/fav_model.dart';
+import 'package:aqarat/features/fav/presentation/view_model/fav_cubit.dart';
+import 'package:aqarat/features/fav/presentation/view_model/fav_states.dart';
 import 'package:aqarat/features/properties/data/models/properties_model.dart';
 import 'package:aqarat/lang/lang_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -10,6 +13,7 @@ import 'package:aqarat/features/properties/presentation/widgets/property_card.da
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import '../../../../core/app_services/remote_services/service_locator.dart';
 import '../../../../core/router/app_routes.dart';
 
 class PropertiesView extends StatefulWidget {
@@ -82,75 +86,86 @@ class _PropertiesViewState extends State<PropertiesView> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.scaffoldBackground,
-      body: BlocBuilder<PropertiesCubit, PropertiesState>(
-        builder: (context, state) {
-          // ===================================================
-          // Initial
-          // ===================================================
-
-          if (state is PropertiesInitial) {
-            return const SizedBox.shrink();
-          }
-
-          // ===================================================
-          // First Loading
-          // ===================================================
-
-          if (state is PropertiesLoading) {
-            return _buildLoading( widget.categoryName);
-          }
-
-          // ===================================================
-          // First Failure
-          // ===================================================
-
-          if (state is PropertiesFailure) {
-            return _buildFailure(
-              message: state.message,
-                title: widget.categoryName
+    return BlocProvider<FavCubit>(
+      create: (context) => getIt<FavCubit>(),
+      child: BlocListener<FavCubit, FavState>(
+        listenWhen: (prev, curr) => curr is FavToggleError,
+        listener: (context, state) {
+          if (state is FavToggleError) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(
+                  context.tr(LangKeys.favoriteActionFailed),
+                  style: const TextStyle(fontFamily: 'Cairo'),
+                ),
+                backgroundColor: AppColors.error,
+              ),
             );
           }
-
-          // ===================================================
-          // Success
-          // ===================================================
-
-          if (state is PropertiesSuccess) {
-            return _buildContent(
-              properties: state.properties,
-              hasMore: state.hasMore,
-              title: widget.categoryName
-            );
-          }
-
-          // ===================================================
-          // Pagination Loading
-          // ===================================================
-
-          if (state is PropertiesPaginationLoading) {
-            return _buildContent(
-              properties: state.properties,
-              hasMore: true,
-              showPaginationLoader: true,
-            );
-          }
-
-          // ===================================================
-          // Pagination Failure
-          // ===================================================
-
-          if (state is PropertiesPaginationFailure) {
-            return _buildContent(
-              properties: state.properties,
-              hasMore: true,
-              paginationError: state.message,
-            );
-          }
-
-          return const SizedBox.shrink();
         },
+        child: Scaffold(
+          backgroundColor: AppColors.scaffoldBackground,
+          body: BlocBuilder<PropertiesCubit, PropertiesState>(
+            builder: (context, state) {
+              // ===================================================
+              // First Loading
+              // ===================================================
+
+              if (state is PropertiesLoading) {
+                return _buildLoading(widget.categoryName);
+              }
+
+              // ===================================================
+              // First Failure
+              // ===================================================
+
+              if (state is PropertiesFailure) {
+                return _buildFailure(
+                  message: state.message,
+                  title: widget.categoryName,
+                );
+              }
+
+              // ===================================================
+              // Success
+              // ===================================================
+
+              if (state is PropertiesSuccess) {
+                return _buildContent(
+                  properties: state.properties,
+                  hasMore: state.hasMore,
+                  title: widget.categoryName,
+                );
+              }
+
+              // ===================================================
+              // Pagination Loading
+              // ===================================================
+
+              if (state is PropertiesPaginationLoading) {
+                return _buildContent(
+                  properties: state.properties,
+                  hasMore: true,
+                  showPaginationLoader: true,
+                );
+              }
+
+              // ===================================================
+              // Pagination Failure
+              // ===================================================
+
+              if (state is PropertiesPaginationFailure) {
+                return _buildContent(
+                  properties: state.properties,
+                  hasMore: true,
+                  paginationError: state.message,
+                );
+              }
+
+              return const SizedBox.shrink();
+            },
+          ),
+        ),
       ),
     );
   }
@@ -271,7 +286,22 @@ class _PropertiesViewState extends State<PropertiesView> {
                         );
                       },
                       onFavoriteTap: () {
-                        // TODO: Favorite
+                        final fav = FavModel(
+                          id: property.id,
+                          title: property.title,
+                          description: property.description,
+                          category: property.category,
+                          status: property.status,
+                          price: property.price,
+                          city: property.city,
+                          address: property.address,
+                          areaInMeters: property.areaInMeters,
+                          createdAt: property.createdAt,
+                          imageUrls: property.imageUrls
+                              ?.map((e) => e.toString())
+                              .toList(),
+                        );
+                        context.read<FavCubit>().toggleFavorite(fav);
                       },
                     );
                   },

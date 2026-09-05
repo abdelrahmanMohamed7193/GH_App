@@ -1,0 +1,376 @@
+import 'package:aqarat/core/constants/app_colors.dart';
+import 'package:aqarat/core/extensions/navigation_extension.dart';
+import 'package:aqarat/features/fav/data/models/fav_model.dart';
+import 'package:aqarat/features/fav/presentation/view_model/fav_cubit.dart';
+import 'package:aqarat/features/fav/presentation/view_model/fav_states.dart';
+import 'package:aqarat/features/fav/presentation/views/widgets/fav_card.dart';
+import 'package:aqarat/lang/lang_keys.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+class FavView extends StatefulWidget {
+  const FavView({super.key});
+
+  @override
+  State<FavView> createState() => _FavViewState();
+}
+
+class _FavViewState extends State<FavView> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final cubit = context.read<FavCubit>();
+      if (cubit.favorites.isEmpty) {
+        cubit.getAllFavProperties();
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.scaffoldBackground,
+      body: BlocBuilder<FavCubit, FavState>(
+        builder: (context, state) {
+          if (state is FavInitial) {
+            return const SizedBox.shrink();
+          }
+
+          if (state is FavLoading) {
+            return _buildLoading();
+          }
+
+          if (state is FavError) {
+            return _buildFailure(message: state.message);
+          }
+
+          if (state is FavSuccess) {
+            final favorites = state.favorites;
+            if (favorites.isEmpty) {
+              return _buildEmpty();
+            }
+            return _buildContent(favorites: favorites, state: state);
+          }
+          return const SizedBox.shrink();
+        },
+      ),
+    );
+  }
+
+  Widget _buildTopBar(BuildContext context, int count) {
+    return Container(
+      padding: EdgeInsets.fromLTRB(16.w, 48.h, 16.w, 16.h),
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.04),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
+        ],
+      ),
+      child: Row(
+        children: [
+          GestureDetector(
+            onTap: () => context.pop(),
+            child: Container(
+              padding: EdgeInsets.all(8.w),
+              decoration: const BoxDecoration(
+                color: AppColors.surfaceVariant,
+                shape: BoxShape.circle,
+              ),
+              child: Icon(
+                Icons.arrow_back_ios_new_rounded,
+                size: 18.sp,
+                color: AppColors.textPrimary,
+              ),
+            ),
+          ),
+          SizedBox(width: 12.w),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  context.tr(LangKeys.favorites),
+                  style: TextStyle(
+                    fontSize: 18.sp,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.textPrimary,
+                    fontFamily: 'Cairo',
+                  ),
+                ),
+                SizedBox(height: 2.h),
+                Text(
+                  context.tr(LangKeys.favoritesCount,
+                      namedArgs: {'count': count.toString()}),
+                  style: TextStyle(
+                    fontSize: 12.sp,
+                    color: AppColors.textSecondary,
+                    fontFamily: 'Cairo',
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildLoading() {
+    return Column(
+      children: [
+        _buildTopBar(context, 0),
+        Expanded(
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final crossAxisCount = constraints.maxWidth > 900
+                  ? 4
+                  : constraints.maxWidth > 600
+                      ? 3
+                      : 2;
+              return GridView.builder(
+                padding: EdgeInsets.all(16.w),
+                physics: const NeverScrollableScrollPhysics(),
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: crossAxisCount,
+                  mainAxisSpacing: 14.h,
+                  crossAxisSpacing: 14.w,
+                  childAspectRatio: 0.68,
+                ),
+                itemCount: 6,
+                itemBuilder: (context, index) => _buildShimmer(),
+              );
+            },
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildShimmer() {
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.surfaceVariant,
+        borderRadius: BorderRadius.circular(16.r),
+      ),
+      child: Column(
+        children: [
+          Expanded(
+            flex: 6,
+            child: Container(
+              decoration: BoxDecoration(
+                color: AppColors.surfaceVariant,
+                borderRadius: BorderRadius.vertical(
+                  top: Radius.circular(16.r),
+                ),
+              ),
+            ),
+          ),
+          Expanded(
+            flex: 4,
+            child: Padding(
+              padding: EdgeInsets.all(12.w),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  Container(
+                    height: 12.h,
+                    width: double.infinity,
+                    decoration: BoxDecoration(
+                      color: AppColors.surface,
+                      borderRadius: BorderRadius.circular(6.r),
+                    ),
+                  ),
+                  Container(
+                    height: 10.h,
+                    width: 100.w,
+                    decoration: BoxDecoration(
+                      color: AppColors.surface,
+                      borderRadius: BorderRadius.circular(6.r),
+                    ),
+                  ),
+                  Container(
+                    height: 10.h,
+                    width: 70.w,
+                    decoration: BoxDecoration(
+                      color: AppColors.surface,
+                      borderRadius: BorderRadius.circular(6.r),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildFailure({required String message}) {
+    return Column(
+      children: [
+        _buildTopBar(context, 0),
+        Expanded(
+          child: Center(
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 32.w),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    Icons.error_outline_rounded,
+                    size: 60.sp,
+                    color: AppColors.error,
+                  ),
+                  SizedBox(height: 16.h),
+                  Text(
+                    context.tr(LangKeys.somethingWentWrong),
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 18.sp,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.textPrimary,
+                      fontFamily: 'Cairo',
+                    ),
+                  ),
+                  SizedBox(height: 8.h),
+                  Text(
+                    message,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 13.sp,
+                      color: AppColors.textSecondary,
+                      fontFamily: 'Cairo',
+                    ),
+                  ),
+                  SizedBox(height: 20.h),
+                  ElevatedButton.icon(
+                    onPressed: () => context.read<FavCubit>().getAllFavProperties(),
+                    icon: const Icon(Icons.refresh_rounded),
+                    label: Text(context.tr(LangKeys.retry)),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildEmpty() {
+    return Column(
+      children: [
+        _buildTopBar(context, 0),
+        Expanded(
+          child: Center(
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 32.w),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Container(
+                    padding: EdgeInsets.all(20.w),
+                    decoration: const BoxDecoration(
+                      color: AppColors.surfaceVariant,
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(
+                      Icons.favorite_border_rounded,
+                      size: 50.sp,
+                      color: AppColors.textSecondary,
+                    ),
+                  ),
+                  SizedBox(height: 20.h),
+                  Text(
+                    context.tr(LangKeys.noFavoritesFound),
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 18.sp,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.textPrimary,
+                      fontFamily: 'Cairo',
+                    ),
+                  ),
+                  SizedBox(height: 8.h),
+                  Text(
+                    context.tr(LangKeys.noFavoritesDescription),
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 13.sp,
+                      color: AppColors.textSecondary,
+                      fontFamily: 'Cairo',
+                    ),
+                  ),
+                  SizedBox(height: 20.h),
+                  ElevatedButton.icon(
+                    onPressed: () => context.read<FavCubit>().refreshFavorites(),
+                    icon: const Icon(Icons.refresh_rounded),
+                    label: Text(context.tr(LangKeys.tryAgain)),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildContent({
+    required List<FavModel> favorites,
+    required FavState state,
+  }) {
+    final loadingId = state is FavToggleLoading ? state.propertyId : null;
+
+    return Column(
+      children: [
+        _buildTopBar(context, favorites.length),
+        Expanded(
+          child: RefreshIndicator(
+            onRefresh: () => context.read<FavCubit>().refreshFavorites(),
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final crossAxisCount = constraints.maxWidth > 900
+                    ? 4
+                    : constraints.maxWidth > 600
+                        ? 3
+                        : 2;
+                return GridView.builder(
+                  physics: const AlwaysScrollableScrollPhysics(
+                    parent: BouncingScrollPhysics(),
+                  ),
+                  padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: crossAxisCount,
+                    mainAxisSpacing: 14.h,
+                    crossAxisSpacing: 14.w,
+                    childAspectRatio: 0.68,
+                  ),
+                  itemCount: favorites.length,
+                  itemBuilder: (context, index) {
+                    final fav = favorites[index];
+                    return FavCard(
+                      property: fav,
+                      isRemoving: fav.id == loadingId,
+                      onFavoriteTap: () =>
+                          context.read<FavCubit>().toggleFavorite(fav),
+                    );
+                  },
+                );
+              },
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}

@@ -160,6 +160,9 @@ class ProfileViewBody extends StatelessWidget {
         children: [
           _buildMenuItem(Icons.person_outline, 'تعديل الملف الشخصي', () {}),
           _buildMenuItem(Icons.bookmark_border, 'عقاراتي', () {}),
+          _buildMenuItem(Icons.favorite_border, 'المفضلة', () {
+            context.pushNamed(Routes.favorites);
+          }),
           _buildMenuItem(Icons.calendar_today_outlined, 'حجوزاتي', () {
             context.pushNamed(Routes.myBookings);
           }),

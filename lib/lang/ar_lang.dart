@@ -126,6 +126,15 @@ class ArLang {
     "status_cancelled": "ملغي",
     "status_unknown": "غير محدد",
 
+    // Favorites Feature
+    "favorites": "المفضلة",
+    "favoritesCount": "{count} من المفضلة",
+    "noFavoritesFound": "لا توجد عناصر في المفضلة",
+    "noFavoritesDescription": "اضغط على أيقونة القلب على أي عقار لحفظه هنا.",
+    "favoriteAdded": "تمت الإضافة إلى المفضلة",
+    "favoriteRemoved": "تمت الإزالة من المفضلة",
+    "favoriteActionFailed": "تعذر تحديث المفضلة. حاول مرة أخرى.",
+
     "skip": "تخطي",
     "next": "التالي",
     "startNow": "ابدأ الآن",

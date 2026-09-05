@@ -1,5 +1,8 @@
 import 'package:aqarat/core/constants/app_colors.dart';
 import 'package:aqarat/core/extensions/navigation_extension.dart';
+import 'package:aqarat/features/fav/data/models/fav_model.dart';
+import 'package:aqarat/features/fav/presentation/view_model/fav_cubit.dart';
+import 'package:aqarat/features/fav/presentation/view_model/fav_states.dart';
 import 'package:aqarat/features/popular_home_details/presentation/view_model/properties_details_cubit.dart';
 import 'package:aqarat/features/popular_home_details/presentation/view_model/properties_details_states.dart';
 import 'package:aqarat/features/popular_home_details/presentation/views/widgets/booking_bottom_sheet.dart';
@@ -130,7 +133,9 @@ class PopularHomeDetailsView extends StatelessWidget {
           // Success
           // =====================================================
 
-          return BlocListener<PropertiesDetailCubit, PropertiesDetailsState>(
+          return BlocProvider<FavCubit>(
+            create: (context) => getIt<FavCubit>(),
+            child: BlocListener<PropertiesDetailCubit, PropertiesDetailsState>(
             listenWhen: (prev, curr) =>
                 curr is BookingPropertyLoading ||
                 curr is BookingPropertySuccessState ||
@@ -202,10 +207,37 @@ class PopularHomeDetailsView extends StatelessWidget {
               body: CustomScrollView(
                 physics: const BouncingScrollPhysics(),
                 slivers: [
-                  DetailsImageHeader(
-                    property: property,
-                    onBackTap: () => context.pop(),
-                    onFavoriteTap: () {},
+                  BlocBuilder<FavCubit, FavState>(
+                    builder: (context, favState) {
+                      final favCubit = context.read<FavCubit>();
+                      final propertyId = property.id;
+                      final isFav = propertyId != null
+                          ? favCubit.isFavorite(propertyId)
+                          : false;
+
+                      return DetailsImageHeader(
+                        property: property,
+                        onBackTap: () => context.pop(),
+                        isFavorite: isFav,
+                        onFavoriteTap: () {
+                          favCubit.toggleFavorite(
+                            FavModel(
+                              id: property.id,
+                              title: property.title,
+                              description: property.description,
+                              category: property.category,
+                              status: property.status,
+                              price: property.price,
+                              city: property.city,
+                              address: property.address,
+                              areaInMeters: property.areaInMeters,
+                              createdAt: property.createdAt,
+                              imageUrls: property.imageUrls,
+                            ),
+                          );
+                        },
+                      );
+                    },
                   ),
 
                   SliverToBoxAdapter(
@@ -243,6 +275,7 @@ class PopularHomeDetailsView extends StatelessWidget {
                   _showCancelDialog(context, property.id!);
                 },
               ),
+            ),
             ),
           );
         },

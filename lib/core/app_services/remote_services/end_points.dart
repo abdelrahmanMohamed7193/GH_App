@@ -10,4 +10,5 @@ class EndPoints {
   static const String bookings = 'bookings';
   static const String myBookings = 'bookings/my-bookings';
   static const String cancelBooking = 'bookings/cancel';
+  static const String favorites = 'favorites';
 }

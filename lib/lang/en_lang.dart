@@ -125,6 +125,15 @@ class EnLang {
     "status_completed": "Completed",
     "status_cancelled": "Cancelled",
     "status_unknown": "Unknown",
+
+    // Favorites Feature
+    "favorites": "Favorites",
+    "favoritesCount": "{count} favorites",
+    "noFavoritesFound": "No favorites yet",
+    "noFavoritesDescription": "Tap the heart icon on any property to save it here.",
+    "favoriteAdded": "Added to favorites",
+    "favoriteRemoved": "Removed from favorites",
+    "favoriteActionFailed": "Couldn't update favorites. Please try again.",
     "next": "Next",
     "startNow": "Start Now",
     "onboardingResidentialTitle": "Properties & Stays for Your Comfort",

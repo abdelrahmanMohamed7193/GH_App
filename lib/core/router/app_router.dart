@@ -1,5 +1,7 @@
 import 'package:aqarat/features/auth/forget_password/presentation/views/forget_password_view.dart';
 import 'package:aqarat/features/company_formation/presentation/views/company_formation_view.dart';
+import 'package:aqarat/features/fav/presentation/view_model/fav_cubit.dart';
+import 'package:aqarat/features/fav/presentation/views/fav_view.dart';
 import 'package:aqarat/features/hotel_rooms/presentation/views/hotel_rooms_view.dart';
 import 'package:aqarat/features/list_property/presentation/views/list_property_view.dart';
 import 'package:aqarat/features/popular_home_details/presentation/views/popular_home_details_view.dart';
@@ -144,6 +146,14 @@ class AppRouter {
           builder: (_) => BlocProvider(
             create: (context) => getIt<MyBookingsCubit>()..getMyBookings(),
             child: const MyBookingsView(isEmbeddedInBottomNav: false),
+          ),
+          settings: settings,
+        );
+      case Routes.favorites:
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider(
+            create: (context) => getIt<FavCubit>(),
+            child: const FavView(),
           ),
           settings: settings,
         );

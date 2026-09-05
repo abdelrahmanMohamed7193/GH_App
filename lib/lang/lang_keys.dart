@@ -125,6 +125,15 @@ abstract class LangKeys {
   static const statusCancelled = "status_cancelled";
   static const statusUnknown = "status_unknown";
 
+  // Favorites Feature Keys
+  static const favorites = "favorites";
+  static const favoritesCount = "favoritesCount";
+  static const noFavoritesFound = "noFavoritesFound";
+  static const noFavoritesDescription = "noFavoritesDescription";
+  static const favoriteAdded = "favoriteAdded";
+  static const favoriteRemoved = "favoriteRemoved";
+  static const favoriteActionFailed = "favoriteActionFailed";
+
   static const skip = "skip";
   static const next = "next";
   static const startNow = "startNow";
