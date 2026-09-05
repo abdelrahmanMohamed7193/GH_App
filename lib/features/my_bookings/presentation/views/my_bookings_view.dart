@@ -1,5 +1,6 @@
 import 'package:aqarat/core/constants/app_colors.dart';
 import 'package:aqarat/core/extensions/navigation_extension.dart';
+import 'package:aqarat/core/router/app_routes.dart';
 import 'package:aqarat/features/my_bookings/data/models/booking_model.dart';
 import 'package:aqarat/features/my_bookings/presentation/view_model/my_bookings_cubit.dart';
 import 'package:aqarat/features/my_bookings/presentation/view_model/my_bookings_states.dart';
@@ -278,7 +279,18 @@ class _MyBookingsViewState extends State<MyBookingsView> {
               separatorBuilder: (_, _) => SizedBox(height: 12.h),
               itemBuilder: (context, index) {
                 final booking = bookings[index];
-                return BookingCard(booking: booking);
+                return BookingCard(
+                  booking: booking,
+                  onTap: () {
+                    final propertyId = booking.propertyId;
+                    if (propertyId != null) {
+                      context.pushNamed(
+                        Routes.popularHomeDetails,
+                        arguments: {'propertyId': propertyId},
+                      );
+                    }
+                  },
+                );
               },
             ),
           ),

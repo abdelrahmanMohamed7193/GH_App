@@ -61,9 +61,8 @@ class PropertiesDetailsRepoImpl implements PropertiesDetailsRepo {
     required int propertyId,
   }) async {
     try {
-      await apiService!.deleteData(
-        endPoint: EndPoints.cancelBooking,
-        data: {'propertyId': propertyId},
+      await apiService!.patchData(
+        endPoint: "bookings/$propertyId/cancel",
       );
       return right('Booking cancelled successfully');
     } catch (e) {
