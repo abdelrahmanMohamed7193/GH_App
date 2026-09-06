@@ -10,7 +10,9 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:aqarat/features/properties/presentation/view_model/properties_cubit.dart';
 import 'package:aqarat/features/properties/presentation/view_model/properties_states.dart';
 import 'package:aqarat/features/properties/presentation/widgets/filter_bottom_sheet.dart';
-import 'package:aqarat/features/properties/presentation/widgets/property_card.dart';
+// import 'package:aqarat/features/properties/presentation/widgets/property_card.dart';
+import 'package:aqarat/features/real_estate/data/models/property_model.dart';
+import 'package:aqarat/features/real_estate/presentation/views/widgets/real_estate_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -232,7 +234,7 @@ class _PropertiesViewState extends State<PropertiesView> {
                     crossAxisCount: crossAxisCount,
                     mainAxisSpacing: 14.h,
                     crossAxisSpacing: 14.w,
-                    childAspectRatio: 0.68,
+                    childAspectRatio: 0.63,
                   ),
 
                   // إضافة عنصر للـ loader أو error
@@ -269,9 +271,10 @@ class _PropertiesViewState extends State<PropertiesView> {
                             ? favCubit.isFavorite(property.id!)
                             : false;
 
-                        return PropertyCard(
-                          property: property,
-                          isFavorite: isFav,
+                        return RealEstateCard(
+                          property: PropertyModel.fromItems(property)
+                              .copyWith(isFavorite: isFav),
+                          isGrid: true,
                           onTap: () {
                             context.pushNamed(
                               Routes.popularHomeDetails,
@@ -299,6 +302,38 @@ class _PropertiesViewState extends State<PropertiesView> {
                             favCubit.toggleFavorite(fav);
                           },
                         );
+
+                        // Old PropertyCard usage kept for reference:
+                        // return PropertyCard(
+                        //   property: property,
+                        //   isFavorite: isFav,
+                        //   onTap: () {
+                        //     context.pushNamed(
+                        //       Routes.popularHomeDetails,
+                        //       arguments: {
+                        //         'propertyId': property.id,
+                        //       },
+                        //     );
+                        //   },
+                        //   onFavoriteTap: () {
+                        //     final fav = FavModel(
+                        //       id: property.id,
+                        //       title: property.title,
+                        //       description: property.description,
+                        //       category: property.category,
+                        //       status: property.status,
+                        //       price: property.price,
+                        //       city: property.city,
+                        //       address: property.address,
+                        //       areaInMeters: property.areaInMeters,
+                        //       createdAt: property.createdAt,
+                        //       imageUrls: property.imageUrls
+                        //           ?.map((e) => e.toString())
+                        //           .toList(),
+                        //     );
+                        //     favCubit.toggleFavorite(fav);
+                        //   },
+                        // );
                       },
                     );
                   },

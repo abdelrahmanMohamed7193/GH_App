@@ -7,7 +7,9 @@ import 'package:aqarat/core/widgets/custom_text_field.dart';
 import 'package:aqarat/features/properties/presentation/view_model/properties_cubit.dart';
 import 'package:aqarat/features/properties/presentation/view_model/properties_states.dart';
 import 'package:aqarat/features/properties/presentation/widgets/filter_bottom_sheet.dart';
-import 'package:aqarat/features/properties/presentation/widgets/property_card.dart';
+// import 'package:aqarat/features/properties/presentation/widgets/property_card.dart';
+import 'package:aqarat/features/real_estate/data/models/property_model.dart';
+import 'package:aqarat/features/real_estate/presentation/views/widgets/real_estate_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -275,17 +277,32 @@ class _SearchViewState extends State<SearchView> {
         separatorBuilder: (_, _) => SizedBox(height: 12.h),
         itemBuilder: (context, index) {
           final property = properties[index];
+          final propertyModel = property is PropertyModel
+              ? property
+              : PropertyModel.fromItems(property);
+
           return SizedBox(
             height: 260.h,
-            child: PropertyCard(
-              property: property,
+            child: RealEstateCard(
+              property: propertyModel,
               onTap: () {
                 context.pushNamed(
                   Routes.popularHomeDetails,
-                  arguments: {'propertyId': property.id},
+                  arguments: {'propertyId': propertyModel.id},
                 );
               },
+              onFavoriteTap: () {},
             ),
+            // Old PropertyCard usage kept for reference:
+            // child: PropertyCard(
+            //   property: property,
+            //   onTap: () {
+            //     context.pushNamed(
+            //       Routes.popularHomeDetails,
+            //       arguments: {'propertyId': property.id},
+            //     );
+            //   },
+            // ),
           );
         },
       ),

@@ -149,7 +149,7 @@ class SpecialOffersSectionWidget extends StatelessWidget {
                 );
               },
             ),
-            if (property.offerPercentage != 0.0)
+            if (property.hasOffer == true)
               PositionedDirectional(
                 top: 0,
                 start: 0,
