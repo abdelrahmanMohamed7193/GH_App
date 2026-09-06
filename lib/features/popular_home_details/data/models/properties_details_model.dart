@@ -11,8 +11,21 @@ class PropertiesDetailsModel {
   dynamic areaInMeters;
   String? createdAt;
   List<String>? imageUrls;
+  bool? isBooked;
 
-  PropertiesDetailsModel({this.id, this.title, this.description, this.category, this.status, this.price, this.city, this.address, this.areaInMeters, this.createdAt, this.imageUrls});
+  PropertiesDetailsModel(
+      {this.id,
+      this.title,
+      this.description,
+      this.category,
+      this.status,
+      this.price,
+      this.city,
+      this.address,
+      this.areaInMeters,
+      this.createdAt,
+      this.imageUrls,
+      this.isBooked});
 
   PropertiesDetailsModel.fromJson(Map<String, dynamic> json) {
     id = json["id"];
@@ -26,6 +39,7 @@ class PropertiesDetailsModel {
     areaInMeters = json["areaInMeters"];
     createdAt = json["createdAt"];
     imageUrls = json["imageUrls"] == null ? null : List<String>.from(json["imageUrls"]);
+    isBooked = json["isBooked"] ?? json["is_booked"] ?? json["booked"] ?? false;
   }
 
   Map<String, dynamic> toJson() {
@@ -40,9 +54,10 @@ class PropertiesDetailsModel {
     _data["address"] = address;
     _data["areaInMeters"] = areaInMeters;
     _data["createdAt"] = createdAt;
-    if(imageUrls != null) {
+    if (imageUrls != null) {
       _data["imageUrls"] = imageUrls;
     }
+    _data["isBooked"] = isBooked;
     return _data;
   }
 }

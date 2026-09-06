@@ -49,11 +49,7 @@ void setup() {
   );
 
   // Favorites
-  getIt.registerSingleton<FavRepoImpl>(
-    FavRepoImpl(getIt.get<ApiService>()),
-  );
+  getIt.registerSingleton<FavRepoImpl>(FavRepoImpl(getIt.get<ApiService>()));
 
-  getIt.registerLazySingleton<FavCubit>(
-    () => FavCubit(getIt<FavRepoImpl>()),
-  );
+  getIt.registerLazySingleton<FavCubit>(() => FavCubit(getIt<FavRepoImpl>()));
 }

@@ -1,4 +1,3 @@
-
 import 'package:aqarat/features/popular_home_details/data/models/booking_model.dart';
 
 import '../../data/models/properties_details_model.dart';
@@ -42,4 +41,3 @@ class CancelBookingError extends PropertiesDetailsState {
   final String message;
   CancelBookingError(this.message);
 }
-

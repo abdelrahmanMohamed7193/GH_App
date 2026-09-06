@@ -6,6 +6,7 @@ import 'package:aqarat/features/my_bookings/presentation/view_model/my_bookings_
 import 'package:aqarat/features/my_bookings/presentation/view_model/my_bookings_states.dart';
 import 'package:aqarat/features/my_bookings/presentation/views/widgets/booking_card.dart';
 import 'package:aqarat/features/my_bookings/presentation/views/widgets/booking_shimmer.dart';
+import 'package:aqarat/features/properties/presentation/view_model/properties_cubit.dart';
 import 'package:aqarat/lang/lang_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -279,8 +280,27 @@ class _MyBookingsViewState extends State<MyBookingsView> {
               separatorBuilder: (_, _) => SizedBox(height: 12.h),
               itemBuilder: (context, index) {
                 final booking = bookings[index];
+                String? firstImageUrl;
+                String? categoryName;
+                try {
+                  // Attempt to match booking with property for image/category
+                  // This will gracefully fail if PropertiesCubit not in tree
+                  final propertiesCubit = context.read<PropertiesCubit>();
+                  final props = propertiesCubit.properties;
+                  final matching = props.where((p) => p.id == booking.propertyId).isNotEmpty
+                      ? props.firstWhere((p) => p.id == booking.propertyId)
+                      : null;
+                  if (matching != null) {
+                    if (matching.imageUrls != null && matching.imageUrls!.isNotEmpty) {
+                      firstImageUrl = matching.imageUrls!.first.toString();
+                    }
+                    categoryName = matching.category;
+                  }
+                } catch (_) {}
                 return BookingCard(
                   booking: booking,
+                  propertyImageUrl: firstImageUrl,
+                  categoryName: categoryName,
                   onTap: () {
                     final propertyId = booking.propertyId;
                     if (propertyId != null) {

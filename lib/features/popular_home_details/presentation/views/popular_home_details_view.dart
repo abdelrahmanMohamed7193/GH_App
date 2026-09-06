@@ -266,7 +266,7 @@ class PopularHomeDetailsView extends StatelessWidget {
               // =====================================================
 
               bottomSheet: DetailsBottomBar(
-                status: property.status,
+                isBooked: property.isBooked ?? false,
                 onCallTap: () {},
                 onChatTap: () {},
                 onBookTap: () => BookingBottomSheet.show(

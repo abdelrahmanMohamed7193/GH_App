@@ -14,7 +14,7 @@ class CompanyFormationHeaderCard extends StatelessWidget {
       width: double.infinity,
       padding: EdgeInsets.all(16.w),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: AppColors.primary,
         borderRadius: BorderRadius.circular(16.r),
         border: Border.all(color: AppColors.grey200, width: 1),
         boxShadow: [
@@ -52,6 +52,7 @@ class CompanyFormationHeaderCard extends StatelessWidget {
                       context.tr(LangKeys.companyFormation),
                       style: AppTextStyles.subtitle1.copyWith(
                         fontWeight: FontWeight.bold,
+                        color: AppColors.textWhite,
                       ),
                     ),
                     SizedBox(height: 4.h),
@@ -59,6 +60,7 @@ class CompanyFormationHeaderCard extends StatelessWidget {
                       context.tr(LangKeys.companyFormationDescription),
                       style: AppTextStyles.body2.copyWith(
                         height: 1.4,
+                        color: AppColors.textHint,
                       ),
                     ),
                   ],
@@ -72,7 +74,9 @@ class CompanyFormationHeaderCard extends StatelessWidget {
             decoration: BoxDecoration(
               color: AppColors.warningSoft,
               borderRadius: BorderRadius.circular(12.r),
-              border: Border.all(color: AppColors.warning.withValues(alpha: 0.3)),
+              border: Border.all(
+                color: AppColors.warning.withValues(alpha: 0.3),
+              ),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
