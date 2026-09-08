@@ -1,8 +1,10 @@
+import 'dart:io';
+
 import 'package:dio/dio.dart';
+import 'package:dio/io.dart';
 import 'package:flutter/foundation.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
-import '../../errors/failure.dart';
 import '../local_services/cache_token.dart';
 import 'end_points.dart';
 
@@ -14,14 +16,20 @@ class ApiService {
     _dio.options.connectTimeout = const Duration(seconds: 30);
     _dio.options.receiveTimeout = const Duration(seconds: 30);
 
+    // Bypass Bad SSL Certificate for testing servers
+    (_dio.httpClientAdapter as IOHttpClientAdapter).createHttpClient = () {
+      final client = HttpClient();
+      client.badCertificateCallback =
+          (X509Certificate cert, String host, int port) => true;
+      return client;
+    };
+
     // Attach interceptors
     _dio.interceptors.add(
       InterceptorsWrapper(
         onRequest: (options, handler) async {
-          // Add default headers
           options.headers["Accept"] = "application/json";
 
-          // Add user token if available
           if (CacheTokenManger.userToken != null &&
               CacheTokenManger.userToken!.isNotEmpty) {
             options.headers["Authorization"] =
@@ -33,22 +41,22 @@ class ApiService {
           debugPrint("Data: ${options.data}");
           debugPrint("Query: ${options.queryParameters}");
 
-          return handler.next(options); // continue
+          return handler.next(options);
         },
         onResponse: (response, handler) {
           debugPrint(
             "✅ [RESPONSE] [${response.statusCode}] ${response.requestOptions.uri}",
           );
           debugPrint("Response Data: ${response.data}");
-          return handler.next(response); // continue
+          return handler.next(response);
         },
         onError: (DioException error, handler) async {
           debugPrint("❌ [ERROR] ${error.message}");
           debugPrint("Request: ${error.requestOptions.uri}");
-          // Example: handle token expiration (401 Unauthorized)
-          final failure = ServerFailure.fromDioError(error);
-          debugPrint("❌ [ERROR] ${failure.errMessage}");
-          return handler.reject(error.copyWith(error: failure));
+          if (error.response != null) {
+            debugPrint("❌ [RESPONSE DATA] ${error.response?.data}");
+          }
+          return handler.next(error);
         },
       ),
     );
@@ -68,7 +76,6 @@ class ApiService {
     }
   }
 
-  // Now no need to manually add headers everywhere
   Future<Response> postData({
     required String endPoint,
     dynamic data,
@@ -78,7 +85,7 @@ class ApiService {
     if (isMultipart) {
       _dio.options.headers["Content-Type"] = "multipart/form-data";
     } else {
-      _dio.options.headers.remove("Content-Type");
+      _dio.options.headers["Content-Type"] = "application/json";
     }
     return await _dio.post(endPoint, data: data, queryParameters: query);
   }
@@ -97,6 +104,7 @@ class ApiService {
   }) async {
     return await _dio.put(endPoint, data: data, queryParameters: query);
   }
+
   Future<Response> patchData({
     required String endPoint,
     dynamic data,
@@ -104,6 +112,7 @@ class ApiService {
   }) async {
     return await _dio.patch(endPoint, data: data, queryParameters: query);
   }
+
   Future<Response> deleteData({
     required String endPoint,
     dynamic data,

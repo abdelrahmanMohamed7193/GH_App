@@ -2,6 +2,7 @@ import 'package:aqarat/core/app_services/remote_services/service_locator.dart';
 import 'package:aqarat/features/auth/forget_password/presentation/views/forget_password_view.dart';
 import 'package:aqarat/features/company_formation/presentation/views/company_formation_view.dart';
 import 'package:aqarat/features/company_services/presentation/views/all_company_services_view.dart';
+import 'package:aqarat/features/home/presentation/views/special_offers_view.dart';
 import 'package:aqarat/features/fav/presentation/view_model/fav_cubit.dart';
 import 'package:aqarat/features/fav/presentation/views/fav_view.dart';
 import 'package:aqarat/features/hotel_rooms/presentation/views/hotel_rooms_view.dart';
@@ -112,6 +113,11 @@ class AppRouter {
         }
         return transition(
           screen: RealEstateView(showOffersOnly: showOffersOnly),
+          type: PageTransitionType.rightToLeft,
+        );
+      case Routes.specialOffers:
+        return transition(
+          screen: const SpecialOffersView(),
           type: PageTransitionType.rightToLeft,
         );
       case Routes.hotelRooms:

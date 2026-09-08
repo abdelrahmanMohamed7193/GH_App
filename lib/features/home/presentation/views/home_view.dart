@@ -96,12 +96,9 @@ class _HomeViewState extends State<HomeView> {
                       arguments: {'propertyId': property.id},
                     );
                   },
-                  onSeeAllTap: () {
-                    context.pushNamed(
-                      Routes.realEstate,
-                      arguments: const {'showOffersOnly': true},
-                    );
-                  },
+              onSeeAllTap: () {
+                context.pushNamed(Routes.specialOffers);
+              },
                 );
               },
             ),

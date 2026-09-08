@@ -1,0 +1,205 @@
+import 'package:aqarat/core/app_services/remote_services/service_locator.dart';
+import 'package:aqarat/core/constants/app_colors.dart';
+import 'package:aqarat/core/extensions/navigation_extension.dart';
+import 'package:aqarat/features/fav/data/models/fav_model.dart';
+import 'package:aqarat/features/fav/presentation/view_model/fav_cubit.dart';
+import 'package:aqarat/features/fav/presentation/view_model/fav_states.dart';
+import 'package:aqarat/features/fav/presentation/views/widgets/favorites_loader.dart';
+import 'package:aqarat/features/home/presentation/views/widgets/home_offer_badge.dart';
+import 'package:aqarat/features/properties/presentation/view_model/properties_cubit.dart';
+import 'package:aqarat/features/properties/presentation/view_model/properties_states.dart';
+import 'package:aqarat/features/real_estate/data/models/property_model.dart';
+import 'package:aqarat/features/real_estate/presentation/views/widgets/real_estate_card.dart';
+import 'package:aqarat/lang/lang_keys.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+class SpecialOffersView extends StatelessWidget {
+  const SpecialOffersView({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocProvider<FavCubit>.value(
+      value: getIt<FavCubit>(),
+      child: Scaffold(
+        backgroundColor: AppColors.scaffoldBackground,
+        appBar: AppBar(
+          backgroundColor: AppColors.surface,
+          elevation: 0,
+          leading: GestureDetector(
+            onTap: () => context.pop(),
+            child: Container(
+              margin: EdgeInsets.all(8.w),
+              decoration: const BoxDecoration(
+                color: AppColors.surfaceVariant,
+                shape: BoxShape.circle,
+              ),
+              child: Icon(
+                Icons.arrow_back_ios_new_rounded,
+                size: 18.sp,
+                color: AppColors.textPrimary,
+              ),
+            ),
+          ),
+          title: Text(
+            context.tr(LangKeys.popularHomes),
+            style: TextStyle(
+              fontSize: 18.sp,
+              fontWeight: FontWeight.bold,
+              color: AppColors.textPrimary,
+              fontFamily: 'Cairo',
+            ),
+          ),
+          centerTitle: true,
+        ),
+        body: FavoritesLoader(
+          child: BlocBuilder<PropertiesCubit, PropertiesState>(
+            builder: (context, state) {
+              if (state is PropertiesLoading) {
+                return _buildLoading();
+              }
+
+              final allItems = context.read<PropertiesCubit>().properties;
+              final filteredItems = allItems.where((item) {
+                final double offer = (item.offerPercentage is num)
+                    ? (item.offerPercentage as num).toDouble()
+                    : double.tryParse(item.offerPercentage?.toString() ?? '') ??
+                          0.0;
+                return (item.hasOffer == true) && (offer > 0.0);
+              }).toList();
+
+              final properties = filteredItems
+                  .map((item) => PropertyModel.fromItems(item))
+                  .toList();
+
+              if (properties.isEmpty) {
+                return _buildEmpty(context);
+              }
+
+              return Padding(
+                padding: EdgeInsets.symmetric(horizontal: 12.w),
+                child: GridView.builder(
+                  physics: const BouncingScrollPhysics(),
+                  padding: EdgeInsets.only(top: 16.h, bottom: 24.h),
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    childAspectRatio: 0.70,
+                    crossAxisSpacing: 12.w,
+                    mainAxisSpacing: 12.h,
+                  ),
+                  itemCount: properties.length,
+                  itemBuilder: (context, index) {
+                    final property = properties[index];
+                    return BlocBuilder<FavCubit, FavState>(
+                      builder: (context, favState) {
+                        final favCubit = context.read<FavCubit>();
+                        final isFav = favCubit.isFavorite(property.id);
+                        return Stack(
+                          children: [
+                            RealEstateCard(
+                              property: property.copyWith(isFavorite: isFav),
+                              isGrid: true,
+                              onTap: () {
+                                // Navigate to details route if required
+                              },
+                              onFavoriteTap: () {
+                                favCubit.toggleFavorite(
+                                  FavModel(
+                                    id: property.id,
+                                    title: property.location,
+                                    status: property.status,
+                                    price: property.price,
+                                    city: property.location,
+                                  ),
+                                );
+                              },
+                            ),
+                            PositionedDirectional(
+                              top: 0,
+                              start: 0,
+                              child: HomeOfferBadge(
+                                offerPercentage: property.offerPercentage,
+                              ),
+                            ),
+                          ],
+                        );
+                      },
+                    );
+                  },
+                ),
+              );
+            },
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildLoading() {
+    return GridView.builder(
+      padding: EdgeInsets.all(16.w),
+      physics: const NeverScrollableScrollPhysics(),
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 2,
+        mainAxisSpacing: 12.h,
+        crossAxisSpacing: 12.w,
+        childAspectRatio: 0.70,
+      ),
+      itemCount: 6,
+      itemBuilder: (context, index) => Container(
+        decoration: BoxDecoration(
+          color: AppColors.surfaceVariant,
+          borderRadius: BorderRadius.circular(16.r),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildEmpty(BuildContext context) {
+    return Center(
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 32.w),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Container(
+              padding: EdgeInsets.all(20.w),
+              decoration: const BoxDecoration(
+                color: AppColors.surfaceVariant,
+                shape: BoxShape.circle,
+              ),
+              child: Icon(
+                Icons.local_offer_outlined,
+                size: 50.sp,
+                color: AppColors.textSecondary,
+              ),
+            ),
+            SizedBox(height: 20.h),
+            Text(
+              context.tr(LangKeys.noPropertiesFound),
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 16.sp,
+                fontWeight: FontWeight.bold,
+                color: AppColors.textPrimary,
+                fontFamily: 'Cairo',
+              ),
+            ),
+            SizedBox(height: 8.h),
+            Text(
+              context.tr(LangKeys.noPropertiesDescription),
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 13.sp,
+                color: AppColors.textSecondary,
+                fontFamily: 'Cairo',
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

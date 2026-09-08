@@ -23,4 +23,5 @@ class Routes {
   static const String properties = '/properties';
   static const String myBookings = '/myBookings';
   static const String favorites = '/favorites';
+  static const String specialOffers = '/specialOffers';
 }
