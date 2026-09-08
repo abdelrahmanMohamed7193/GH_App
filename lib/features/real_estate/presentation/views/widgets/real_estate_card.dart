@@ -52,13 +52,12 @@ class RealEstateCard extends StatelessWidget {
   }
 
   Widget _buildImage() {
-      return CustomNetWorkImage(
-        imageUrl: "${EndPoints.imageStorage}/${property.imagePath}",
-        fit: BoxFit.cover,
-        raduis: 0,
-      );
+    return CustomNetWorkImage(
+      imageUrl: "${EndPoints.imageStorage}/${property.imagePath}",
+      fit: BoxFit.cover,
+      raduis: 0,
+    );
   }
-
 
   Widget _buildGradientOverlay() {
     return Container(
@@ -102,14 +101,10 @@ class RealEstateCard extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(
-            Icons.star_rounded,
-            size: 17.sp,
-            color: Colors.amber.shade700,
-          ),
+          Icon(Icons.star_rounded, size: 17.sp, color: Colors.amber.shade700),
           SizedBox(width: 4.w),
           Text(
-            property.status,
+            property.listingType,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
@@ -266,14 +261,14 @@ class RealEstateCard extends StatelessWidget {
   }) {
     return Row(
       children: [
-        Icon(icon, size: isGrid ? 12.sp : 16.sp, color: color),
-        SizedBox(width: 4.w),
+        Icon(icon, size: isGrid ? 16.sp : 16.sp, color: color),
+        SizedBox(width: 3.w),
         Text(
           text,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: TextStyle(
-            fontSize: isGrid ? 9.sp : 11.sp,
+            fontSize: isGrid ? 10.sp : 11.sp,
             fontWeight: FontWeight.bold,
             color: AppColors.textPrimary,
             fontFamily: 'Cairo',
