@@ -1,6 +1,5 @@
 import 'package:aqarat/core/app_services/remote_services/service_locator.dart';
 import 'package:aqarat/core/constants/app_colors.dart';
-import 'package:aqarat/core/constants/app_properties.dart';
 import 'package:aqarat/features/fav/data/models/fav_model.dart';
 import 'package:aqarat/features/fav/presentation/view_model/fav_cubit.dart';
 import 'package:aqarat/features/fav/presentation/view_model/fav_states.dart';
@@ -32,9 +31,11 @@ class SpecialOffersSectionWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final list = (properties != null && properties!.isNotEmpty)
-        ? properties!
-        : AppProperties.defaultProperties;
+    final list = properties ?? [];
+
+    if (list.isEmpty) {
+      return const SizedBox.shrink();
+    }
 
     return BlocProvider<FavCubit>.value(
       value: getIt<FavCubit>(),
@@ -149,7 +150,7 @@ class SpecialOffersSectionWidget extends StatelessWidget {
                 );
               },
             ),
-            if (property.hasOffer == true)
+            if (property.hasOffer && property.offerPercentage > 0)
               PositionedDirectional(
                 top: 0,
                 start: 0,

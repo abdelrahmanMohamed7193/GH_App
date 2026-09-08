@@ -2,6 +2,7 @@ import 'package:aqarat/core/extensions/navigation_extension.dart';
 import 'package:aqarat/core/router/app_routes.dart';
 import 'package:aqarat/features/company_services/presentation/views/widgets/company_services_section_widget.dart';
 import 'package:aqarat/features/home/presentation/views/widgets/home_search_bar_widget.dart';
+import 'package:aqarat/features/home/presentation/views/widgets/sell_rent_banner_widget.dart';
 import 'package:aqarat/features/layout/presentation/view_model/layout_cubit.dart';
 import 'package:aqarat/features/properties/presentation/view_model/properties_cubit.dart';
 import 'package:aqarat/features/properties/presentation/view_model/properties_states.dart';
@@ -10,8 +11,6 @@ import 'package:aqarat/features/real_estate/presentation/views/widgets/special_o
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
-import 'package:aqarat/features/home/presentation/views/widgets/sell_rent_banner_widget.dart';
 
 class HomeView extends StatefulWidget {
   const HomeView({super.key});
@@ -58,36 +57,43 @@ class _HomeViewState extends State<HomeView> {
               context.pushNamed(Routes.allCompanyServices);
             },
             onServiceTap: (service) {
-              context.pushNamed(Routes.properties,arguments: {
-                "categoryName" : service.title,
-                "value" : service.value,
-              });
-              // context.pushNamed(
-              //   _getRouteForServiceId(service.id),
-              //   arguments: service,
-              // );
+              context.pushNamed(
+                Routes.properties,
+                arguments: {
+                  "categoryName": service.title,
+                  "value": service.value,
+                },
+              );
             },
           ),
           SizedBox(height: 3.h),
 
-          // 3. Special Offers Section (Expanded to take remaining screen space)
+          // 3. Special Offers Section (عرض العقارات التي تحتوي على عروض حقيقية فقط)
           Expanded(
             child: BlocBuilder<PropertiesCubit, PropertiesState>(
               builder: (context, state) {
-                final properties = context
+                // فلترة البيانات القادمة من الـ API: العناصر التي تحتوي على hasOffer == true و نسبة عرض أكبر من 0
+                final specialOfferProperties = context
                     .read<PropertiesCubit>()
                     .properties
+                    .where((item) {
+                      final double offer = (item.offerPercentage is num)
+                          ? (item.offerPercentage as num).toDouble()
+                          : double.tryParse(
+                                  item.offerPercentage?.toString() ?? '',
+                                ) ??
+                                0.0;
+                      return (item.hasOffer == true) && (offer > 0.0);
+                    })
                     .map((item) => PropertyModel.fromItems(item))
                     .toList();
 
                 return SpecialOffersSectionWidget(
-                  properties: properties,
+                  properties: specialOfferProperties,
                   onPropertyTap: (property) {
                     context.pushNamed(
                       Routes.popularHomeDetails,
-                      arguments: {
-                        'propertyId': property.id,
-                      },
+                      arguments: {'propertyId': property.id},
                     );
                   },
                   onSeeAllTap: () {
@@ -106,7 +112,6 @@ class _HomeViewState extends State<HomeView> {
             padding: EdgeInsetsDirectional.symmetric(horizontal: 16.w),
             child: SellRentBannerWidget(
               onListNowTap: () {
-                // Find List Property service (id 6) from defaultServices
                 final service = CompanyServicesSectionWidget.defaultServices
                     .firstWhere((s) => s.id == 6);
                 context.pushNamed(Routes.listProperty, arguments: service);
@@ -116,24 +121,5 @@ class _HomeViewState extends State<HomeView> {
         ],
       ),
     );
-  }
-
-  String _getRouteForServiceId(int id) {
-    switch (id) {
-      case 1:
-        return Routes.realEstate;
-      case 2:
-        return Routes.hotelRooms;
-      case 3:
-        return Routes.studentHousing;
-      case 4:
-        return Routes.workspaces;
-      case 5:
-        return Routes.companyFormation;
-      case 6:
-        return Routes.listProperty;
-      default:
-        return Routes.realEstate;
-    }
   }
 }
