@@ -14,8 +14,9 @@ class LoginHeader extends StatelessWidget {
     return Column(
       children: [
         Container(
-          width: 80.w,
-          height: 80.w,
+          padding: EdgeInsets.only(top: 6.w),
+          width: 100.w,
+          height: 100.w,
           decoration: BoxDecoration(
             color: AppColors.primary,
             borderRadius: BorderRadius.circular(20.r),
@@ -29,11 +30,12 @@ class LoginHeader extends StatelessWidget {
           ),
           child: Center(
             child: SizedBox(
-              width: 80.w,
-              height: 80.w,
+              width: 98.w,
+              height: 98.w,
               child: ClipRRect(
-                  borderRadius: BorderRadius.circular(20.r),
-                  child: Image.asset(AppAssets.logo,fit: BoxFit.cover,)),
+                borderRadius: BorderRadius.circular(20.r),
+                child: Image.asset(AppAssets.logo, fit: BoxFit.cover),
+              ),
             ),
           ),
         ),

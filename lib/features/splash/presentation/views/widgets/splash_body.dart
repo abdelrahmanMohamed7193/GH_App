@@ -17,65 +17,72 @@ class SplashBody extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [
-            AppColors.primary,
-            AppColors.primaryDark,
-          ],
+          colors: [AppColors.primary, AppColors.primaryDark],
         ),
       ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Container(
-            width: 120.w,
-            height: 120.w,
-            decoration: BoxDecoration(
-              color: AppColors.textWhite,
-              borderRadius: BorderRadius.circular(30.r),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.2),
-                  blurRadius: 20,
-                  offset: const Offset(0, 10),
+                width: 180.w,
+                height: 180.w,
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [AppColors.primary, AppColors.primaryDark],
+                  ),
+                  // color: AppColors.textWhite,
+                  borderRadius: BorderRadius.circular(30.r),
+                  // boxShadow: [
+                  //   BoxShadow(
+                  //     color: Colors.black.withValues(alpha: 0.2),
+                  //     blurRadius: 20,
+                  //     offset: const Offset(0, 10),
+                  //   ),
+                  // ],
                 ),
-              ],
-            ),
-            child: Center(
-              child: SizedBox(
-                width: 120.w,
-                height: 120.w,
-                child: ClipRRect(
-                    borderRadius: BorderRadius.circular(30.r),
-
-                    child: Image.asset(AppAssets.logo,fit: BoxFit.cover,)),
-              ),
-            ),
-          )
+                child: Center(
+                  child: SizedBox(
+                    width: 180.w,
+                    height: 180.w,
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(30.r),
+                      child: Image.asset(
+                        AppAssets.logo,
+                        fit: BoxFit.cover,
+                        width: 180.w,
+                        height: 180.w,
+                      ),
+                    ),
+                  ),
+                ),
+              )
               .animate()
-              .fadeIn(duration: 600.ms)
+              .fadeIn(duration: 800.ms)
               .scale(begin: const Offset(0.5, 0.5)),
           SizedBox(height: 24.h),
           Text(
-            'عقارات',
-            style: TextStyle(
-              fontSize: 36.sp,
-              fontWeight: FontWeight.bold,
-              color: AppColors.textWhite,
-              fontFamily: 'Cairo',
-            ),
-          )
+                'عقاراتك المثاليه',
+                style: TextStyle(
+                  fontSize: 30.sp,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.textWhite,
+                  fontFamily: 'Cairo',
+                ),
+              )
               .animate()
               .fadeIn(delay: 300.ms, duration: 600.ms)
               .slideY(begin: 0.3),
           SizedBox(height: 8.h),
           Text(
-            'اكتشف عقاراتك المثالية',
-            style: TextStyle(
-              fontSize: 16.sp,
-              color: AppColors.textWhite.withValues(alpha: 0.8),
-              fontFamily: 'Cairo',
-            ),
-          )
+                'هنجيبلك العقار المناسب',
+                style: TextStyle(
+                  fontSize: 18.sp,
+                  color: AppColors.textWhite.withValues(alpha: 0.8),
+                  fontFamily: 'Cairo',
+                ),
+              )
               .animate()
               .fadeIn(delay: 500.ms, duration: 600.ms)
               .slideY(begin: 0.3),
