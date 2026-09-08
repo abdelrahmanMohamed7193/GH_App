@@ -5,10 +5,18 @@ class PropertiesModel {
   int? pageSize;
   int? totalPages;
 
-  PropertiesModel({this.items, this.totalCount, this.pageNumber, this.pageSize, this.totalPages});
+  PropertiesModel({
+    this.items,
+    this.totalCount,
+    this.pageNumber,
+    this.pageSize,
+    this.totalPages,
+  });
 
   PropertiesModel.fromJson(Map<String, dynamic> json) {
-    items = json["items"] == null ? null : (json["items"] as List).map((e) => Items.fromJson(e)).toList();
+    items = json["items"] == null
+        ? null
+        : (json["items"] as List).map((e) => Items.fromJson(e)).toList();
     totalCount = json["totalCount"];
     pageNumber = json["pageNumber"];
     pageSize = json["pageSize"];
@@ -16,15 +24,15 @@ class PropertiesModel {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> _data = <String, dynamic>{};
-    if(items != null) {
-      _data["items"] = items?.map((e) => e.toJson()).toList();
+    final Map<String, dynamic> data = <String, dynamic>{};
+    if (items != null) {
+      data["items"] = items?.map((e) => e.toJson()).toList();
     }
-    _data["totalCount"] = totalCount;
-    _data["pageNumber"] = pageNumber;
-    _data["pageSize"] = pageSize;
-    _data["totalPages"] = totalPages;
-    return _data;
+    data["totalCount"] = totalCount;
+    data["pageNumber"] = pageNumber;
+    data["pageSize"] = pageSize;
+    data["totalPages"] = totalPages;
+    return data;
   }
 }
 
@@ -41,13 +49,39 @@ class Items {
   String? createdAt;
   String? listingType;
   dynamic offerPercentage;
+  bool? hasOffer;
   dynamic longitude;
   dynamic latitude;
+  int? bedroomsCount;
+  int? nightsMinStay;
+  int? academicTermDuration;
+  int? seatsCapacity;
+  bool? isBooked;
   List<dynamic>? imageUrls;
 
-  Items({this.id, this.title, this.description, this.category, this.status, this.price, this.city, this.address, this.areaInMeters, this.createdAt,
-    this.listingType, this.offerPercentage,this.latitude,this.longitude,
-    this.imageUrls});
+  Items({
+    this.id,
+    this.title,
+    this.description,
+    this.category,
+    this.status,
+    this.price,
+    this.city,
+    this.address,
+    this.areaInMeters,
+    this.createdAt,
+    this.listingType,
+    this.offerPercentage,
+    this.hasOffer,
+    this.latitude,
+    this.longitude,
+    this.bedroomsCount,
+    this.nightsMinStay,
+    this.academicTermDuration,
+    this.seatsCapacity,
+    this.isBooked,
+    this.imageUrls,
+  });
 
   Items.fromJson(Map<String, dynamic> json) {
     id = json["id"];
@@ -60,32 +94,44 @@ class Items {
     address = json["address"];
     areaInMeters = json["areaInMeters"];
     createdAt = json["createdAt"];
+    listingType = json["listingType"];
+    offerPercentage = json["offerPercentage"];
+    hasOffer = json["hasOffer"] as bool? ?? false;
     longitude = json["longitude"];
     latitude = json["latitude"];
-    offerPercentage = json["offerPercentage"];
-    listingType = json["listingType"];
+    bedroomsCount = json["bedroomsCount"] as int? ?? 0;
+    nightsMinStay = json["nightsMinStay"] as int?;
+    academicTermDuration = json["academicTermDuration"] as int?;
+    seatsCapacity = json["seatsCapacity"] as int?;
+    isBooked = json["isBooked"] as bool? ?? false;
     imageUrls = json["imageUrls"] ?? [];
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> _data = <String, dynamic>{};
-    _data["id"] = id;
-    _data["title"] = title;
-    _data["description"] = description;
-    _data["category"] = category;
-    _data["status"] = status;
-    _data["price"] = price;
-    _data["city"] = city;
-    _data["address"] = address;
-    _data["areaInMeters"] = areaInMeters;
-    _data["createdAt"] = createdAt;
-    _data["listingType"] = listingType;
-    _data["longitude"] = longitude;
-    _data["latitude"] = latitude;
-    _data["offerPercentage"] = offerPercentage;
-    if(imageUrls != null) {
-      _data["imageUrls"] = imageUrls;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data["id"] = id;
+    data["title"] = title;
+    data["description"] = description;
+    data["category"] = category;
+    data["status"] = status;
+    data["price"] = price;
+    data["city"] = city;
+    data["address"] = address;
+    data["areaInMeters"] = areaInMeters;
+    data["createdAt"] = createdAt;
+    data["listingType"] = listingType;
+    data["offerPercentage"] = offerPercentage;
+    data["hasOffer"] = hasOffer;
+    data["longitude"] = longitude;
+    data["latitude"] = latitude;
+    data["bedroomsCount"] = bedroomsCount;
+    data["nightsMinStay"] = nightsMinStay;
+    data["academicTermDuration"] = academicTermDuration;
+    data["seatsCapacity"] = seatsCapacity;
+    data["isBooked"] = isBooked;
+    if (imageUrls != null) {
+      data["imageUrls"] = imageUrls;
     }
-    return _data;
+    return data;
   }
 }

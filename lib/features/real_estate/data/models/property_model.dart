@@ -12,6 +12,12 @@ class PropertyModel {
   final bool isFavorite;
   final bool hasOffer;
   final double offerPercentage;
+  final bool isBooked;
+  final int? nightsMinStay;
+  final int? academicTermDuration;
+  final int? seatsCapacity;
+  final String category;
+  final String listingType;
 
   const PropertyModel({
     required this.id,
@@ -25,12 +31,18 @@ class PropertyModel {
     this.isFavorite = false,
     this.hasOffer = false,
     this.offerPercentage = 0.0,
+    this.isBooked = false,
+    this.nightsMinStay,
+    this.academicTermDuration,
+    this.seatsCapacity,
+    this.category = '',
+    this.listingType = '',
   });
 
   factory PropertyModel.fromJson(Map<String, dynamic> json) {
     return PropertyModel(
       id: json['id'] as int? ?? 0,
-      price: json['price'] as String? ?? '',
+      price: json['price']?.toString() ?? '',
       location: json['location'] as String? ?? '',
       beds: json['beds'] as int? ?? 0,
       baths: json['baths'] as int? ?? 0,
@@ -40,6 +52,12 @@ class PropertyModel {
       isFavorite: json['isFavorite'] as bool? ?? false,
       hasOffer: json['hasOffer'] as bool? ?? false,
       offerPercentage: (json['offerPercentage'] as num?)?.toDouble() ?? 0.0,
+      isBooked: json['isBooked'] as bool? ?? false,
+      nightsMinStay: json['nightsMinStay'] as int?,
+      academicTermDuration: json['academicTermDuration'] as int?,
+      seatsCapacity: json['seatsCapacity'] as int?,
+      category: json['category'] as String? ?? '',
+      listingType: json['listingType'] as String? ?? '',
     );
   }
 
@@ -56,6 +74,12 @@ class PropertyModel {
       'isFavorite': isFavorite,
       'hasOffer': hasOffer,
       'offerPercentage': offerPercentage,
+      'isBooked': isBooked,
+      'nightsMinStay': nightsMinStay,
+      'academicTermDuration': academicTermDuration,
+      'seatsCapacity': seatsCapacity,
+      'category': category,
+      'listingType': listingType,
     };
   }
 
@@ -71,6 +95,12 @@ class PropertyModel {
     bool? isFavorite,
     bool? hasOffer,
     double? offerPercentage,
+    bool? isBooked,
+    int? nightsMinStay,
+    int? academicTermDuration,
+    int? seatsCapacity,
+    String? category,
+    String? listingType,
   }) {
     return PropertyModel(
       id: id ?? this.id,
@@ -84,6 +114,12 @@ class PropertyModel {
       isFavorite: isFavorite ?? this.isFavorite,
       hasOffer: hasOffer ?? this.hasOffer,
       offerPercentage: offerPercentage ?? this.offerPercentage,
+      isBooked: isBooked ?? this.isBooked,
+      nightsMinStay: nightsMinStay ?? this.nightsMinStay,
+      academicTermDuration: academicTermDuration ?? this.academicTermDuration,
+      seatsCapacity: seatsCapacity ?? this.seatsCapacity,
+      category: category ?? this.category,
+      listingType: listingType ?? this.listingType,
     );
   }
 
@@ -103,14 +139,20 @@ class PropertyModel {
       id: item.id ?? 0,
       price: item.price?.toString() ?? '',
       location: item.city ?? item.address ?? '',
-      beds: 0,
+      beds: item.bedroomsCount ?? 0,
       baths: 0,
       area: toDouble(item.areaInMeters),
       status: item.status ?? '',
       imagePath: firstImage,
       isFavorite: false,
-      hasOffer: offer != 0.0,
+      hasOffer: (item.hasOffer ?? false) && (offer > 0.0),
       offerPercentage: offer,
+      isBooked: item.isBooked ?? false,
+      nightsMinStay: item.nightsMinStay,
+      academicTermDuration: item.academicTermDuration,
+      seatsCapacity: item.seatsCapacity,
+      category: item.category ?? '',
+      listingType: item.listingType ?? '',
     );
   }
 }
