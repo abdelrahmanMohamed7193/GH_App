@@ -1,3 +1,4 @@
+import 'package:aqarat/features/profile/data/repos/profile_repos_impl.dart';
 import 'package:aqarat/features/properties_details/data/repos/properties_details_repos_impl.dart';
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
@@ -9,8 +10,9 @@ import '../../../features/auth/verify_email/data/repos/verify_email_repos_imple.
 import '../../../features/fav/data/repos/fav_repos_impl.dart';
 import '../../../features/fav/presentation/view_model/fav_cubit.dart';
 import '../../../features/home/data/repos/home_repos_imple.dart';
-import '../../../features/my_bookings/data/repos/my_bookings_repo_impl.dart'; // <--- Import الجديد
+import '../../../features/my_bookings/data/repos/my_bookings_repo_impl.dart';
 import '../../../features/my_bookings/presentation/view_model/my_bookings_cubit.dart';
+import '../../../features/profile/presentation/view_model/profile_cubit.dart'; // <--- Import الـ ProfileCubit
 import '../../../features/properties/data/repos/properties_repos_impl.dart';
 import 'api_service.dart';
 
@@ -52,4 +54,13 @@ void setup() {
   getIt.registerSingleton<FavRepoImpl>(FavRepoImpl(getIt.get<ApiService>()));
 
   getIt.registerLazySingleton<FavCubit>(() => FavCubit(getIt<FavRepoImpl>()));
+
+  // Profile
+  getIt.registerSingleton<ProfileRepoImpl>(
+    ProfileRepoImpl(getIt.get<ApiService>()),
+  );
+
+  getIt.registerFactory<ProfileCubit>(
+    () => ProfileCubit(getIt<ProfileRepoImpl>()),
+  );
 }

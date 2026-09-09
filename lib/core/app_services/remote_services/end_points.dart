@@ -12,5 +12,7 @@ class EndPoints {
   static const String myBookings = 'bookings/my-bookings';
 
   static const String favorites = 'favorites';
-  static const String imageStorage = 'https://realestateapi202-001-site1.jtempurl.com';
+  static const String imageStorage =
+      'https://realestateapi202-001-site1.jtempurl.com';
+  static const String profile = 'profile';
 }

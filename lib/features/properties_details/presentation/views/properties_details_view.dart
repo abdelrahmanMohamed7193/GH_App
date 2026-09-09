@@ -143,6 +143,9 @@ class PropertiesDetailsView extends StatelessWidget {
                         );
                       } else if (state is BookingPropertySuccessState) {
                         Navigator.of(context).pop();
+                        context
+                            .read<PropertiesDetailCubit>()
+                            .getPropertiesDetails(propertyId: propertyId);
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
                             content: Text(

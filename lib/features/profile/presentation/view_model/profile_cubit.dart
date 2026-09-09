@@ -1,27 +1,28 @@
-// import 'package:el_kottab/features/profile/data/models/logout_model.dart';
-// import 'package:el_kottab/features/profile/data/models/profile_model.dart';
-// import 'package:el_kottab/features/profile/presentation/view_model/profile_states.dart';
-// import '../../../../main_imports.dart';
-// import '../../data/repos/profile_repo.dart';
-//
-// class ProfileCubit extends Cubit<ProfileStates> {
-//   ProfileCubit(this.profileRepo) : super(ProfileInitState());
-//
-//   ProfileRepo? profileRepo;
-//   static ProfileCubit get(context) => BlocProvider.of(context);
-//
-//   ProfileModel? profileModel;
-//   Future<void> getProfileData()
-//   async {
-//     emit(GetProfileDataLoadingState());
-//     var result = await profileRepo!.getProfileData();
-//     return result.fold((failure) {
-//       emit(GetProfileDataErrorState(failure.errMessage));
-//     }, (data) async {
-//       profileModel = data;
-//       emit(GetProfileDataSuccessState(data));
-//     });
-//   }
-//
-//
-// }
+import 'package:aqarat/features/profile/data/models/profile_model.dart';
+import 'package:aqarat/features/profile/data/repos/profile_repos.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import 'profile_states.dart';
+
+class ProfileCubit extends Cubit<ProfileState> {
+  final ProfileRepo profileRepo;
+
+  ProfileCubit(this.profileRepo) : super(ProfileInitialState());
+
+  static ProfileCubit get(context) => BlocProvider.of<ProfileCubit>(context);
+
+  ProfileModel? profileModel;
+
+  Future<void> getProfileData() async {
+    emit(GetProfileDataLoadingState());
+    final result = await profileRepo.getProfileData();
+
+    result.fold(
+      (failure) => emit(GetProfileDataErrorState(failure.errMessage)),
+      (data) {
+        profileModel = data;
+        emit(GetProfileDataSuccessState(data));
+      },
+    );
+  }
+}

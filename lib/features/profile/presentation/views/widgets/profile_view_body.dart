@@ -7,6 +7,8 @@ import 'package:aqarat/core/widgets/custom_button.dart';
 import 'package:aqarat/features/fav/presentation/view_model/fav_cubit.dart';
 import 'package:aqarat/features/fav/presentation/view_model/fav_states.dart';
 import 'package:aqarat/features/fav/presentation/views/widgets/favorites_loader.dart';
+import 'package:aqarat/features/profile/presentation/view_model/profile_cubit.dart';
+import 'package:aqarat/features/profile/presentation/view_model/profile_states.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -17,8 +19,13 @@ class ProfileViewBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider<FavCubit>.value(
-      value: getIt<FavCubit>(),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider<ProfileCubit>(
+          create: (context) => getIt<ProfileCubit>()..getProfileData(),
+        ),
+        BlocProvider<FavCubit>.value(value: getIt<FavCubit>()),
+      ],
       child: const FavoritesLoader(
         showToasts: false,
         child: _ProfileViewContent(),
@@ -32,33 +39,56 @@ class _ProfileViewContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      child: Column(
-        children: [
-          _buildHeader(),
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 24.w),
-            child: Column(
-              children: [
-                SizedBox(height: 24.h),
-                _buildStats(),
-                SizedBox(height: 24.h),
-                _buildMenu(context),
-                SizedBox(height: 24.h),
-                CustomButton(
-                  text: 'تسجيل الخروج',
-                  onPressed: () {},
-                ),
-                SizedBox(height: 24.h),
-              ],
+    return BlocBuilder<ProfileCubit, ProfileState>(
+      builder: (context, state) {
+        if (state is GetProfileDataLoadingState) {
+          return const Center(
+            child: CircularProgressIndicator(color: AppColors.primary),
+          );
+        } else if (state is GetProfileDataErrorState) {
+          return Center(
+            child: Text(
+              state.error,
+              style: TextStyle(
+                fontSize: 16.sp,
+                color: AppColors.error,
+                fontFamily: 'Cairo',
+              ),
             ),
+          );
+        }
+
+        final userModel = context.read<ProfileCubit>().profileModel;
+
+        return SingleChildScrollView(
+          child: Column(
+            children: [
+              _buildHeader(
+                name: userModel?.fullName ?? 'اسم المستخدم',
+                email: userModel?.email ?? 'user@example.com',
+              ),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 24.w),
+                child: Column(
+                  children: [
+                    SizedBox(height: 24.h),
+                    _buildStats(),
+                    SizedBox(height: 24.h),
+                    _buildMenu(context),
+                    SizedBox(height: 24.h),
+                    CustomButton(text: 'تسجيل الخروج', onPressed: () {}),
+                    SizedBox(height: 24.h),
+                  ],
+                ),
+              ),
+            ],
           ),
-        ],
-      ),
+        );
+      },
     );
   }
 
-  Widget _buildHeader() {
+  Widget _buildHeader({required String name, required String email}) {
     return Container(
       width: double.infinity,
       padding: EdgeInsets.all(20.w),
@@ -74,10 +104,10 @@ class _ProfileViewContent extends StatelessWidget {
           Container(
             width: 96.w,
             height: 96.w,
-            decoration: BoxDecoration(
+            decoration: const BoxDecoration(
               color: AppColors.textWhite,
               shape: BoxShape.circle,
-              boxShadow: AppColors.softShadow,
+              // boxShadow: AppColors.softShadow,
             ),
             child: Center(
               child: SvgPicture.asset(
@@ -93,7 +123,7 @@ class _ProfileViewContent extends StatelessWidget {
           ),
           SizedBox(height: 14.h),
           Text(
-            'اسم المستخدم',
+            name,
             style: TextStyle(
               fontSize: 20.sp,
               fontWeight: FontWeight.bold,
@@ -103,7 +133,7 @@ class _ProfileViewContent extends StatelessWidget {
           ),
           SizedBox(height: 4.h),
           Text(
-            'user@example.com',
+            email,
             style: TextStyle(
               fontSize: 14.sp,
               color: AppColors.onPrimary,
@@ -118,8 +148,7 @@ class _ProfileViewContent extends StatelessWidget {
   Widget _buildStats() {
     return BlocBuilder<FavCubit, FavState>(
       builder: (context, _) {
-        final favCount =
-            context.read<FavCubit>().favorites.length.toString();
+        final favCount = context.read<FavCubit>().favorites.length.toString();
 
         return Container(
           padding: EdgeInsets.symmetric(vertical: 16.h),
@@ -169,11 +198,7 @@ class _ProfileViewContent extends StatelessWidget {
   }
 
   Widget _buildDivider() {
-    return Container(
-      width: 1.w,
-      height: 32.h,
-      color: AppColors.divider,
-    );
+    return Container(width: 1.w, height: 32.h, color: AppColors.divider);
   }
 
   Widget _buildMenu(BuildContext context) {
@@ -207,11 +232,7 @@ class _ProfileViewContent extends StatelessWidget {
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
         child: Row(
           children: [
-            Icon(
-              icon,
-              size: 22.sp,
-              color: AppColors.primary,
-            ),
+            Icon(icon, size: 22.sp, color: AppColors.primary),
             SizedBox(width: 16.w),
             Expanded(
               child: Text(
