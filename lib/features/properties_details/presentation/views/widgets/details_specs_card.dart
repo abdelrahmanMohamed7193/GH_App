@@ -40,7 +40,7 @@ class DetailsSpecsCard extends StatelessWidget {
             _VerticalDivider(),
             _SpecItem(
               icon: Icons.square_foot_rounded,
-              value: property.areaInMeters.toInt(),
+              value: (property.areaInMeters ?? 0).toInt(),
               label: 'Sq.m',
               color: const Color(0xFF5A738E),
             ),
