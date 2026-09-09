@@ -1,5 +1,5 @@
-import 'package:aqarat/features/popular_home_details/data/models/booking_model.dart';
-import 'package:aqarat/features/popular_home_details/presentation/view_model/properties_details_states.dart';
+import 'package:aqarat/features/properties_details/data/models/booking_model.dart';
+import 'package:aqarat/features/properties_details/presentation/view_model/properties_details_states.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 

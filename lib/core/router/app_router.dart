@@ -2,14 +2,14 @@ import 'package:aqarat/core/app_services/remote_services/service_locator.dart';
 import 'package:aqarat/features/auth/forget_password/presentation/views/forget_password_view.dart';
 import 'package:aqarat/features/company_formation/presentation/views/company_formation_view.dart';
 import 'package:aqarat/features/company_services/presentation/views/all_company_services_view.dart';
-import 'package:aqarat/features/home/presentation/views/special_offers_view.dart';
 import 'package:aqarat/features/fav/presentation/view_model/fav_cubit.dart';
 import 'package:aqarat/features/fav/presentation/views/fav_view.dart';
+import 'package:aqarat/features/home/presentation/views/special_offers_view.dart';
+// import 'package:aqarat/features/home/presentation/views/special_offers_view/fav_view.dart';
 import 'package:aqarat/features/hotel_rooms/presentation/views/hotel_rooms_view.dart';
 import 'package:aqarat/features/list_property/presentation/views/list_property_view.dart';
 import 'package:aqarat/features/my_bookings/presentation/view_model/my_bookings_cubit.dart';
 import 'package:aqarat/features/my_bookings/presentation/views/my_bookings_view.dart';
-import 'package:aqarat/features/popular_home_details/presentation/views/popular_home_details_view.dart';
 import 'package:aqarat/features/popular_homes/presentation/views/popular_homes_view.dart';
 import 'package:aqarat/features/real_estate/presentation/views/real_estate_view.dart';
 import 'package:aqarat/features/student_housing/presentation/views/student_housing_view.dart';
@@ -27,6 +27,7 @@ import '../../../features/profile/presentation/views/profile_view.dart';
 import '../../../features/splash/presentation/views/splash/splash_view.dart';
 // import '../../features/company_services/presentation/views/all_company_services_viewta/models/properties_model.dart';
 import '../../features/properties/presentation/views/properties_view.dart';
+import '../../features/properties_details/presentation/views/properties_details_view.dart';
 import 'app_routes.dart';
 
 class AppRouter {

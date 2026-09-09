@@ -1,5 +1,6 @@
-import 'package:aqarat/features/popular_home_details/data/repos/properties_details_repos.dart';
+import 'package:aqarat/features/properties_details/data/repos/properties_details_repos.dart';
 import 'package:dartz/dartz.dart';
+
 import '../../../../../core/app_services/remote_services/api_service.dart';
 import '../../../../../core/app_services/remote_services/end_points.dart';
 import '../../../../../core/errors/error_handler.dart';
@@ -16,7 +17,6 @@ class PropertiesDetailsRepoImpl implements PropertiesDetailsRepo {
     required int propertyId,
   }) async {
     try {
-
       final response = await apiService!.getData(
         endPoint: "${EndPoints.properties}/$propertyId",
       );
@@ -27,8 +27,6 @@ class PropertiesDetailsRepoImpl implements PropertiesDetailsRepo {
     }
   }
 
-
-
   @override
   Future<Either<Failure, BookingModel>> bookingProperty({
     required int propertyId,
@@ -38,7 +36,6 @@ class PropertiesDetailsRepoImpl implements PropertiesDetailsRepo {
     required String contactPhone,
   }) async {
     try {
-
       final response = await apiService!.postData(
         endPoint: EndPoints.bookings,
         data: {
@@ -61,13 +58,10 @@ class PropertiesDetailsRepoImpl implements PropertiesDetailsRepo {
     required int propertyId,
   }) async {
     try {
-      await apiService!.patchData(
-        endPoint: "bookings/$propertyId/cancel",
-      );
+      await apiService!.patchData(endPoint: "bookings/$propertyId/cancel");
       return right('Booking cancelled successfully');
     } catch (e) {
       return left(handleError(e));
     }
   }
-
 }

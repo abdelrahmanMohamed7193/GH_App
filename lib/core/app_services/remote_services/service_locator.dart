@@ -1,3 +1,4 @@
+import 'package:aqarat/features/properties_details/data/repos/properties_details_repos_impl.dart';
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
 
@@ -10,7 +11,6 @@ import '../../../features/fav/presentation/view_model/fav_cubit.dart';
 import '../../../features/home/data/repos/home_repos_imple.dart';
 import '../../../features/my_bookings/data/repos/my_bookings_repo_impl.dart'; // <--- Import الجديد
 import '../../../features/my_bookings/presentation/view_model/my_bookings_cubit.dart';
-import '../../../features/popular_home_details/data/repos/properties_details_repos_impl.dart';
 import '../../../features/properties/data/repos/properties_repos_impl.dart';
 import 'api_service.dart';
 

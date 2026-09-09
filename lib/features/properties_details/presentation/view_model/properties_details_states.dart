@@ -1,4 +1,4 @@
-import 'package:aqarat/features/popular_home_details/data/models/booking_model.dart';
+import 'package:aqarat/features/properties_details/data/models/booking_model.dart';
 
 import '../../data/models/properties_details_model.dart';
 
