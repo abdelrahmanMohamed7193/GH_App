@@ -1,6 +1,7 @@
 import 'package:aqarat/core/constants/app_colors.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class Helpers {
   static String formatDate(DateTime date) {
@@ -47,5 +48,38 @@ class Helpers {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       ),
     );
+  }
+
+  /// فتح إحداثيات الموقع على تطبيق Google Maps الخارجي
+  static Future<void> openMap(double? latitude, double? longitude) async {
+    if (latitude == null || longitude == null) return;
+
+    // التحقق من صحة الإحداثيات جغرافياً
+    if (latitude < -90 ||
+        latitude > 90 ||
+        longitude < -180 ||
+        longitude > 180) {
+      debugPrint('Invalid coordinates: $latitude, $longitude');
+      return;
+    }
+
+    final Uri googleMapsUrl = Uri.parse(
+      'https://www.google.com/maps/search/?api=1&query=$latitude,$longitude',
+    );
+
+    try {
+      // محاولة فتح الرابط مباشرة بأسلوب externalNonBrowserIntent أو platformDefault
+      final bool launched = await launchUrl(
+        googleMapsUrl,
+        mode: LaunchMode.externalNonBrowserApplication,
+      );
+
+      // إذا لم يفتحه كتطبيق خارجي مباشر، يتم فتحه في المتصفح/التطبيق الافتراضي
+      if (!launched) {
+        await launchUrl(googleMapsUrl, mode: LaunchMode.platformDefault);
+      }
+    } catch (e) {
+      debugPrint('Error launching map: $e');
+    }
   }
 }
