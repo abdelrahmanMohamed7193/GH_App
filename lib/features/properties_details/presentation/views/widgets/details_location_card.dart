@@ -1,5 +1,4 @@
 import 'package:aqarat/core/constants/app_colors.dart';
-import 'package:aqarat/features/real_estate/data/models/property_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -29,7 +28,7 @@ class DetailsLocationCard extends StatelessWidget {
           SizedBox(height: 10.h),
           Container(
             width: double.infinity,
-            padding: EdgeInsets.symmetric(vertical: 32.h),
+            padding: EdgeInsets.symmetric(vertical: 24.h, horizontal: 16.w),
             decoration: BoxDecoration(
               color: AppColors.primarySoft,
               borderRadius: BorderRadius.circular(20.r),
@@ -38,19 +37,32 @@ class DetailsLocationCard extends StatelessWidget {
               children: [
                 Icon(
                   Icons.location_on_rounded,
-                  size: 40.sp,
+                  size: 36.sp,
                   color: AppColors.primary,
                 ),
                 SizedBox(height: 8.h),
                 Text(
-                  property.city.toString(),
+                  property.city ?? '',
                   style: TextStyle(
-                    fontSize: 15.sp,
-                    fontWeight: FontWeight.w600,
+                    fontSize: 16.sp,
+                    fontWeight: FontWeight.bold,
                     color: AppColors.primary,
                     fontFamily: 'Cairo',
                   ),
                 ),
+                if (property.address != null &&
+                    property.address!.isNotEmpty) ...[
+                  SizedBox(height: 4.h),
+                  Text(
+                    property.address!,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 13.sp,
+                      color: AppColors.textSecondary,
+                      fontFamily: 'Cairo',
+                    ),
+                  ),
+                ],
               ],
             ),
           ),

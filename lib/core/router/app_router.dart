@@ -78,7 +78,7 @@ class AppRouter {
         final int propertyId = args['propertyId'] as int;
 
         return transition(
-          screen: PopularHomeDetailsView(propertyId: propertyId),
+          screen: PropertiesDetailsView(propertyId: propertyId),
           type: PageTransitionType.rightToLeft,
         );
       case Routes.properties:

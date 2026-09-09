@@ -20,11 +20,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/app_services/remote_services/service_locator.dart';
 import '../../data/repos/properties_details_repos_impl.dart';
 
-class PopularHomeDetailsView extends StatelessWidget {
-  const PopularHomeDetailsView({
-    super.key,
-    required this.propertyId,
-  });
+class PropertiesDetailsView extends StatelessWidget {
+  const PropertiesDetailsView({super.key, required this.propertyId});
 
   final int propertyId;
 
@@ -32,11 +29,8 @@ class PopularHomeDetailsView extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) =>
-      PropertiesDetailCubit(
-        getIt.get<PropertiesDetailsRepoImpl>(),
-      )..getPropertiesDetails(
-        propertyId: propertyId,
-      ),
+          PropertiesDetailCubit(getIt.get<PropertiesDetailsRepoImpl>())
+            ..getPropertiesDetails(propertyId: propertyId),
       child: BlocBuilder<PropertiesDetailCubit, PropertiesDetailsState>(
         builder: (context, state) {
           // =====================================================
@@ -45,9 +39,7 @@ class PopularHomeDetailsView extends StatelessWidget {
 
           if (state is PropertiesDetailsLoading) {
             return const Scaffold(
-              body: Center(
-                child: CircularProgressIndicator(),
-              ),
+              body: Center(child: CircularProgressIndicator()),
             );
           }
 
@@ -84,16 +76,10 @@ class PopularHomeDetailsView extends StatelessWidget {
                         onPressed: () {
                           context
                               .read<PropertiesDetailCubit>()
-                              .getPropertiesDetails(
-                            propertyId: propertyId,
-                          );
+                              .getPropertiesDetails(propertyId: propertyId);
                         },
-                        icon: const Icon(
-                          Icons.refresh_rounded,
-                        ),
-                        label: const Text(
-                          'Retry',
-                        ),
+                        icon: const Icon(Icons.refresh_rounded),
+                        label: const Text('Retry'),
                       ),
                     ],
                   ),
@@ -137,150 +123,162 @@ class PopularHomeDetailsView extends StatelessWidget {
           return BlocProvider<FavCubit>.value(
             value: getIt<FavCubit>(),
             child: FavoritesLoader(
-              child: BlocListener<PropertiesDetailCubit, PropertiesDetailsState>(
-            listenWhen: (prev, curr) =>
-                curr is BookingPropertyLoading ||
-                curr is BookingPropertySuccessState ||
-                curr is BookingPropertyError ||
-                curr is CancelBookingLoading ||
-                curr is CancelBookingSuccess ||
-                curr is CancelBookingError,
-            listener: (context, state) {
-              if (state is BookingPropertyLoading || state is CancelBookingLoading) {
-                showDialog(
-                  context: context,
-                  barrierDismissible: false,
-                  builder: (_) => const Center(
-                    child: CircularProgressIndicator(),
-                  ),
-                );
-              } else if (state is BookingPropertySuccessState) {
-                Navigator.of(context).pop();
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text(
-                      'Booking confirmed successfully!',
-                      style: TextStyle(fontFamily: 'Cairo', fontSize: 13.sp),
-                    ),
-                    backgroundColor: AppColors.success,
-                  ),
-                );
-              } else if (state is CancelBookingSuccess) {
-                Navigator.of(context).pop();
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text(
-                      state.message,
-                      style: TextStyle(fontFamily: 'Cairo', fontSize: 13.sp),
-                    ),
-                    backgroundColor: AppColors.success,
-                  ),
-                );
-                context.read<PropertiesDetailCubit>().getPropertiesDetails(
-                      propertyId: propertyId,
-                    );
-              } else if (state is BookingPropertyError) {
-                Navigator.of(context).pop();
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text(
-                      state.message,
-                      style: TextStyle(fontFamily: 'Cairo', fontSize: 13.sp),
-                    ),
-                    backgroundColor: AppColors.error,
-                  ),
-                );
-              } else if (state is CancelBookingError) {
-                Navigator.of(context).pop();
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text(
-                      state.message,
-                      style: TextStyle(fontFamily: 'Cairo', fontSize: 13.sp),
-                    ),
-                    backgroundColor: AppColors.error,
-                  ),
-                );
-              }
-            },
-            child: Scaffold(
-              backgroundColor: AppColors.scaffoldBackground,
-
-              body: CustomScrollView(
-                physics: const BouncingScrollPhysics(),
-                slivers: [
-                  BlocBuilder<FavCubit, FavState>(
-                    builder: (context, favState) {
-                      final favCubit = context.read<FavCubit>();
-                      final propertyId = property.id;
-                      final isFav = propertyId != null
-                          ? favCubit.isFavorite(propertyId)
-                          : false;
-
-                      return DetailsImageHeader(
-                        property: property,
-                        onBackTap: () => context.pop(),
-                        isFavorite: isFav,
-                        onFavoriteTap: () {
-                          favCubit.toggleFavorite(
-                            FavModel(
-                              id: property.id,
-                              title: property.title,
-                              description: property.description,
-                              category: property.category,
-                              status: property.status,
-                              price: property.price,
-                              city: property.city,
-                              address: property.address,
-                              areaInMeters: property.areaInMeters,
-                              createdAt: property.createdAt,
-                              imageUrls: property.imageUrls,
+              child:
+                  BlocListener<PropertiesDetailCubit, PropertiesDetailsState>(
+                    listenWhen: (prev, curr) =>
+                        curr is BookingPropertyLoading ||
+                        curr is BookingPropertySuccessState ||
+                        curr is BookingPropertyError ||
+                        curr is CancelBookingLoading ||
+                        curr is CancelBookingSuccess ||
+                        curr is CancelBookingError,
+                    listener: (context, state) {
+                      if (state is BookingPropertyLoading ||
+                          state is CancelBookingLoading) {
+                        showDialog(
+                          context: context,
+                          barrierDismissible: false,
+                          builder: (_) =>
+                              const Center(child: CircularProgressIndicator()),
+                        );
+                      } else if (state is BookingPropertySuccessState) {
+                        Navigator.of(context).pop();
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text(
+                              'Booking confirmed successfully!',
+                              style: TextStyle(
+                                fontFamily: 'Cairo',
+                                fontSize: 13.sp,
+                              ),
                             ),
-                          );
-                        },
-                      );
+                            backgroundColor: AppColors.success,
+                          ),
+                        );
+                      } else if (state is CancelBookingSuccess) {
+                        Navigator.of(context).pop();
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text(
+                              state.message,
+                              style: TextStyle(
+                                fontFamily: 'Cairo',
+                                fontSize: 13.sp,
+                              ),
+                            ),
+                            backgroundColor: AppColors.success,
+                          ),
+                        );
+                        context
+                            .read<PropertiesDetailCubit>()
+                            .getPropertiesDetails(propertyId: propertyId);
+                      } else if (state is BookingPropertyError) {
+                        Navigator.of(context).pop();
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text(
+                              state.message,
+                              style: TextStyle(
+                                fontFamily: 'Cairo',
+                                fontSize: 13.sp,
+                              ),
+                            ),
+                            backgroundColor: AppColors.error,
+                          ),
+                        );
+                      } else if (state is CancelBookingError) {
+                        Navigator.of(context).pop();
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text(
+                              state.message,
+                              style: TextStyle(
+                                fontFamily: 'Cairo',
+                                fontSize: 13.sp,
+                              ),
+                            ),
+                            backgroundColor: AppColors.error,
+                          ),
+                        );
+                      }
                     },
-                  ),
+                    child: Scaffold(
+                      backgroundColor: AppColors.scaffoldBackground,
 
-                  SliverToBoxAdapter(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        SizedBox(height: 16.h),
-                        DetailsTitleSection(property: property),
-                        SizedBox(height: 16.h),
-                        DetailsSpecsCard(property: property),
-                        SizedBox(height: 24.h),
-                        DetailsDescriptionSection(property: property),
-                        SizedBox(height: 24.h),
-                        DetailsLocationCard(property: property),
-                        SizedBox(height: 120.h),
-                      ],
+                      body: CustomScrollView(
+                        physics: const BouncingScrollPhysics(),
+                        slivers: [
+                          BlocBuilder<FavCubit, FavState>(
+                            builder: (context, favState) {
+                              final favCubit = context.read<FavCubit>();
+                              final propertyId = property.id;
+                              final isFav = propertyId != null
+                                  ? favCubit.isFavorite(propertyId)
+                                  : false;
+
+                              return DetailsImageHeader(
+                                property: property,
+                                onBackTap: () => context.pop(),
+                                isFavorite: isFav,
+                                onFavoriteTap: () {
+                                  favCubit.toggleFavorite(
+                                    FavModel(
+                                      id: property.id,
+                                      title: property.title,
+                                      description: property.description,
+                                      category: property.category,
+                                      status: property.status,
+                                      price: property.price,
+                                      city: property.city,
+                                      address: property.address,
+                                      areaInMeters: property.areaInMeters,
+                                      createdAt: property.createdAt,
+                                      imageUrls: property.imageUrls,
+                                    ),
+                                  );
+                                },
+                              );
+                            },
+                          ),
+
+                          SliverToBoxAdapter(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                SizedBox(height: 16.h),
+                                DetailsTitleSection(property: property),
+                                SizedBox(height: 16.h),
+                                DetailsSpecsCard(property: property),
+                                SizedBox(height: 24.h),
+                                DetailsDescriptionSection(property: property),
+                                SizedBox(height: 24.h),
+                                DetailsLocationCard(property: property),
+                                SizedBox(height: 120.h),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+
+                      // =====================================================
+                      // Bottom Bar
+                      // =====================================================
+                      bottomSheet: DetailsBottomBar(
+                        isBooked: property.isBooked ?? false,
+                        onCallTap: () {},
+                        onChatTap: () {},
+                        onBookTap: () => BookingBottomSheet.show(
+                          context,
+                          propertyId: property.id!,
+                        ),
+                        onCancelTap: () {
+                          _showCancelDialog(context, property.id!);
+                        },
+                      ),
                     ),
                   ),
-                ],
-              ),
-
-              // =====================================================
-              // Bottom Bar
-              // =====================================================
-
-              bottomSheet: DetailsBottomBar(
-                isBooked: property.isBooked ?? false,
-                onCallTap: () {},
-                onChatTap: () {},
-                onBookTap: () => BookingBottomSheet.show(
-                  context,
-                  propertyId: property.id!,
-                ),
-                onCancelTap: () {
-                  _showCancelDialog(context, property.id!);
-                },
-              ),
             ),
-          ),
-          ),
-        );
+          );
         },
       ),
     );
@@ -295,10 +293,7 @@ class PopularHomeDetailsView extends StatelessWidget {
         ),
         title: Text(
           'Cancel Booking',
-          style: TextStyle(
-            fontFamily: 'Cairo',
-            fontWeight: FontWeight.bold,
-          ),
+          style: TextStyle(fontFamily: 'Cairo', fontWeight: FontWeight.bold),
         ),
         content: Text(
           'Are you sure you want to cancel this booking?',
@@ -319,8 +314,8 @@ class PopularHomeDetailsView extends StatelessWidget {
             onPressed: () {
               Navigator.of(dialogContext).pop();
               context.read<PropertiesDetailCubit>().cancelBooking(
-                    propertyId: propertyId,
-                  );
+                propertyId: propertyId,
+              );
             },
             child: Text(
               'Yes, Cancel',

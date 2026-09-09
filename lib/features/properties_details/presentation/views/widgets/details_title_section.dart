@@ -1,5 +1,4 @@
 import 'package:aqarat/core/constants/app_colors.dart';
-import 'package:aqarat/features/real_estate/data/models/property_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -12,60 +11,83 @@ class DetailsTitleSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final bool hasOffer =
+        (property.hasOffer == true) && ((property.offerPercentage ?? 0) > 0);
+
     return Padding(
       padding: EdgeInsets.fromLTRB(20.w, 20.h, 20.w, 0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Expanded(
-                child: Text(
-                  property.price.toString(),
-                  style: TextStyle(
-                    fontSize: 28.sp,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.primary,
-                    fontFamily: 'Cairo',
-                  ),
+                child: Row(
+                  children: [
+                    Text(
+                      '${property.price ?? 0} EGP',
+                      style: TextStyle(
+                        fontSize: 26.sp,
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.primary,
+                        fontFamily: 'Cairo',
+                      ),
+                    ),
+                    if (hasOffer) ...[
+                      SizedBox(width: 8.w),
+                      Container(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 8.w,
+                          vertical: 2.h,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppColors.error.withValues(alpha: 0.1),
+                          borderRadius: BorderRadius.circular(6.r),
+                        ),
+                        child: Text(
+                          '-${property.offerPercentage?.toInt()}%',
+                          style: TextStyle(
+                            fontSize: 12.sp,
+                            fontWeight: FontWeight.bold,
+                            color: AppColors.error,
+                            fontFamily: 'Cairo',
+                          ),
+                        ),
+                      ),
+                    ],
+                  ],
                 ),
               ),
-              _StatusBadge(status: property.status.toString()),
+              if (property.category != null && property.category!.isNotEmpty)
+                _CategoryBadge(category: property.category!),
             ],
           ),
-          SizedBox(height: 6.h),
-          Row(
-            children: [
-              Icon(
-                Icons.location_on_rounded,
-                size: 18.sp,
-                color: AppColors.textSecondary,
+          if (property.title != null && property.title!.isNotEmpty) ...[
+            SizedBox(height: 8.h),
+            Text(
+              property.title!,
+              style: TextStyle(
+                fontSize: 18.sp,
+                fontWeight: FontWeight.bold,
+                color: AppColors.textPrimary,
+                fontFamily: 'Cairo',
               ),
-              SizedBox(width: 4.w),
-              Text(
-                property.city.toString(),
-                style: TextStyle(
-                  fontSize: 14.sp,
-                  color: AppColors.textSecondary,
-                  fontFamily: 'Cairo',
-                ),
-              ),
-            ],
-          ),
+            ),
+          ],
         ],
       ),
     );
   }
 }
 
-class _StatusBadge extends StatelessWidget {
-  final String status;
+class _CategoryBadge extends StatelessWidget {
+  final String category;
 
-  const _StatusBadge({required this.status});
+  const _CategoryBadge({required this.category});
 
   @override
   Widget build(BuildContext context) {
-    final displayStatus = status.isNotEmpty ? status : 'For Buy';
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 6.h),
       decoration: BoxDecoration(
@@ -73,7 +95,7 @@ class _StatusBadge extends StatelessWidget {
         borderRadius: BorderRadius.circular(20.r),
       ),
       child: Text(
-        displayStatus,
+        category,
         style: TextStyle(
           fontSize: 12.sp,
           fontWeight: FontWeight.bold,
