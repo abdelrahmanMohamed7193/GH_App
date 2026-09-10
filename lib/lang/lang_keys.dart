@@ -152,6 +152,14 @@ abstract class LangKeys {
   static const serviceFee = "serviceFee";
   static const phoneWhatsapp = "phoneWhatsapp";
 
+  // Profile Feature Keys
+  static const editProfile = "editProfile";
+  static const myProperties = "myProperties";
+  static const settings = "settings";
+  static const help = "help";
+  static const logout = "logout";
+  static const userName = "userName";
+
   static const skip = "skip";
   static const next = "next";
   static const startNow = "startNow";

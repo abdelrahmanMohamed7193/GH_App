@@ -5,10 +5,12 @@ import 'package:aqarat/core/extensions/navigation_extension.dart';
 import 'package:aqarat/core/router/app_routes.dart';
 import 'package:aqarat/core/widgets/custom_button.dart';
 import 'package:aqarat/features/fav/presentation/view_model/fav_cubit.dart';
-import 'package:aqarat/features/fav/presentation/view_model/fav_states.dart';
 import 'package:aqarat/features/fav/presentation/views/widgets/favorites_loader.dart';
+import 'package:aqarat/features/my_bookings/presentation/view_model/my_bookings_cubit.dart';
 import 'package:aqarat/features/profile/presentation/view_model/profile_cubit.dart';
 import 'package:aqarat/features/profile/presentation/view_model/profile_states.dart';
+import 'package:aqarat/lang/lang_keys.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -25,6 +27,7 @@ class ProfileViewBody extends StatelessWidget {
           create: (context) => getIt<ProfileCubit>()..getProfileData(),
         ),
         BlocProvider<FavCubit>.value(value: getIt<FavCubit>()),
+        BlocProvider<MyBookingsCubit>.value(value: getIt<MyBookingsCubit>()),
       ],
       child: const FavoritesLoader(
         showToasts: false,
@@ -60,35 +63,41 @@ class _ProfileViewContent extends StatelessWidget {
 
         final userModel = context.read<ProfileCubit>().profileModel;
 
-        return SingleChildScrollView(
-          child: Column(
-            children: [
-              _buildHeader(
-                name: userModel?.fullName ?? 'اسم المستخدم',
-                email: userModel?.email ?? 'user@example.com',
-              ),
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 24.w),
+        return Column(
+          children: [
+            Expanded(
+              child: SingleChildScrollView(
                 child: Column(
                   children: [
-                    SizedBox(height: 24.h),
-                    _buildStats(),
-                    SizedBox(height: 24.h),
-                    _buildMenu(context),
-                    SizedBox(height: 24.h),
-                    CustomButton(text: 'تسجيل الخروج', onPressed: () {}),
-                    SizedBox(height: 24.h),
+                    _buildHeader(
+                      context,
+                      name: userModel?.fullName ?? context.tr(LangKeys.userName),
+                      email: userModel?.email ?? 'user@example.com',
+                    ),
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 24.w),
+                      child: Column(
+                        children: [
+                          SizedBox(height: 24.h),
+                          _buildStats(context),
+                          SizedBox(height: 24.h),
+                          _buildMenu(context),
+                          SizedBox(height: 24.h),
+                        ],
+                      ),
+                    ),
                   ],
                 ),
               ),
-            ],
-          ),
+            ),
+            _buildStickyLogout(context),
+          ],
         );
       },
     );
   }
 
-  Widget _buildHeader({required String name, required String email}) {
+  Widget _buildHeader(BuildContext context, {required String name, required String email}) {
     return Container(
       width: double.infinity,
       padding: EdgeInsets.all(20.w),
@@ -104,10 +113,10 @@ class _ProfileViewContent extends StatelessWidget {
           Container(
             width: 96.w,
             height: 96.w,
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               color: AppColors.textWhite,
               shape: BoxShape.circle,
-              // boxShadow: AppColors.softShadow,
+              boxShadow: AppColors.softShadow,
             ),
             child: Center(
               child: SvgPicture.asset(
@@ -145,55 +154,64 @@ class _ProfileViewContent extends StatelessWidget {
     );
   }
 
-  Widget _buildStats() {
-    return BlocBuilder<FavCubit, FavState>(
-      builder: (context, _) {
-        final favCount = context.read<FavCubit>().favorites.length.toString();
+  Widget _buildStats(BuildContext context) {
+    final favCount = context.watch<FavCubit>().favorites.length.toString();
+    final bookingsCount = context.watch<MyBookingsCubit>().bookings.length.toString();
 
-        return Container(
-          padding: EdgeInsets.symmetric(vertical: 16.h),
-          decoration: BoxDecoration(
-            color: AppColors.surface,
-            borderRadius: BorderRadius.circular(16.r),
-            boxShadow: AppColors.softShadow,
+    return Container(
+      padding: EdgeInsets.symmetric(vertical: 16.h),
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        borderRadius: BorderRadius.circular(16.r),
+        boxShadow: AppColors.softShadow,
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        children: [
+          _buildStatItem(
+            context: context,
+            value: bookingsCount,
+            label: context.tr(LangKeys.bookings),
           ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: [
-              _buildStatItem('12', 'العقارات'),
-              _buildDivider(),
-              _buildStatItem('8', 'الحجوزات'),
-              _buildDivider(),
-              _buildStatItem(favCount, 'المفضلة'),
-            ],
+          _buildDivider(),
+          _buildStatItem(
+            context: context,
+            value: favCount,
+            label: context.tr(LangKeys.favorites),
           ),
-        );
-      },
+        ],
+      ),
     );
   }
 
-  Widget _buildStatItem(String value, String label) {
-    return Column(
-      children: [
-        Text(
-          value,
-          style: TextStyle(
-            fontSize: 20.sp,
-            fontWeight: FontWeight.bold,
-            color: AppColors.primary,
-            fontFamily: 'Cairo',
+  Widget _buildStatItem({
+    required BuildContext context,
+    required String value,
+    required String label,
+  }) {
+    return Expanded(
+      child: Column(
+        children: [
+          Text(
+            value,
+            style: TextStyle(
+              fontSize: 20.sp,
+              fontWeight: FontWeight.bold,
+              color: AppColors.primary,
+              fontFamily: 'Cairo',
+            ),
           ),
-        ),
-        SizedBox(height: 4.h),
-        Text(
-          label,
-          style: TextStyle(
-            fontSize: 12.sp,
-            color: AppColors.textSecondary,
-            fontFamily: 'Cairo',
+          SizedBox(height: 4.h),
+          Text(
+            label,
+            style: TextStyle(
+              fontSize: 12.sp,
+              color: AppColors.textSecondary,
+              fontFamily: 'Cairo',
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 
@@ -210,24 +228,44 @@ class _ProfileViewContent extends StatelessWidget {
       ),
       child: Column(
         children: [
-          _buildMenuItem(Icons.person_outline, 'تعديل الملف الشخصي', () {}),
-          _buildMenuItem(Icons.bookmark_border, 'عقاراتي', () {}),
-          _buildMenuItem(Icons.favorite_border, 'المفضلة', () {
-            context.pushNamed(Routes.favorites);
-          }),
-          _buildMenuItem(Icons.calendar_today_outlined, 'حجوزاتي', () {
-            context.pushNamed(Routes.myBookings);
-          }),
-          _buildMenuItem(Icons.settings_outlined, 'الإعدادات', () {}),
-          _buildMenuItem(Icons.help_outline, 'المساعدة', () {}),
+          _buildMenuItem(
+            context: context,
+            icon: Icons.person_outline,
+            title: context.tr(LangKeys.editProfile),
+            onTap: () {},
+          ),
+          _buildMenuItem(
+            context: context,
+            icon: Icons.favorite_border,
+            title: context.tr(LangKeys.favorites),
+            onTap: () => context.pushNamed(Routes.favorites),
+          ),
+          _buildMenuItem(
+            context: context,
+            icon: Icons.calendar_today_outlined,
+            title: context.tr(LangKeys.myBookings),
+            onTap: () => context.pushNamed(Routes.myBookings),
+          ),
+          _buildMenuItem(
+            context: context,
+            icon: Icons.help_outline,
+            title: context.tr(LangKeys.help),
+            onTap: () {},
+          ),
         ],
       ),
     );
   }
 
-  Widget _buildMenuItem(IconData icon, String title, VoidCallback onTap) {
+  Widget _buildMenuItem({
+    required BuildContext context,
+    required IconData icon,
+    required String title,
+    required VoidCallback onTap,
+  }) {
     return InkWell(
       onTap: onTap,
+      borderRadius: BorderRadius.circular(16.r),
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
         child: Row(
@@ -250,6 +288,29 @@ class _ProfileViewContent extends StatelessWidget {
               color: AppColors.textHint,
             ),
           ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildStickyLogout(BuildContext context) {
+    return Container(
+      padding: EdgeInsets.fromLTRB(24.w, 16.h, 24.w, 24.h),
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.05),
+            blurRadius: 10,
+            offset: const Offset(0, -2),
+          ),
+        ],
+      ),
+      child: SafeArea(
+        top: false,
+        child: CustomButton(
+          text: context.tr(LangKeys.logout),
+          onPressed: () {},
         ),
       ),
     );

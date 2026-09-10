@@ -136,6 +136,13 @@ class EnLang {
     "favoriteRemoved": "Removed from favorites",
     "favoriteActionFailed": "Couldn't update favorites. Please try again.",
 
+    "editProfile": "Edit Profile",
+    "myProperties": "My Properties",
+    "settings": "Settings",
+    "help": "Help",
+    "logout": "Logout",
+    "userName": "Username",
+
     "companyName": "Company Name",
     "companyType": "Company Type",
     "companyTypeLLC": "LLC",

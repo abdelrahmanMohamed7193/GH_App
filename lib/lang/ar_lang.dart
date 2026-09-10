@@ -136,6 +136,13 @@ class ArLang {
     "favoriteRemoved": "تمت الإزالة من المفضلة",
     "favoriteActionFailed": "تعذر تحديث المفضلة. حاول مرة أخرى.",
 
+    "editProfile": "تعديل الملف الشخصي",
+    "myProperties": "عقاراتي",
+    "settings": "الإعدادات",
+    "help": "المساعدة",
+    "logout": "تسجيل الخروج",
+    "userName": "اسم المستخدم",
+
     "companyName": "اسم الشركة",
     "companyType": "نوع الشركة",
     "companyTypeLLC": "ذات مسؤولية محدودة (LLC)",
