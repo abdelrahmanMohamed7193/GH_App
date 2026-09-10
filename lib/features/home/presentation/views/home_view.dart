@@ -19,7 +19,12 @@ class HomeView extends StatefulWidget {
   State<HomeView> createState() => _HomeViewState();
 }
 
-class _HomeViewState extends State<HomeView> {
+// 1. إضافة AutomaticKeepAliveClientMixin لحفظ حالة الشاشة ومنع تدميرها أثناء التنقل
+class _HomeViewState extends State<HomeView>
+    with AutomaticKeepAliveClientMixin {
+  @override
+  bool get wantKeepAlive => true; // تثبيت حالة الشاشة
+
   @override
   void initState() {
     super.initState();
@@ -34,6 +39,10 @@ class _HomeViewState extends State<HomeView> {
 
   @override
   Widget build(BuildContext context) {
+    super.build(
+      context,
+    ); // 2. ضروري جداً استدعاء super.build للحفاظ على الـ KeepAlive
+
     return Padding(
       padding: EdgeInsetsDirectional.only(top: 12.h, bottom: 6.h),
       child: Column(
@@ -68,14 +77,16 @@ class _HomeViewState extends State<HomeView> {
           ),
           SizedBox(height: 3.h),
 
-          // 3. Special Offers Section (عرض العقارات التي تحتوي على عروض حقيقية فقط)
+          // 3. Special Offers Section
           Expanded(
             child: BlocBuilder<PropertiesCubit, PropertiesState>(
               builder: (context, state) {
-                // فلترة البيانات القادمة من الـ API: العناصر التي تحتوي على hasOffer == true و نسبة عرض أكبر من 0
-                final specialOfferProperties = context
+                final allProperties = context
                     .read<PropertiesCubit>()
-                    .properties
+                    .properties;
+
+                // التصفية الآمنة للعروض
+                final specialOfferProperties = allProperties
                     .where((item) {
                       final double offer = (item.offerPercentage is num)
                           ? (item.offerPercentage as num).toDouble()
@@ -96,9 +107,9 @@ class _HomeViewState extends State<HomeView> {
                       arguments: {'propertyId': property.id},
                     );
                   },
-              onSeeAllTap: () {
-                context.pushNamed(Routes.specialOffers);
-              },
+                  onSeeAllTap: () {
+                    context.pushNamed(Routes.specialOffers);
+                  },
                 );
               },
             ),
