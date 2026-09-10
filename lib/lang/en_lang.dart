@@ -142,6 +142,9 @@ class EnLang {
     "help": "Help",
     "logout": "Logout",
     "userName": "Username",
+    "aboutUs": "About Us",
+    "contactUs": "Contact Us",
+    "account": "Account",
 
     "companyName": "Company Name",
     "companyType": "Company Type",

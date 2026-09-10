@@ -142,6 +142,9 @@ class ArLang {
     "help": "المساعدة",
     "logout": "تسجيل الخروج",
     "userName": "اسم المستخدم",
+    "aboutUs": "عن التطبيق",
+    "contactUs": "تواصل معنا",
+    "account": "الحساب",
 
     "companyName": "اسم الشركة",
     "companyType": "نوع الشركة",
