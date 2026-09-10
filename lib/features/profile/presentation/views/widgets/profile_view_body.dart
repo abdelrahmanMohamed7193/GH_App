@@ -1,9 +1,9 @@
 import 'package:aqarat/core/app_services/remote_services/service_locator.dart';
-import 'package:aqarat/core/constants/app_assets.dart';
 import 'package:aqarat/core/constants/app_colors.dart';
 import 'package:aqarat/core/extensions/navigation_extension.dart';
 import 'package:aqarat/core/router/app_routes.dart';
 import 'package:aqarat/core/widgets/custom_button.dart';
+import 'package:aqarat/core/widgets/profile_avatar.dart';
 import 'package:aqarat/features/fav/presentation/view_model/fav_cubit.dart';
 import 'package:aqarat/features/fav/presentation/views/widgets/favorites_loader.dart';
 import 'package:aqarat/features/my_bookings/presentation/view_model/my_bookings_cubit.dart';
@@ -14,7 +14,6 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class ProfileViewBody extends StatelessWidget {
@@ -114,33 +113,7 @@ class _ProfileViewContent extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Container(
-            width: 84.w,
-            height: 84.w,
-            decoration: BoxDecoration(
-              gradient: AppColors.heroGradient,
-              shape: BoxShape.circle,
-              boxShadow: [
-                BoxShadow(
-                  color: AppColors.primary.withValues(alpha: 0.25),
-                  blurRadius: 16,
-                  offset: const Offset(0, 6),
-                ),
-              ],
-              border: Border.all(color: AppColors.surface, width: 3.w),
-            ),
-            child: Center(
-              child: SvgPicture.asset(
-                AppAssets.profile,
-                width: 42.w,
-                height: 42.w,
-                colorFilter: const ColorFilter.mode(
-                  AppColors.textWhite,
-                  BlendMode.srcIn,
-                ),
-              ),
-            ),
-          ),
+          const ProfileAvatar(size: 84),
           SizedBox(width: 16.w),
           Expanded(
             child: Column(
