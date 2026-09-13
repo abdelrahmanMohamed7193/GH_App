@@ -7,7 +7,7 @@ import 'package:aqarat/features/fav/presentation/views/fav_view.dart';
 import 'package:aqarat/features/home/presentation/views/special_offers_view.dart';
 // import 'package:aqarat/features/home/presentation/views/special_offers_view/fav_view.dart';
 import 'package:aqarat/features/hotel_rooms/presentation/views/hotel_rooms_view.dart';
-import 'package:aqarat/features/list_property/presentation/views/list_property_view.dart';
+import 'package:aqarat/features/list_property/presentation/views/views/list_property_view.dart';
 import 'package:aqarat/features/my_bookings/presentation/view_model/my_bookings_cubit.dart';
 import 'package:aqarat/features/my_bookings/presentation/views/my_bookings_view.dart';
 import 'package:aqarat/features/popular_homes/presentation/views/popular_homes_view.dart';

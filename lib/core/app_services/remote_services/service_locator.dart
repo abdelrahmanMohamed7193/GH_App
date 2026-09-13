@@ -7,9 +7,13 @@ import '../../../features/auth/forget_password/data/repos/forget_password_repo_i
 import '../../../features/auth/login/data/repos/login_repos_imple.dart';
 import '../../../features/auth/register/data/repos/register_repos_imple.dart';
 import '../../../features/auth/verify_email/data/repos/verify_email_repos_imple.dart';
+import '../../../features/company_formation/data/repos/company_formation_repo_impl.dart';
+import '../../../features/company_formation/presentation/view_model/company_formation_cubit.dart';
 import '../../../features/fav/data/repos/fav_repos_impl.dart';
 import '../../../features/fav/presentation/view_model/fav_cubit.dart';
 import '../../../features/home/data/repos/home_repos_imple.dart';
+import '../../../features/list_property/data/repos/list_property_repo_impl.dart';
+import '../../../features/list_property/presentation/view_model/list_property_cubit.dart';
 import '../../../features/my_bookings/data/repos/my_bookings_repo_impl.dart';
 import '../../../features/my_bookings/presentation/view_model/my_bookings_cubit.dart';
 import '../../../features/profile/presentation/view_model/profile_cubit.dart'; // <--- Import الـ ProfileCubit
@@ -62,5 +66,23 @@ void setup() {
 
   getIt.registerFactory<ProfileCubit>(
     () => ProfileCubit(getIt<ProfileRepoImpl>()),
+  );
+
+  // List Property
+  getIt.registerSingleton<ListPropertyRepoImpl>(
+    ListPropertyRepoImpl(getIt.get<ApiService>()),
+  );
+
+  getIt.registerFactory<ListPropertyCubit>(
+    () => ListPropertyCubit(getIt<ListPropertyRepoImpl>()),
+  );
+
+  // Company Formation
+  getIt.registerSingleton<CompanyFormationRepoImpl>(
+    CompanyFormationRepoImpl(getIt.get<ApiService>()),
+  );
+
+  getIt.registerFactory<CompanyFormationCubit>(
+    () => CompanyFormationCubit(),
   );
 }

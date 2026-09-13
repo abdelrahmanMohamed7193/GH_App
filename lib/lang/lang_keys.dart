@@ -135,6 +135,29 @@ abstract class LangKeys {
   static const favoriteRemoved = "favoriteRemoved";
   static const favoriteActionFailed = "favoriteActionFailed";
 
+  static const listPropertySubtitle = "listPropertySubtitle";
+  static const propertyTitleLabel = "propertyTitleLabel";
+  static const propertyTitleHint = "propertyTitleHint";
+  static const propertyTitleRequired = "propertyTitleRequired";
+  static const cityLabel = "cityLabel";
+  static const cityHint = "cityHint";
+  static const cityRequired = "cityRequired";
+  static const descriptionLabel = "descriptionLabel";
+  static const descriptionHint = "descriptionHint";
+  static const descriptionRequired = "descriptionRequired";
+  static const listingTypeLabel = "listingTypeLabel";
+  static const forSale = "forSale";
+  static const priceLabel = "priceLabel";
+  static const priceHint = "priceHint";
+  static const priceRequired = "priceRequired";
+  static const areaLabel = "areaLabel";
+  static const areaHint = "areaHint";
+  static const areaRequired = "areaRequired";
+  static const addressLabel = "addressLabel";
+  static const addressHint = "addressHint";
+  static const addressRequired = "addressRequired";
+  static const propertyRequestSuccess = "propertyRequestSuccess";
+
   static const companyName = "companyName";
   static const companyType = "companyType";
   static const companyTypeLLC = "companyTypeLLC";
