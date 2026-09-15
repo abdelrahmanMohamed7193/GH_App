@@ -7,17 +7,18 @@ import '../../../../core/widgets/custom_text_field.dart';
 import '../view_model/properties_cubit.dart';
 
 class FilterBottomSheet extends StatefulWidget {
-  const FilterBottomSheet({super.key, required this.cubit});
+  const FilterBottomSheet({super.key, required this.cubit, this.pageCategory});
 
   final PropertiesCubit cubit;
+  final String? pageCategory;
 
-  static void show(BuildContext context) {
+  static void show(BuildContext context, {String? pageCategory}) {
     final cubit = context.read<PropertiesCubit>();
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      builder: (_) => FilterBottomSheet(cubit: cubit),
+      builder: (_) => FilterBottomSheet(cubit: cubit, pageCategory: pageCategory),
     );
   }
 
@@ -93,7 +94,7 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
 
     widget.cubit.applyFilters(
       searchQuery: searchQuery.isEmpty ? null : searchQuery,
-      category: _selectedCategory,
+      category: widget.pageCategory ?? _selectedCategory,
       city: _selectedCity,
       minPrice: minPrice,
       maxPrice: maxPrice,
@@ -269,6 +270,37 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
   }
 
   Widget _buildCategoryDropdown() {
+    if (widget.pageCategory != null) {
+      return Container(
+        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
+        decoration: BoxDecoration(
+          color: AppColors.grey100,
+          borderRadius: BorderRadius.circular(12.r),
+          border: Border.all(color: AppColors.grey200),
+        ),
+        child: Row(
+          children: [
+            Icon(
+              Icons.category_outlined,
+              color: AppColors.grey400,
+              size: 20.sp,
+            ),
+            SizedBox(width: 12.w),
+            Expanded(
+              child: Text(
+                widget.pageCategory!,
+                style: TextStyle(
+                  fontFamily: 'Cairo',
+                  fontSize: 14.sp,
+                  color: AppColors.textSecondary,
+                ),
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 16.w),
       decoration: BoxDecoration(

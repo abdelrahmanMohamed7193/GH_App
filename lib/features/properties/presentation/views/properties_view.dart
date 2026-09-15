@@ -436,7 +436,7 @@ class _PropertiesViewState extends State<PropertiesView> {
           // ===================================================
 
           GestureDetector(
-            onTap: () => FilterBottomSheet.show(context),
+            onTap: () => FilterBottomSheet.show(context, pageCategory: widget.value),
             child: Stack(
               clipBehavior: Clip.none,
               children: [
