@@ -1,3 +1,4 @@
+import 'package:aqarat/core/constants/app_colors.dart';
 import 'package:aqarat/lang/lang_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -20,11 +21,11 @@ class SellRentBannerWidget extends StatelessWidget {
         vertical: 16.h,
       ),
       decoration: BoxDecoration(
-        color: const Color(0xFF223344),
+        color: AppColors.primary,
         borderRadius: BorderRadius.circular(18.r),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF223344).withValues(alpha: 0.2),
+            color: AppColors.shadow,
             blurRadius: 12,
             offset: const Offset(0, 5),
           ),
@@ -36,12 +37,12 @@ class SellRentBannerWidget extends StatelessWidget {
           Container(
             padding: EdgeInsets.all(8.w),
             decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.12),
+              color: AppColors.surface.withValues(alpha: 0.15),
               shape: BoxShape.circle,
             ),
             child: Icon(
               Icons.home_rounded,
-              color: Colors.white,
+              color: AppColors.secondary,
               size: 22.sp,
             ),
           ),
@@ -58,7 +59,7 @@ class SellRentBannerWidget extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 14.sp,
                     fontWeight: FontWeight.bold,
-                    color: Colors.white,
+                    color: AppColors.textWhite,
                     fontFamily: 'Cairo',
                   ),
                 ),
@@ -67,7 +68,7 @@ class SellRentBannerWidget extends StatelessWidget {
                   context.tr(LangKeys.listYourPropertyWithUs),
                   style: TextStyle(
                     fontSize: 11.sp,
-                    color: Colors.white70,
+                    color: AppColors.onPrimary.withValues(alpha: 0.8),
                     fontWeight: FontWeight.w400,
                     fontFamily: 'Cairo',
                   ),
@@ -89,11 +90,11 @@ class SellRentBannerWidget extends StatelessWidget {
                   vertical: 9.h,
                 ),
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: AppColors.secondary,
                   borderRadius: BorderRadius.circular(12.r),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.08),
+                      color: AppColors.shadow,
                       blurRadius: 4,
                     ),
                   ],
@@ -103,7 +104,7 @@ class SellRentBannerWidget extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 13.sp,
                     fontWeight: FontWeight.bold,
-                    color: const Color(0xFF223344),
+                    color: AppColors.primaryDark,
                     fontFamily: 'Cairo',
                   ),
                 ),

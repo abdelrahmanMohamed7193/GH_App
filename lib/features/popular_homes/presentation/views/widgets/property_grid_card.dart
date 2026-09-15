@@ -28,7 +28,7 @@ class PropertyGridCard extends StatelessWidget {
           color: AppColors.surface,
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.06),
+              color: AppColors.shadow,
               blurRadius: 10,
               offset: const Offset(0, 4),
             ),
@@ -59,9 +59,9 @@ class PropertyGridCard extends StatelessWidget {
                       imageUrl: property.imagePath,
                       fit: BoxFit.cover,
                       placeholder: (_, _) => Shimmer.fromColors(
-                        baseColor: Colors.grey.shade300,
-                        highlightColor: Colors.grey.shade100,
-                        child: Container(color: Colors.white),
+                        baseColor: AppColors.grey300,
+                        highlightColor: AppColors.grey100,
+                        child: Container(color: AppColors.surface),
                       ),
                       errorWidget: (_, _, _) => _buildPlaceholder(),
                     )
@@ -101,7 +101,7 @@ class PropertyGridCard extends StatelessWidget {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
       decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.92),
+        color: AppColors.surface.withValues(alpha: 0.92),
         borderRadius: BorderRadius.circular(14.r),
       ),
       child: Text(
@@ -122,7 +122,7 @@ class PropertyGridCard extends StatelessWidget {
       child: Container(
         padding: EdgeInsets.all(6.w),
         decoration: BoxDecoration(
-          color: Colors.white.withValues(alpha: 0.92),
+          color: AppColors.surface.withValues(alpha: 0.92),
           shape: BoxShape.circle,
         ),
         child: Icon(
@@ -130,7 +130,7 @@ class PropertyGridCard extends StatelessWidget {
               ? Icons.favorite_rounded
               : Icons.favorite_border_rounded,
           size: 16.sp,
-          color: property.isFavorite ? Colors.red : AppColors.textPrimary,
+          color: property.isFavorite ? AppColors.accentRed : AppColors.textPrimary,
         ),
       ),
     );

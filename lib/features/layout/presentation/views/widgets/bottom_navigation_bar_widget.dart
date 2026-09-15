@@ -21,17 +21,17 @@ class BottomNavigationBarWidget extends StatelessWidget {
             margin: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
             height: 60.h,
             decoration: BoxDecoration(
-              color: const Color(0xFF223344),
+              color: AppColors.primary,
               borderRadius: BorderRadius.circular(30.r),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.06),
+                  color: AppColors.shadow,
                   blurRadius: 20,
                   offset: const Offset(0, 4),
                 ),
               ],
               border: Border.all(
-                color: AppColors.grey200.withValues(alpha: 0.6),
+                color: AppColors.primaryLight.withValues(alpha: 0.6),
                 width: 1,
               ),
             ),
@@ -96,8 +96,8 @@ class BottomNavigationBarWidget extends StatelessWidget {
               isSelected ? activeIcon : inactiveIcon,
               size: 24.sp,
               color: isSelected
-                  ? AppColors.secondaryLight
-                  : AppColors.background,
+                  ? AppColors.secondary
+                  : AppColors.onPrimary.withValues(alpha: 0.6),
             ),
             SizedBox(height: 4.h),
             AnimatedContainer(
@@ -107,7 +107,7 @@ class BottomNavigationBarWidget extends StatelessWidget {
               height: 3.h,
               decoration: BoxDecoration(
                 color: isSelected
-                    ? AppColors.secondaryLight
+                    ? AppColors.secondary
                     : Colors.transparent,
                 borderRadius: BorderRadius.circular(3.r),
               ),

@@ -1,3 +1,4 @@
+import 'package:aqarat/core/constants/app_colors.dart';
 import 'package:aqarat/lang/lang_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -19,15 +20,17 @@ class ForgetPasswordHeader extends StatelessWidget {
           icon: const Icon(Icons.arrow_back),
           padding: EdgeInsets.zero,
           alignment: Alignment.centerLeft,
+          color: AppColors.textPrimary,
         ),
 
         const SizedBox(height: 30),
 
         Text(
           context.tr(LangKeys.forgotPasswordTitle),
-          style: TextStyle(
+          style: const TextStyle(
             fontSize: 28,
             fontWeight: FontWeight.bold,
+            color: AppColors.textPrimary,
           ),
         ),
 
@@ -35,10 +38,10 @@ class ForgetPasswordHeader extends StatelessWidget {
 
         Text(
           context.tr(LangKeys.forgotPasswordSubtitle),
-          style: TextStyle(
+          style: const TextStyle(
             fontSize: 15,
             height: 1.6,
-            color: Colors.grey,
+            color: AppColors.textSecondary,
           ),
         ),
       ],

@@ -1,3 +1,4 @@
+import 'package:aqarat/core/constants/app_colors.dart';
 import 'package:aqarat/lang/lang_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -60,10 +61,10 @@ class _ForgetPasswordFormState
                 decoration: InputDecoration(
                   labelText: context.tr(LangKeys.email),
                   hintText: 'example@email.com',
-                  prefixIcon: Icon(
+                  prefixIcon: const Icon(
                     Icons.email_outlined,
                   ),
-                  border: OutlineInputBorder(),
+                  border: const OutlineInputBorder(),
                 ),
                 validator: (value) {
                   if (value == null ||
@@ -118,7 +119,7 @@ class _ForgetPasswordFormState
                   context.tr(state.message),
                   textAlign: TextAlign.center,
                   style: const TextStyle(
-                    color: Colors.red,
+                    color: AppColors.error,
                   ),
                 ),
               ],

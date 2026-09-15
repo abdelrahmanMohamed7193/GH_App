@@ -3,36 +3,65 @@ import 'package:flutter/material.dart';
 class AppColors {
   AppColors._();
 
-  static const Color primary = Color(0xFF1A3A5C);
-  static const Color primaryLight = Color(0xFF2E5A8A);
-  static const Color primaryDark = Color(0xFF0F2640);
+  // ==================== BRAND COLORS ====================
+  // Primary (Forest Green Palette - من الصورة الأولى والتحليل)
+  static const Color primary = Color(0xFF113E2B); // الأخضر الملكي الرئيسي
+  static const Color primaryLight = Color(
+    0xFF1F5C42,
+  ); // درجة أخف للـ Gradient والأزرار الثانوية
+  static const Color primaryDark = Color(
+    0xFF09281B,
+  ); // درجة أغمق للـ Dark Mode والـ Shadows
 
-  static const Color secondary = Color(0xFFC8A951);
-  static const Color secondaryLight = Color(0xFFE0C878);
-  static const Color secondaryDark = Color(0xFFA8842F);
+  // Secondary (Gold Palette - من الصورة والباليت الذهبية)
+  static const Color secondary = Color(0xFFCBB079); // الذهبي الرئيسي
+  static const Color secondaryLight = Color(
+    0xFFDFC99A,
+  ); // درجة فاتحة للـ Soft Effects
+  static const Color secondaryDark = Color(
+    0xFFA58A52,
+  ); // درجة أغمق للـ Borders والرموز
 
-  static const Color background = Color(0xFFF8F9FA);
+  // Accent & Cream Highlights (درجة البيج العاجي من الباليت)
+  static const Color accentBeige = Color(0xFFEADEC9);
+
+  // ==================== SURFACES & BACKGROUNDS ====================
+  static const Color background = Color(
+    0xFFF9F9F8,
+  ); // خلفية التطبيق النظيفة Off-White
+  static const Color scaffoldBackground = Color(
+    0xFFF5F6F5,
+  ); // خلفية الـ Scaffolds
   static const Color surface = Color(0xFFFFFFFF);
-  static const Color surfaceVariant = Color(0xFFF1F4F8);
+  static const Color surfaceVariant = Color(
+    0xFFEFF1EE,
+  ); // خلفية الكروت والـ Inputs الفاتحة
   static const Color cardColor = Color(0xFFFFFFFF);
 
-  static const Color textPrimary = Color(0xFF1A1A2E);
-  static const Color textSecondary = Color(0xFF6B7280);
-  static const Color textHint = Color(0xFF9CA3AF);
+  // ==================== TYPOGRAPHY & TEXT ====================
+  static const Color textPrimary = Color(
+    0xFF2D3134,
+  ); // الرمادي الفحمي الداكن بدلاً من الأسود الصريح (مريح للعين)
+  static const Color textSecondary = Color(0xFF656A6E);
+  static const Color textHint = Color(0xFF9EA3A7);
   static const Color textWhite = Color(0xFFFFFFFF);
-  static const Color onPrimary = Color(0xFFEAF1F8);
+  static const Color onPrimary = Color(0xFFF0F5F2);
 
-  static const Color grey50 = Color(0xFFF9FAFB);
-  static const Color grey100 = Color(0xFFF3F4F6);
-  static const Color grey200 = Color(0xFFE5E7EB);
-  static const Color grey300 = Color(0xFFD1D5DB);
-  static const Color grey400 = Color(0xFF9CA3AF);
-  static const Color grey500 = Color(0xFF6B7280);
-  static const Color grey600 = Color(0xFF4B5563);
-  static const Color grey700 = Color(0xFF374151);
-  static const Color grey800 = Color(0xFF1F2937);
-  static const Color grey900 = Color(0xFF111827);
+  // ==================== NEUTRALS / GREYS ====================
+  static const Color grey50 = Color(0xFFF9FAFA);
+  static const Color grey100 = Color(0xFFF2F4F3);
+  static const Color grey200 = Color(0xFFE4E7E5);
+  static const Color grey300 = Color(0xFFD1D5D3);
+  static const Color grey400 = Color(0xFF9EA3A7);
+  static const Color grey500 = Color(0xFF656A6E);
+  static const Color grey600 = Color(0xFF4A4E51);
+  static const Color grey700 = Color(0xFF333739);
+  static const Color grey800 = Color(0xFF212426);
+  static const Color grey900 = Color(
+    0xFF070707,
+  ); // الأسود العميق جداً من الصورة
 
+  // ==================== STATE & FEEDBACK ====================
   static const Color success = Color(0xFF10B981);
   static const Color error = Color(0xFFEF4444);
   static const Color accentRed = Color(0xFFE53935);
@@ -43,16 +72,24 @@ class AppColors {
   static const Color errorSoft = Color(0xFFFDECEC);
   static const Color warningSoft = Color(0xFFFEF3E2);
   static const Color infoSoft = Color(0xFFE8F1FE);
-  static const Color primarySoft = Color(0xFFEAF1F8);
+  static const Color primarySoft = Color(
+    0xFFE8F2ED,
+  ); // خلفية ناعمة هادئة مستوحات من الأخضر الجديد
 
-  static const Color divider = Color(0xFFE5E7EB);
-  static const Color scaffoldBackground = Color(0xFFF5F7FA);
-  static const Color shadow = Color(0x140F2640);
+  // ==================== DIVIDERS & SHADOWS ====================
+  static const Color divider = Color(0xFF070707);
+  static const Color shadow = Color(
+    0x1409281B,
+  ); // الظل أخذ لمحة بسيطة جداً من درجة الأخضر الداكن ليناسب الهوية
 
-  static const Color specBed = Color(0xFF8C7355);
-  static const Color specBath = Color(0xFF64748B);
-  static const Color specArea = Color(0xFF5A738E);
+  // ==================== PROPERTY SPECS ====================
+  static const Color specBed = Color(0xFF1F5C42); // تم توحيدها مع الذهبي
+  static const Color specBath = Color(
+    0xFF1F5C42,
+  ); // تم توحيدها مع الرمادي الفحمي
+  static const Color specArea = Color(0xFF1F5C42); // درجة من الأخضر
 
+  // ==================== GRADIENTS ====================
   static const LinearGradient primaryGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
@@ -72,10 +109,6 @@ class AppColors {
   );
 
   static List<BoxShadow> get softShadow => [
-        BoxShadow(
-          color: shadow,
-          blurRadius: 16,
-          offset: const Offset(0, 6),
-        ),
-      ];
+    BoxShadow(color: shadow, blurRadius: 16, offset: const Offset(0, 6)),
+  ];
 }

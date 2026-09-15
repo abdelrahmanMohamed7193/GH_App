@@ -39,7 +39,7 @@ class _HomeBannerSliderState extends State<HomeBannerSlider> {
       subtitle: LangKeys.explorePremiumProperties,
       imagePath:
           'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80',
-      gradientColors: [Color(0xFF1A3A5C), Color(0xFF2E5A8A)],
+      gradientColors: [AppColors.primaryDark, AppColors.primary],
     ),
     const BannerItem(
       id: 2,
@@ -47,7 +47,7 @@ class _HomeBannerSliderState extends State<HomeBannerSlider> {
       subtitle: LangKeys.specialOffersSubtitle,
       imagePath:
           'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80',
-      gradientColors: [Color(0xFF0F2640), Color(0xFF1A3A5C)],
+      gradientColors: [AppColors.primary, AppColors.primaryLight],
     ),
     const BannerItem(
       id: 3,
@@ -55,7 +55,7 @@ class _HomeBannerSliderState extends State<HomeBannerSlider> {
       subtitle: LangKeys.newArrivalsSubtitle,
       imagePath:
           'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80',
-      gradientColors: [Color(0xFF2E5A8A), Color(0xFF1A3A5C)],
+      gradientColors: [AppColors.primaryLight, AppColors.secondary],
     ),
   ];
 
@@ -97,7 +97,7 @@ class _HomeBannerSliderState extends State<HomeBannerSlider> {
           borderRadius: BorderRadius.circular(20.r),
           boxShadow: [
             BoxShadow(
-              color: AppColors.primary.withValues(alpha: 0.3),
+              color: AppColors.shadow,
               blurRadius: 12,
               offset: const Offset(0, 6),
             ),
@@ -124,9 +124,9 @@ class _HomeBannerSliderState extends State<HomeBannerSlider> {
         imageUrl: imagePath,
         fit: BoxFit.cover,
         placeholder: (_, _) => Shimmer.fromColors(
-          baseColor: Colors.grey.shade300,
-          highlightColor: Colors.grey.shade100,
-          child: Container(color: Colors.white),
+          baseColor: AppColors.grey300,
+          highlightColor: AppColors.grey100,
+          child: Container(color: AppColors.surface),
         ),
         errorWidget: (_, _, _) => _buildPlaceholder(),
       );
@@ -144,7 +144,7 @@ class _HomeBannerSliderState extends State<HomeBannerSlider> {
       child: Center(
         child: Icon(
           Icons.home_work_outlined,
-          color: Colors.white.withValues(alpha: 0.3),
+          color: AppColors.surface.withValues(alpha: 0.3),
           size: 60.sp,
         ),
       ),
@@ -179,7 +179,7 @@ class _HomeBannerSliderState extends State<HomeBannerSlider> {
             style: TextStyle(
               fontSize: 20.sp,
               fontWeight: FontWeight.bold,
-              color: Colors.white,
+              color: AppColors.textWhite,
               fontFamily: 'Cairo',
             ),
           ),
@@ -188,7 +188,7 @@ class _HomeBannerSliderState extends State<HomeBannerSlider> {
             context.tr(banner.subtitle),
             style: TextStyle(
               fontSize: 12.sp,
-              color: Colors.white.withValues(alpha: 0.85),
+              color: AppColors.textWhite.withValues(alpha: 0.85),
               fontFamily: 'Cairo',
             ),
           ),

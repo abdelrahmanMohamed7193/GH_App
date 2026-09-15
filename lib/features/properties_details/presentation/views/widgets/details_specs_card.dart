@@ -23,7 +23,7 @@ class DetailsSpecsCard extends StatelessWidget {
           icon: Icons.bed_outlined,
           value: beds,
           label: context.tr(LangKeys.bed),
-          color: const Color(0xFF8C7355),
+          color: AppColors.specBed,
         ),
       );
     }
@@ -35,7 +35,7 @@ class DetailsSpecsCard extends StatelessWidget {
           icon: Icons.bathtub_outlined,
           value: baths,
           label: context.tr(LangKeys.bath),
-          color: const Color(0xFF64748B),
+          color: AppColors.specBath,
         ),
       );
     }
@@ -47,7 +47,7 @@ class DetailsSpecsCard extends StatelessWidget {
           icon: Icons.square_foot_rounded,
           value: area,
           label: context.tr(LangKeys.sqm),
-          color: const Color(0xFF5A738E),
+          color: AppColors.specArea,
         ),
       );
     }

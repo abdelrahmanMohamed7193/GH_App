@@ -40,7 +40,7 @@ class HomeSearchBarWidget extends StatelessWidget {
               ),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.03),
+                  color: AppColors.shadow,
                   blurRadius: 10,
                   offset: const Offset(0, 4),
                 ),
@@ -83,38 +83,6 @@ class HomeSearchBarWidget extends StatelessWidget {
             ),
           ),
         ),
-        SizedBox(width: 12.w),
-
-        // Filter Action Button
-        // Material(
-        //   color: Colors.transparent,
-        //   child: InkWell(
-        //     onTap: onFilterTap ?? () {},
-        //     borderRadius: BorderRadius.circular(16.r),
-        //     child: Container(
-        //       width: 52.w,
-        //       height: 52.h,
-        //       decoration: BoxDecoration(
-        //         color: const Color(0xFF223344),
-        //         borderRadius: BorderRadius.circular(16.r),
-        //         boxShadow: [
-        //           BoxShadow(
-        //             color: const Color(0xFF223344).withValues(alpha: 0.25),
-        //             blurRadius: 8,
-        //             offset: const Offset(0, 4),
-        //           ),
-        //         ],
-        //       ),
-        //       child: Center(
-        //         child: Icon(
-        //           Icons.tune_rounded,
-        //           color: Colors.white,
-        //           size: 22.sp,
-        //         ),
-        //       ),
-        //     ),
-        //   ),
-        // ),
       ],
     );
   }

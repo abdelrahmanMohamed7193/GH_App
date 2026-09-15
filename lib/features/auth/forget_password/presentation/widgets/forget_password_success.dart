@@ -1,3 +1,4 @@
+import 'package:aqarat/core/constants/app_colors.dart';
 import 'package:aqarat/lang/lang_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -18,14 +19,14 @@ class ForgetPasswordSuccess extends StatelessWidget {
             Container(
               width: 90,
               height: 90,
-              decoration: BoxDecoration(
+              decoration: const BoxDecoration(
                 shape: BoxShape.circle,
-                color: Colors.green.withValues(alpha: .1),
+                color: AppColors.successSoft,
               ),
               child: const Icon(
                 Icons.mark_email_read_outlined,
                 size: 48,
-                color: Colors.green,
+                color: AppColors.success,
               ),
             ),
 
@@ -34,9 +35,10 @@ class ForgetPasswordSuccess extends StatelessWidget {
             Text(
               context.tr(LangKeys.resetLinkSent),
               textAlign: TextAlign.center,
-              style: TextStyle(
+              style: const TextStyle(
                 fontSize: 24,
                 fontWeight: FontWeight.bold,
+                color: AppColors.textPrimary,
               ),
             ),
 
@@ -45,10 +47,10 @@ class ForgetPasswordSuccess extends StatelessWidget {
             Text(
               context.tr(LangKeys.resetLinkSentDesc),
               textAlign: TextAlign.center,
-              style: TextStyle(
+              style: const TextStyle(
                 fontSize: 15,
                 height: 1.6,
-                color: Colors.grey,
+                color: AppColors.textSecondary,
               ),
             ),
 

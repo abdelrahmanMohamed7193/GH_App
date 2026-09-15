@@ -122,7 +122,7 @@ class RealEstateCard extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.star_rounded, size: 17.sp, color: Colors.amber.shade700),
+          Icon(Icons.star_rounded, size: 17.sp, color: AppColors.secondary),
           SizedBox(width: 4.w),
           Text(
             label,
@@ -155,7 +155,7 @@ class RealEstateCard extends StatelessWidget {
               : Icons.favorite_border_rounded,
           size: 18.sp,
           color: property.isFavorite
-              ? Colors.red.shade800
+              ? AppColors.accentRed
               : AppColors.textPrimary,
         ),
       ),

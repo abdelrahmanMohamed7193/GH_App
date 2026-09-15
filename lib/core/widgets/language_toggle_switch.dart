@@ -46,7 +46,7 @@ class LanguageToggleSwitch extends StatelessWidget {
                         borderRadius: BorderRadius.circular(16.r),
                         boxShadow: [
                           BoxShadow(
-                            color: AppColors.primary.withValues(alpha: 0.3),
+                            color: AppColors.shadow,
                             blurRadius: 4,
                             offset: const Offset(0, 2),
                           ),
@@ -65,7 +65,7 @@ class LanguageToggleSwitch extends StatelessWidget {
                               fontWeight:
                                   isArabic ? FontWeight.bold : FontWeight.w600,
                               color: isArabic
-                                  ? Colors.white
+                                  ? AppColors.textWhite
                                   : AppColors.textSecondary,
                               fontFamily: 'Cairo',
                               height: 1.1,
@@ -83,7 +83,7 @@ class LanguageToggleSwitch extends StatelessWidget {
                                   ? FontWeight.bold
                                   : FontWeight.w600,
                               color: !isArabic
-                                  ? Colors.white
+                                  ? AppColors.textWhite
                                   : AppColors.textSecondary,
                               fontFamily: 'Cairo',
                               height: 1.1,
