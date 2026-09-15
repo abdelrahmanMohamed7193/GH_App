@@ -1,9 +1,12 @@
+import 'package:aqarat/core/constants/app_colors.dart';
 import 'package:aqarat/core/extensions/navigation_extension.dart';
 import 'package:aqarat/core/router/app_routes.dart';
+import 'package:aqarat/core/utils/field_visibility.dart';
 import 'package:aqarat/features/company_services/presentation/views/widgets/company_services_section_widget.dart';
 import 'package:aqarat/features/home/presentation/views/widgets/home_search_bar_widget.dart';
 import 'package:aqarat/features/home/presentation/views/widgets/sell_rent_banner_widget.dart';
 import 'package:aqarat/features/layout/presentation/view_model/layout_cubit.dart';
+import 'package:aqarat/features/properties/data/models/properties_model.dart';
 import 'package:aqarat/features/properties/presentation/view_model/properties_cubit.dart';
 import 'package:aqarat/features/properties/presentation/view_model/properties_states.dart';
 import 'package:aqarat/features/real_estate/data/models/property_model.dart';
@@ -11,6 +14,7 @@ import 'package:aqarat/features/real_estate/presentation/views/widgets/special_o
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:shimmer/shimmer.dart';
 
 class HomeView extends StatefulWidget {
   const HomeView({super.key});
@@ -25,6 +29,11 @@ class _HomeViewState extends State<HomeView>
   @override
   bool get wantKeepAlive => true; // تثبيت حالة الشاشة
 
+  /// Last successfully loaded offers, kept as a stable fallback so the
+  /// section doesn't blink out while the shared list is being refreshed
+  /// elsewhere (the refresh momentarily empties the cubit list).
+  List<PropertyModel> _lastOffers = const [];
+
   @override
   void initState() {
     super.initState();
@@ -35,6 +44,70 @@ class _HomeViewState extends State<HomeView>
         cubit.getAllProperties();
       }
     });
+  }
+
+  /// Filters items with an active offer and sorts them so the biggest
+  /// discount ([offerPercentage]) comes first.
+  List<PropertyModel> _filterAndSortOffers(List<Items> all) {
+    return all
+        .where(
+          (item) =>
+              (item.hasOffer ?? false) && hasAmount(item.offerPercentage),
+        )
+        .map((item) => PropertyModel.fromItems(item))
+        .toList()
+      ..sort((a, b) => b.offerPercentage.compareTo(a.offerPercentage));
+  }
+
+  /// Stable placeholder shown only on the very first load, matching the
+  /// section layout so nothing jumps when the real offers arrive.
+  Widget _buildOffersShimmer() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: EdgeInsetsDirectional.symmetric(horizontal: 16.w),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              _shimmerBox(width: 120.w, height: 18.h),
+              _shimmerBox(width: 60.w, height: 14.h),
+            ],
+          ),
+        ),
+        SizedBox(height: 8.h),
+        Expanded(
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            physics: const NeverScrollableScrollPhysics(),
+            padding: EdgeInsetsDirectional.only(
+              start: 16.w,
+              end: 16.w,
+              bottom: 4.h,
+            ),
+            itemCount: 3,
+            separatorBuilder: (_, _) => SizedBox(width: 14.w),
+            itemBuilder: (_, _) =>
+                _shimmerBox(width: 260.w, height: double.infinity),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _shimmerBox({required double width, required double height}) {
+    return Shimmer.fromColors(
+      baseColor: AppColors.surfaceVariant,
+      highlightColor: AppColors.surface,
+      child: Container(
+        width: width,
+        height: height,
+        decoration: BoxDecoration(
+          color: AppColors.surface,
+          borderRadius: BorderRadius.circular(16.r),
+        ),
+      ),
+    );
   }
 
   @override
@@ -81,26 +154,21 @@ class _HomeViewState extends State<HomeView>
           Expanded(
             child: BlocBuilder<PropertiesCubit, PropertiesState>(
               builder: (context, state) {
-                final allProperties = context
-                    .read<PropertiesCubit>()
-                    .properties;
+                final offers = _filterAndSortOffers(
+                  context.read<PropertiesCubit>().properties,
+                );
+                if (offers.isNotEmpty) _lastOffers = offers;
+                final display = offers.isNotEmpty ? offers : _lastOffers;
 
-                // التصفية الآمنة للعروض
-                final specialOfferProperties = allProperties
-                    .where((item) {
-                      final double offer = (item.offerPercentage is num)
-                          ? (item.offerPercentage as num).toDouble()
-                          : double.tryParse(
-                                  item.offerPercentage?.toString() ?? '',
-                                ) ??
-                                0.0;
-                      return (item.hasOffer == true) && (offer > 0.0);
-                    })
-                    .map((item) => PropertyModel.fromItems(item))
-                    .toList();
+                if (display.isEmpty) {
+                  if (state is PropertiesLoading) {
+                    return _buildOffersShimmer();
+                  }
+                  return const SizedBox.shrink();
+                }
 
                 return SpecialOffersSectionWidget(
-                  properties: specialOfferProperties,
+                  properties: display,
                   onPropertyTap: (property) {
                     context.pushNamed(
                       Routes.popularHomeDetails,

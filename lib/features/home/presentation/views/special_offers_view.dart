@@ -72,7 +72,10 @@ class SpecialOffersView extends StatelessWidget {
 
               final properties = filteredItems
                   .map((item) => PropertyModel.fromItems(item))
-                  .toList();
+                  .toList()
+                ..sort(
+                  (a, b) => b.offerPercentage.compareTo(a.offerPercentage),
+                );
 
               if (properties.isEmpty) {
                 return _buildEmpty(context);
