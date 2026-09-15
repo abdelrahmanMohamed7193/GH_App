@@ -165,8 +165,13 @@ class CompanyServicesSectionWidget extends StatelessWidget {
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
-                    CustomNetWorkImage(  imageUrl: service.imagePath!,
-                        raduis: 0),
+                    CustomNetWorkImage(
+                      imageUrl: service.imagePath!,
+                      width: 118.w,
+                      height: 88.h,
+                      fit: BoxFit.cover,
+                      raduis: 0,
+                    ),
                     Container(
                       decoration: BoxDecoration(
                         gradient: LinearGradient(
