@@ -125,86 +125,97 @@ class _HomeViewState extends State<HomeView>
 
     return Padding(
       padding: EdgeInsetsDirectional.only(top: 12.h, bottom: 6.h),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // 1. Search Bar Section (Fixed at top)
-          Padding(
-            padding: EdgeInsetsDirectional.symmetric(horizontal: 16.w),
-            child: HomeSearchBarWidget(
-              readOnly: true,
-              onTap: () {
-                context.read<LayoutCubit>().changeBottomNav(1, context);
-              },
-            ),
-          ),
-          SizedBox(height: 12.h),
+      child: RefreshIndicator(
+        onRefresh: () async {
+          await _homeCubit.refreshProperties();
+        },
+        color: AppColors.primary,
+        child: SingleChildScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // 1. Search Bar Section (Fixed at top)
+              Padding(
+                padding: EdgeInsetsDirectional.symmetric(horizontal: 16.w),
+                child: HomeSearchBarWidget(
+                  readOnly: true,
+                  onTap: () {
+                    context.read<LayoutCubit>().changeBottomNav(1, context);
+                  },
+                ),
+              ),
+              SizedBox(height: 12.h),
 
-          // 2. Company Services Section (Fixed at top)
-          CompanyServicesSectionWidget(
-            onSeeAllTap: () {
-              context.pushNamed(Routes.allCompanyServices);
-            },
-            onServiceTap: (service) {
-              context.pushNamed(
-                Routes.properties,
-                arguments: {
-                  "categoryName": service.title,
-                  "value": service.value,
+              // 2. Company Services Section (Fixed at top)
+              CompanyServicesSectionWidget(
+                onSeeAllTap: () {
+                  context.pushNamed(Routes.allCompanyServices);
                 },
-              );
-            },
-          ),
-          SizedBox(height: 3.h),
-
-          // 3. Special Offers Section
-          Expanded(
-            child: BlocProvider.value(
-              value: _homeCubit,
-              child: BlocBuilder<PropertiesCubit, PropertiesState>(
-                builder: (context, state) {
-                final offers = _filterAndSortOffers(
-                  context.read<PropertiesCubit>().properties,
-                );
-                if (offers.isNotEmpty) _lastOffers = offers;
-                final display = offers.isNotEmpty ? offers : _lastOffers;
-
-                if (display.isEmpty) {
-                  if (state is PropertiesLoading) {
-                    return _buildOffersShimmer();
-                  }
-                  return const SizedBox.shrink();
-                }
-
-                return SpecialOffersSectionWidget(
-                  properties: display,
-                  onPropertyTap: (property) {
-                    context.pushNamed(
-                      Routes.popularHomeDetails,
-                      arguments: {'propertyId': property.id},
-                    );
-                  },
-                  onSeeAllTap: () {
-                    context.pushNamed(Routes.specialOffers);
-                  },
-                );
+                onServiceTap: (service) {
+                  context.pushNamed(
+                    Routes.properties,
+                    arguments: {
+                      "categoryName": service.title,
+                      "value": service.value,
+                    },
+                  );
                 },
               ),
-            ),
-          ),
-          SizedBox(height: 7.h),
+              SizedBox(height: 3.h),
 
-          Padding(
-            padding: EdgeInsetsDirectional.symmetric(horizontal: 16.w),
-            child: SellRentBannerWidget(
-              onListNowTap: () {
-                final service = CompanyServicesSectionWidget.defaultServices
-                    .firstWhere((s) => s.id == 6);
-                context.pushNamed(Routes.listProperty, arguments: service);
-              },
-            ),
+              // 3. Special Offers Section
+              SizedBox(
+                height: 300.h,
+                child: BlocProvider.value(
+                  value: _homeCubit,
+                  child: BlocBuilder<PropertiesCubit, PropertiesState>(
+                    builder: (context, state) {
+                    if (state is PropertiesLoading) {
+                      return _buildOffersShimmer();
+                    }
+
+                    final offers = _filterAndSortOffers(
+                      context.read<PropertiesCubit>().properties,
+                    );
+                    if (offers.isNotEmpty) _lastOffers = offers;
+                    final display = offers.isNotEmpty ? offers : _lastOffers;
+
+                    if (display.isEmpty) {
+                      return const SizedBox.shrink();
+                    }
+
+                    return SpecialOffersSectionWidget(
+                      properties: display,
+                      onPropertyTap: (property) {
+                        context.pushNamed(
+                          Routes.popularHomeDetails,
+                          arguments: {'propertyId': property.id},
+                        );
+                      },
+                      onSeeAllTap: () {
+                        context.pushNamed(Routes.specialOffers);
+                      },
+                    );
+                    },
+                  ),
+                ),
+              ),
+              SizedBox(height: 7.h),
+
+              Padding(
+                padding: EdgeInsetsDirectional.symmetric(horizontal: 16.w),
+                child: SellRentBannerWidget(
+                  onListNowTap: () {
+                    final service = CompanyServicesSectionWidget.defaultServices
+                        .firstWhere((s) => s.id == 6);
+                    context.pushNamed(Routes.listProperty, arguments: service);
+                  },
+                ),
+              ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }
