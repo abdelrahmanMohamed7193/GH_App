@@ -1,3 +1,5 @@
+import 'package:aqarat/core/app_services/local_services/cache_helper.dart';
+import 'package:aqarat/core/app_services/local_services/cache_token.dart';
 import 'package:aqarat/core/app_services/remote_services/service_locator.dart';
 import 'package:aqarat/core/constants/app_colors.dart';
 import 'package:aqarat/core/extensions/navigation_extension.dart';
@@ -486,6 +488,18 @@ class _ProfileViewContent extends StatelessWidget {
     );
   }
 
+  Future<void> _logout(BuildContext context) async {
+    await CacheTokenManger.clearUserToken();
+    await CacheHelper.clearAll();
+    if (context.mounted) {
+      Navigator.pushNamedAndRemoveUntil(
+        context,
+        Routes.login,
+        (route) => false,
+      );
+    }
+  }
+
   Future<void> _launchUrl(String url) async {
     final uri = Uri.parse(url);
     if (await canLaunchUrl(uri)) {
@@ -510,7 +524,7 @@ class _ProfileViewContent extends StatelessWidget {
         top: false,
         child: CustomButton(
           text: context.tr(LangKeys.logout),
-          onPressed: () {},
+          onPressed: () => _logout(context),
         ),
       ),
     );

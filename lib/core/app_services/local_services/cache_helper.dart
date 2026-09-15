@@ -39,4 +39,8 @@ class CacheHelper {
     await removeData(key: "userId");
     await removeData(key: "userPhone");
   }
+
+  static Future<bool> clearAll() async {
+    return await sharedPreferences.clear();
+  }
 }
