@@ -30,6 +30,9 @@ class CacheHelper {
     return await sharedPreferences.remove(key);
   }
 
+  static bool get hasSeenOnboarding =>
+      getData(key: 'hasSeenOnBoarding') == true;
+
   static Future<void> clearUserData() async {
     await removeData(key: "otp");
     await removeData(key: "userEmail");

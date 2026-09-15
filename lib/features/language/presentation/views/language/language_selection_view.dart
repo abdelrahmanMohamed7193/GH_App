@@ -1,3 +1,4 @@
+import 'package:aqarat/core/app_services/local_services/cache_helper.dart';
 import 'package:aqarat/core/constants/app_assets.dart';
 import 'package:aqarat/core/constants/app_colors.dart';
 import 'package:aqarat/core/router/app_routes.dart';
@@ -73,7 +74,9 @@ class LanguageSelectionView extends StatelessWidget {
                     onPressed: () {
                       Navigator.pushReplacementNamed(
                         context,
-                        Routes.onboarding,
+                        CacheHelper.hasSeenOnboarding
+                            ? Routes.login
+                            : Routes.onboarding,
                       );
                     },
                   ),
