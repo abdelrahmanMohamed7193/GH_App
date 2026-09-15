@@ -2,20 +2,20 @@ import 'package:aqarat/features/properties/data/models/properties_model.dart';
 
 class PropertyModel {
   final int id;
-  final String price;
+  final dynamic price;
   final String location;
-  final int beds;
-  final int baths;
-  final double area;
+  final dynamic beds;
+  final dynamic baths;
+  final dynamic area;
   final String status;
   final String imagePath;
   final bool isFavorite;
   final bool hasOffer;
-  final double offerPercentage;
+  final dynamic offerPercentage;
   final bool isBooked;
-  final int? nightsMinStay;
-  final int? academicTermDuration;
-  final int? seatsCapacity;
+  final dynamic nightsMinStay;
+  final dynamic academicTermDuration;
+  final dynamic seatsCapacity;
   final String category;
   final String listingType;
 

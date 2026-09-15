@@ -1,11 +1,13 @@
 import 'dart:io';
 
+import 'package:aqarat/core/app_services/local_services/cache_token.dart';
+import 'package:aqarat/core/router/app_routes.dart';
+import 'package:aqarat/main.dart';
 import 'package:dio/dio.dart';
 import 'package:dio/io.dart';
 import 'package:flutter/foundation.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
-import '../local_services/cache_token.dart';
 import 'end_points.dart';
 
 class ApiService {
@@ -56,6 +58,16 @@ class ApiService {
           if (error.response != null) {
             debugPrint("❌ [RESPONSE DATA] ${error.response?.data}");
           }
+
+          // Handle 401 Unauthorized - Redirect to login
+          if (error.response?.statusCode == 401) {
+            await CacheTokenManger.clearUserToken();
+            AqaratApp.navigatorKey.currentState?.pushNamedAndRemoveUntil(
+              Routes.login,
+              (route) => false,
+            );
+          }
+
           return handler.next(error);
         },
       ),
