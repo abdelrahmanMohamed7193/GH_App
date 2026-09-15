@@ -6,7 +6,6 @@ import 'package:intl/intl.dart';
 import '../../../../../core/constants/app_colors.dart';
 import '../../../../../core/widgets/custom_text_field.dart';
 import '../../view_model/properties_details_cubit.dart';
-import '../../view_model/properties_details_states.dart';
 
 class BookingBottomSheet extends StatefulWidget {
   const BookingBottomSheet({
@@ -24,7 +23,14 @@ class BookingBottomSheet extends StatefulWidget {
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      builder: (_) => BookingBottomSheet(propertyId: propertyId, cubit: cubit),
+      builder: (sheetContext) => Padding(
+        // Lifts the sheet above the keyboard and lets the inner
+        // SingleChildScrollView shrink/scroll so every field stays reachable.
+        padding: EdgeInsets.only(
+          bottom: MediaQuery.of(sheetContext).viewInsets.bottom,
+        ),
+        child: BookingBottomSheet(propertyId: propertyId, cubit: cubit),
+      ),
     );
   }
 
@@ -35,6 +41,9 @@ class BookingBottomSheet extends StatefulWidget {
 class _BookingBottomSheetState extends State<BookingBottomSheet> {
   late final TextEditingController _notesController;
   late final TextEditingController _phoneController;
+  late final ScrollController _scrollController;
+  late final FocusNode _phoneFocusNode;
+  late final FocusNode _notesFocusNode;
   DateTime? _checkInDate;
   DateTime? _checkOutDate;
   bool _isLoading = false;
@@ -44,12 +53,32 @@ class _BookingBottomSheetState extends State<BookingBottomSheet> {
     super.initState();
     _notesController = TextEditingController();
     _phoneController = TextEditingController();
+    _scrollController = ScrollController();
+    _phoneFocusNode = FocusNode()..addListener(_scrollToFocusedField);
+    _notesFocusNode = FocusNode()..addListener(_scrollToFocusedField);
+  }
+
+  /// When the keyboard opens for a field, scroll the sheet so the
+  /// focused field stays visible above the keyboard.
+  void _scrollToFocusedField() {
+    if (!_phoneFocusNode.hasFocus && !_notesFocusNode.hasFocus) return;
+    Future.delayed(const Duration(milliseconds: 350), () {
+      if (!mounted || !_scrollController.hasClients) return;
+      _scrollController.animateTo(
+        _scrollController.position.maxScrollExtent,
+        duration: const Duration(milliseconds: 250),
+        curve: Curves.easeOut,
+      );
+    });
   }
 
   @override
   void dispose() {
     _notesController.dispose();
     _phoneController.dispose();
+    _scrollController.dispose();
+    _phoneFocusNode.dispose();
+    _notesFocusNode.dispose();
     super.dispose();
   }
 
@@ -148,6 +177,7 @@ class _BookingBottomSheetState extends State<BookingBottomSheet> {
           _buildHeader(),
           Flexible(
             child: SingleChildScrollView(
+              controller: _scrollController,
               padding: EdgeInsets.symmetric(horizontal: 20.w),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -172,6 +202,7 @@ class _BookingBottomSheetState extends State<BookingBottomSheet> {
                   SizedBox(height: 8.h),
                   CustomTextField(
                     controller: _phoneController,
+                    focusNode: _phoneFocusNode,
                     hintText: 'Enter your phone number',
                     prefixIcon: Icons.phone_outlined,
                     keyboardType: TextInputType.phone,
@@ -182,6 +213,7 @@ class _BookingBottomSheetState extends State<BookingBottomSheet> {
                   SizedBox(height: 8.h),
                   CustomTextField(
                     controller: _notesController,
+                    focusNode: _notesFocusNode,
                     hintText: 'Any special requests...',
                     prefixIcon: Icons.note_outlined,
                     maxLines: 3,
