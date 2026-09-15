@@ -40,6 +40,20 @@ bool hasAmount(dynamic value) {
 /// Returns true when [value] is a non-null, non-empty List.
 bool hasList(List? value) => value != null && value.isNotEmpty;
 
+/// Parses a `dynamic` API count field (int, double or numeric String) into
+/// an int, or returns null when it carries no meaningful value
+/// (`null`, zero or unparsable).
+int? parseCount(dynamic value) {
+  if (value == null) return null;
+  if (value is num) return value == 0 ? null : value.toInt();
+  if (value is String) {
+    final parsed = double.tryParse(value.trim());
+    if (parsed == null || parsed == 0) return null;
+    return parsed.toInt();
+  }
+  return null;
+}
+
 /// Converts a `dynamic` API field (String / num / List) into a displayable
 /// trimmed String, or returns null when it carries no meaningful value.
 ///

@@ -206,5 +206,10 @@ class ArLang {
     "chooseLanguageSubtitle": "اختر لغة التطبيق المفضلة لديك",
     "arabic": "العربية",
     "english": "English",
+
+    "features": "المميزات",
+    "nights": "ليالي",
+    "seats": "مقاعد",
+    "capacityLabel": "السعة",
   };
 }

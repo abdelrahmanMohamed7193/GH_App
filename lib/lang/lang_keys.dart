@@ -196,6 +196,11 @@ abstract class LangKeys {
   static const onboardingInvestmentTitle = "onboardingInvestmentTitle";
   static const onboardingInvestmentSubtitle = "onboardingInvestmentSubtitle";
 
+  static const features = "features";
+  static const nights = "nights";
+  static const seats = "seats";
+  static const capacityLabel = "capacityLabel";
+
   static const chooseLanguage = "chooseLanguage";
   static const chooseLanguageSubtitle = "chooseLanguageSubtitle";
   static const arabic = "arabic";

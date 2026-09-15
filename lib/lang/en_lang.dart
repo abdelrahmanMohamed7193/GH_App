@@ -205,5 +205,10 @@ class EnLang {
     "chooseLanguageSubtitle": "Select your preferred app language",
     "arabic": "العربية",
     "english": "English",
+
+    "features": "Features",
+    "nights": "Nights",
+    "seats": "Seats",
+    "capacityLabel": "Capacity",
   };
 }

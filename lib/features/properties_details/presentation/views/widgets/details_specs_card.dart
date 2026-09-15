@@ -1,5 +1,7 @@
 import 'package:aqarat/core/constants/app_colors.dart';
-import 'package:aqarat/features/real_estate/data/models/property_model.dart';
+import 'package:aqarat/core/utils/field_visibility.dart';
+import 'package:aqarat/lang/lang_keys.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -12,6 +14,46 @@ class DetailsSpecsCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final specs = <Widget>[];
+
+    final beds = parseCount(property.bedroomsCount);
+    if (beds != null) {
+      specs.add(
+        _SpecItem(
+          icon: Icons.bed_outlined,
+          value: beds,
+          label: context.tr(LangKeys.bed),
+          color: const Color(0xFF8C7355),
+        ),
+      );
+    }
+
+    final baths = parseCount(property.bathroomsCount);
+    if (baths != null) {
+      specs.add(
+        _SpecItem(
+          icon: Icons.bathtub_outlined,
+          value: baths,
+          label: context.tr(LangKeys.bath),
+          color: const Color(0xFF64748B),
+        ),
+      );
+    }
+
+    final area = parseCount(property.areaInMeters);
+    if (area != null) {
+      specs.add(
+        _SpecItem(
+          icon: Icons.square_foot_rounded,
+          value: area,
+          label: context.tr(LangKeys.sqm),
+          color: const Color(0xFF5A738E),
+        ),
+      );
+    }
+
+    if (specs.isEmpty) return const SizedBox.shrink();
+
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 20.w),
       child: Container(
@@ -24,26 +66,10 @@ class DetailsSpecsCard extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
-            _SpecItem(
-              icon: Icons.bed_outlined,
-              value: 5,
-              label: 'Bed',
-              color: const Color(0xFF8C7355),
-            ),
-            _VerticalDivider(),
-            _SpecItem(
-              icon: Icons.bathtub_outlined,
-              value: 5,
-              label: 'Bath',
-              color: const Color(0xFF64748B),
-            ),
-            _VerticalDivider(),
-            _SpecItem(
-              icon: Icons.square_foot_rounded,
-              value: (property.areaInMeters ?? 0).toInt(),
-              label: 'Sq.m',
-              color: const Color(0xFF5A738E),
-            ),
+            for (var i = 0; i < specs.length; i++) ...[
+              if (i > 0) _VerticalDivider(),
+              specs[i],
+            ],
           ],
         ),
       ),

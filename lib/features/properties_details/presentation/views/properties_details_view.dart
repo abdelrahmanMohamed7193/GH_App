@@ -9,6 +9,7 @@ import 'package:aqarat/features/properties_details/presentation/view_model/prope
 import 'package:aqarat/features/properties_details/presentation/views/widgets/booking_bottom_sheet.dart';
 import 'package:aqarat/features/properties_details/presentation/views/widgets/details_bottom_bar.dart';
 import 'package:aqarat/features/properties_details/presentation/views/widgets/details_description_section.dart';
+import 'package:aqarat/features/properties_details/presentation/views/widgets/details_features_section.dart';
 import 'package:aqarat/features/properties_details/presentation/views/widgets/details_image_header.dart';
 import 'package:aqarat/features/properties_details/presentation/views/widgets/details_location_card.dart';
 import 'package:aqarat/features/properties_details/presentation/views/widgets/details_specs_card.dart';
@@ -255,6 +256,7 @@ class PropertiesDetailsView extends StatelessWidget {
                                 SizedBox(height: 24.h),
                                 DetailsDescriptionSection(property: property),
                                 SizedBox(height: 24.h),
+                                DetailsFeaturesSection(property: property),
                                 DetailsLocationCard(property: property),
                                 SizedBox(height: 120.h),
                               ],
