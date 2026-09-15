@@ -140,7 +140,7 @@ class PropertyModel {
       price: item.price?.toString() ?? '',
       location: item.city ?? item.address ?? '',
       beds: item.bedroomsCount ?? 0,
-      baths: 0,
+      baths: item.bathroomsCount ?? 0,
       area: toDouble(item.areaInMeters),
       status: item.status ?? '',
       imagePath: firstImage,

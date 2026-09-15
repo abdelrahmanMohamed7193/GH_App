@@ -1,6 +1,5 @@
 import 'package:aqarat/core/app_services/remote_services/service_locator.dart';
 import 'package:aqarat/core/constants/app_colors.dart';
-import 'package:aqarat/core/constants/app_properties.dart';
 import 'package:aqarat/core/extensions/navigation_extension.dart';
 import 'package:aqarat/core/router/app_routes.dart';
 import 'package:aqarat/features/company_services/data/models/service_model.dart';
@@ -8,6 +7,9 @@ import 'package:aqarat/features/fav/data/models/fav_model.dart';
 import 'package:aqarat/features/fav/presentation/view_model/fav_cubit.dart';
 import 'package:aqarat/features/fav/presentation/view_model/fav_states.dart';
 import 'package:aqarat/features/fav/presentation/views/widgets/favorites_loader.dart';
+import 'package:aqarat/features/properties/data/models/properties_model.dart';
+import 'package:aqarat/features/properties/presentation/widgets/category_section_body.dart';
+import 'package:aqarat/features/real_estate/data/models/property_model.dart';
 import 'package:aqarat/features/real_estate/presentation/views/widgets/real_estate_card.dart';
 import 'package:aqarat/lang/lang_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -33,78 +35,63 @@ class RealEstateView extends StatelessWidget {
       effectiveShowOffers = args;
     }
 
-    final properties = effectiveShowOffers
-        ? AppProperties.defaultProperties
-            .where((p) => p.hasOffer)
-            .toList()
-        : AppProperties.defaultProperties;
-
     return BlocProvider<FavCubit>.value(
       value: getIt<FavCubit>(),
       child: FavoritesLoader(
         child: Scaffold(
           backgroundColor: AppColors.scaffoldBackground,
-          body: Column(
-            children: [
-              _buildAppBar(context, service, properties.length),
-              Expanded(
-                child: LayoutBuilder(
-                  builder: (context, constraints) {
-                    final crossAxisCount = constraints.maxWidth > 600 ? 3 : 2;
-                    return Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 16.w),
-                      child: GridView.builder(
-                        physics: const BouncingScrollPhysics(),
-                        padding: EdgeInsets.only(top: 16.h, bottom: 24.h),
-                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: crossAxisCount,
-                          mainAxisSpacing: 14.h,
-                          crossAxisSpacing: 14.w,
-                          childAspectRatio: 0.63,
-                        ),
-                        itemCount: properties.length,
-                        itemBuilder: (context, index) {
-                          final property = properties[index];
-                          return BlocBuilder<FavCubit, FavState>(
-                            builder: (context, favState) {
-                              final favCubit = context.read<FavCubit>();
-                              final isFav = favCubit.isFavorite(property.id);
+          body: CategorySectionBody(
+            category: 'Luxury',
+            showOffersOnly: effectiveShowOffers,
+            childAspectRatio: 0.63,
+            appBarBuilder: (ctx, count) => _buildAppBar(ctx, service, count),
+            cardBuilder: (ctx, item) {
+              return BlocBuilder<FavCubit, FavState>(
+                builder: (ctx, favState) {
+                  final favCubit = ctx.read<FavCubit>();
+                  final mapped = PropertyModel.fromItems(item);
+                  final isFav = favCubit.isFavorite(mapped.id);
 
-                              return RealEstateCard(
-                                property: property.copyWith(isFavorite: isFav),
-                                isGrid: true,
-                                onTap: () {
-                                  context.pushNamed(
-                                    Routes.popularHomeDetails,
-                                    arguments: {
-                                      'propertyId': property.id,
-                                    },
-                                  );
-                                },
-                                onFavoriteTap: () {
-                                  favCubit.toggleFavorite(
-                                    FavModel(
-                                      id: property.id,
-                                      title: property.location,
-                                      status: property.status,
-                                      price: property.price,
-                                      city: property.location,
-                                    ),
-                                  );
-                                },
-                              );
-                            },
-                          );
+                  return RealEstateCard(
+                    property: mapped.copyWith(isFavorite: isFav),
+                    isGrid: true,
+                    onTap: () {
+                      if (item.id == null) return;
+                      ctx.pushNamed(
+                        Routes.popularHomeDetails,
+                        arguments: {
+                          'propertyId': item.id,
                         },
-                      ),
-                    );
-                  },
-                ),
-              ),
-            ],
+                      );
+                    },
+                    onFavoriteTap: () {
+                      favCubit.toggleFavorite(
+                        _toFavModel(item),
+                      );
+                    },
+                  );
+                },
+              );
+            },
           ),
         ),
       ),
+    );
+  }
+
+  FavModel _toFavModel(Items item) {
+    return FavModel(
+      id: item.id,
+      title: item.title,
+      description: item.description,
+      category: item.category,
+      status: item.status,
+      price: item.price,
+      city: item.city,
+      address: item.address,
+      areaInMeters: item.areaInMeters,
+      createdAt: item.createdAt,
+      imageUrls: item.imageUrls?.map((e) => e.toString()).toList(),
     );
   }
 
@@ -145,7 +132,7 @@ class RealEstateView extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  title.split('\n').first,
+                  LangKeys.realEstate.tr(),
                   style: TextStyle(
                     fontSize: 18.sp,
                     fontWeight: FontWeight.bold,

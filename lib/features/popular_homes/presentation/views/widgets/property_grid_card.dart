@@ -1,4 +1,5 @@
 import 'package:aqarat/core/constants/app_colors.dart';
+import 'package:aqarat/core/utils/field_visibility.dart';
 import 'package:aqarat/features/real_estate/data/models/property_model.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
@@ -96,8 +97,7 @@ class PropertyGridCard extends StatelessWidget {
   }
 
   Widget _buildStatusBadge() {
-    final displayStatus =
-        property.status.isNotEmpty ? property.status : 'For Buy';
+    if (!hasText(property.status)) return const SizedBox.shrink();
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
       decoration: BoxDecoration(
@@ -105,7 +105,7 @@ class PropertyGridCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(14.r),
       ),
       child: Text(
-        displayStatus,
+        property.status,
         style: TextStyle(
           fontSize: 10.sp,
           fontWeight: FontWeight.bold,
@@ -137,6 +137,36 @@ class PropertyGridCard extends StatelessWidget {
   }
 
   Widget _buildInfo() {
+    final showPrice = hasPriceText(property.price);
+    final showLocation = hasText(property.location);
+    final specs = <Widget>[];
+    if (hasCount(property.beds)) {
+      specs.add(
+        _buildSpecItem(
+          icon: Icons.bed_outlined,
+          text: '${property.beds} Bed',
+          color: AppColors.specBed,
+        ),
+      );
+    }
+    if (hasCount(property.baths)) {
+      specs.add(
+        _buildSpecItem(
+          icon: Icons.bathtub_outlined,
+          text: '${property.baths} Bath',
+          color: AppColors.specBath,
+        ),
+      );
+    }
+    if (property.area > 0) {
+      specs.add(
+        _buildSpecItem(
+          icon: Icons.square_foot_rounded,
+          text: '${property.area.toInt()} sqm',
+          color: AppColors.specArea,
+        ),
+      );
+    }
     return Expanded(
       flex: 4,
       child: Padding(
@@ -145,59 +175,51 @@ class PropertyGridCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(
-              property.price,
-              style: TextStyle(
-                fontSize: 15.sp,
-                fontWeight: FontWeight.bold,
-                color: AppColors.primary,
-                fontFamily: 'Cairo',
-              ),
-            ),
-            Row(
-              children: [
-                Icon(
-                  Icons.location_on_rounded,
-                  size: 13.sp,
-                  color: AppColors.textSecondary,
+            if (showPrice)
+              Text(
+                property.price,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 15.sp,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.primary,
+                  fontFamily: 'Cairo',
                 ),
-                SizedBox(width: 2.w),
-                Expanded(
-                  child: Text(
-                    property.location,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 11.sp,
-                      color: AppColors.textSecondary,
-                      fontFamily: 'Cairo',
+              ),
+            if (showLocation)
+              Row(
+                children: [
+                  Icon(
+                    Icons.location_on_rounded,
+                    size: 13.sp,
+                    color: AppColors.textSecondary,
+                  ),
+                  SizedBox(width: 2.w),
+                  Expanded(
+                    child: Text(
+                      property.location,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 11.sp,
+                        color: AppColors.textSecondary,
+                        fontFamily: 'Cairo',
+                      ),
                     ),
                   ),
-                ),
-              ],
-            ),
-            Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                _buildSpecItem(
-                  icon: Icons.bed_outlined,
-                  text: '${property.beds} Bed',
-                  color: AppColors.specBed,
-                ),
-                SizedBox(width: 6.w),
-                _buildSpecItem(
-                  icon: Icons.bathtub_outlined,
-                  text: '${property.baths} Bath',
-                  color: AppColors.specBath,
-                ),
-                SizedBox(width: 6.w),
-                _buildSpecItem(
-                  icon: Icons.square_foot_rounded,
-                  text: '${property.area.toInt()} sqm',
-                  color: AppColors.specArea,
-                ),
-              ],
-            ),
+                ],
+              ),
+            if (specs.isNotEmpty)
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  for (var i = 0; i < specs.length; i++) ...[
+                    if (i > 0) SizedBox(width: 6.w),
+                    specs[i],
+                  ],
+                ],
+              ),
           ],
         ),
       ),

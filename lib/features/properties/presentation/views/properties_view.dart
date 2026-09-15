@@ -171,6 +171,7 @@ class _PropertiesViewState extends State<PropertiesView> {
     String? title,
   }) {
     final items = properties.items ?? [];
+    final resolvedTitle = title ?? widget.categoryName;
 
     // =======================================================
     // Empty
@@ -182,7 +183,7 @@ class _PropertiesViewState extends State<PropertiesView> {
           _buildTopBar(
             context,
             properties.totalCount ?? 0,
-              title.toString(),
+            resolvedTitle,
           ),
           Expanded(
             child: _buildEmpty(),
@@ -199,7 +200,8 @@ class _PropertiesViewState extends State<PropertiesView> {
       children: [
         _buildTopBar(
           context,
-          properties.totalCount ?? items.length,   widget.categoryName
+          properties.totalCount ?? items.length,
+          resolvedTitle,
         ),
 
         Expanded(
@@ -406,7 +408,7 @@ class _PropertiesViewState extends State<PropertiesView> {
               CrossAxisAlignment.start,
               children: [
                 Text(
-                  title,
+                  context.tr(title),
                   style: TextStyle(
                     fontSize: 18.sp,
                     fontWeight: FontWeight.bold,
@@ -418,8 +420,7 @@ class _PropertiesViewState extends State<PropertiesView> {
                 SizedBox(height: 2.h),
 
                 Text(
-                  context.tr(LangKeys.propertiesCount,
-                      namedArgs: {'count': count.toString()}),
+                  '$count ${context.tr(title)}',
                   style: TextStyle(
                     fontSize: 12.sp,
                     color: AppColors.textSecondary,

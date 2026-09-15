@@ -1,5 +1,6 @@
 import 'package:aqarat/core/app_services/remote_services/end_points.dart';
 import 'package:aqarat/core/constants/app_colors.dart';
+import 'package:aqarat/core/utils/field_visibility.dart';
 import 'package:aqarat/core/widgets/custom_cached_network_image.dart';
 import 'package:aqarat/features/real_estate/data/models/property_model.dart';
 import 'package:flutter/material.dart';
@@ -52,6 +53,18 @@ class RealEstateCard extends StatelessWidget {
   }
 
   Widget _buildImage() {
+    if (!hasText(property.imagePath)) {
+      return Container(
+        color: AppColors.primarySoft,
+        child: Center(
+          child: Icon(
+            Icons.home_work_outlined,
+            color: AppColors.primary,
+            size: 48.sp,
+          ),
+        ),
+      );
+    }
     return CustomNetWorkImage(
       imageUrl: "${EndPoints.imageStorage}/${property.imagePath}",
       fit: BoxFit.cover,
@@ -77,18 +90,26 @@ class RealEstateCard extends StatelessWidget {
   }
 
   Widget _buildTopBar() {
+    final badgeLabel = hasText(property.listingType)
+        ? property.listingType
+        : (hasText(property.status) ? property.status : null);
     return PositionedDirectional(
       top: 12.h,
       start: 12.w,
       end: 12.w,
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [_buildStatusBadge(), _buildFavoriteButton()],
+        mainAxisAlignment: badgeLabel == null
+            ? MainAxisAlignment.end
+            : MainAxisAlignment.spaceBetween,
+        children: [
+          if (badgeLabel != null) _buildStatusBadge(badgeLabel),
+          _buildFavoriteButton(),
+        ],
       ),
     );
   }
 
-  Widget _buildStatusBadge() {
+  Widget _buildStatusBadge(String label) {
     return Container(
       padding: EdgeInsetsDirectional.symmetric(
         horizontal: isGrid ? 8.w : 12.w,
@@ -104,7 +125,7 @@ class RealEstateCard extends StatelessWidget {
           Icon(Icons.star_rounded, size: 17.sp, color: Colors.amber.shade700),
           SizedBox(width: 4.w),
           Text(
-            property.listingType,
+            label,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
@@ -141,77 +162,116 @@ class RealEstateCard extends StatelessWidget {
     );
   }
 
+  bool get _hasVisibleSpecs =>
+      hasCount(property.beds) ||
+      hasCount(property.baths) ||
+      property.area > 0;
+
   Widget _buildPriceAndLocation() {
+    final showPrice = hasPriceText(property.price);
+    final showLocation = hasText(property.location);
+    if (!showPrice && !showLocation) return const SizedBox.shrink();
     return PositionedDirectional(
       start: 12.w,
-      bottom: 58.h,
+      bottom: _hasVisibleSpecs ? 58.h : 12.h,
       end: 12.w,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Container(
-            padding: EdgeInsetsDirectional.symmetric(
-              horizontal: 12.w,
-              vertical: 5.h,
-            ),
-            decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.92),
-              borderRadius: BorderRadius.circular(16.r),
-            ),
-            child: Text(
-              property.price,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontSize: isGrid ? 10.sp : 13.sp,
-                fontWeight: FontWeight.bold,
-                color: AppColors.textPrimary,
-                fontFamily: 'Cairo',
+          if (showPrice)
+            Container(
+              padding: EdgeInsetsDirectional.symmetric(
+                horizontal: 12.w,
+                vertical: 5.h,
+              ),
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.92),
+                borderRadius: BorderRadius.circular(16.r),
+              ),
+              child: Text(
+                property.price,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: isGrid ? 10.sp : 13.sp,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.textPrimary,
+                  fontFamily: 'Cairo',
+                ),
               ),
             ),
-          ),
-          SizedBox(height: 6.h),
-          Container(
-            padding: EdgeInsetsDirectional.symmetric(
-              horizontal: 10.w,
-              vertical: 5.h,
-            ),
-            decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.92),
-              borderRadius: BorderRadius.circular(16.r),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(
-                  Icons.location_on_rounded,
-                  size: 13.sp,
-                  color: AppColors.textPrimary,
-                ),
-                SizedBox(width: 4.w),
-                Flexible(
-                  child: Text(
-                    property.location,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: isGrid ? 9.sp : 11.sp,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.textPrimary,
-                      fontFamily: 'Cairo',
+          if (showPrice && showLocation) SizedBox(height: 6.h),
+          if (showLocation)
+            Container(
+              padding: EdgeInsetsDirectional.symmetric(
+                horizontal: 10.w,
+                vertical: 5.h,
+              ),
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.92),
+                borderRadius: BorderRadius.circular(16.r),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    Icons.location_on_rounded,
+                    size: 13.sp,
+                    color: AppColors.textPrimary,
+                  ),
+                  SizedBox(width: 4.w),
+                  Flexible(
+                    child: Text(
+                      property.location,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: isGrid ? 9.sp : 11.sp,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.textPrimary,
+                        fontFamily: 'Cairo',
+                      ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
         ],
       ),
     );
   }
 
   Widget _buildSpecsBar() {
+    final specs = <Widget>[];
+    if (hasCount(property.beds)) {
+      specs.add(
+        _buildSpecItem(
+          icon: Icons.bed_outlined,
+          text: '${property.beds} Bed',
+          color: AppColors.specBed,
+        ),
+      );
+    }
+    if (hasCount(property.baths)) {
+      specs.add(
+        _buildSpecItem(
+          icon: Icons.bathtub_outlined,
+          text: '${property.baths} Bath',
+          color: AppColors.specBath,
+        ),
+      );
+    }
+    if (property.area > 0) {
+      specs.add(
+        _buildSpecItem(
+          icon: Icons.square_foot_rounded,
+          text: '${property.area.toInt()} sqm',
+          color: AppColors.specArea,
+        ),
+      );
+    }
+    if (specs.isEmpty) return const SizedBox.shrink();
     return PositionedDirectional(
       start: 13.w,
       end: 13.w,
@@ -230,23 +290,10 @@ class RealEstateCard extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
-              _buildSpecItem(
-                icon: Icons.bed_outlined,
-                text: '${property.beds} Bed',
-                color: AppColors.specBed,
-              ),
-              _buildDivider(),
-              _buildSpecItem(
-                icon: Icons.bathtub_outlined,
-                text: '${property.baths} Bath',
-                color: AppColors.specBath,
-              ),
-              _buildDivider(),
-              _buildSpecItem(
-                icon: Icons.square_foot_rounded,
-                text: '${property.area.toInt()} sqm',
-                color: AppColors.specArea,
-              ),
+              for (var i = 0; i < specs.length; i++) ...[
+                if (i > 0) _buildDivider(),
+                specs[i],
+              ],
             ],
           ),
         ),

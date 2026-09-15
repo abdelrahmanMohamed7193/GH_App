@@ -1,4 +1,5 @@
 import 'package:aqarat/core/constants/app_colors.dart';
+import 'package:aqarat/core/widgets/custom_cached_network_image.dart';
 import 'package:aqarat/features/company_services/data/models/service_model.dart';
 import 'package:aqarat/lang/lang_keys.dart';
 import 'package:cached_network_image/cached_network_image.dart';
@@ -164,34 +165,8 @@ class CompanyServicesSectionWidget extends StatelessWidget {
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
-                    if (service.imagePath != null &&
-                        service.imagePath!.startsWith('http'))
-                      CachedNetworkImage(
-                        imageUrl: service.imagePath!,
-                        fit: BoxFit.cover,
-                        placeholder: (context, url) => Shimmer.fromColors(
-                          baseColor: Colors.grey.shade300,
-                          highlightColor: Colors.grey.shade100,
-                          child: Container(color: Colors.white),
-                        ),
-                        errorWidget: (context, url, error) => Container(
-                          color: AppColors.primarySoft,
-                          child: Icon(
-                            _getServiceIcon(service.icon),
-                            color: AppColors.primary,
-                            size: 30.sp,
-                          ),
-                        ),
-                      )
-                    else
-                      Container(
-                        color: AppColors.primarySoft,
-                        child: Icon(
-                          _getServiceIcon(service.icon),
-                          color: AppColors.primary,
-                          size: 30.sp,
-                        ),
-                      ),
+                    CustomNetWorkImage(  imageUrl: service.imagePath!,
+                        raduis: 0),
                     Container(
                       decoration: BoxDecoration(
                         gradient: LinearGradient(

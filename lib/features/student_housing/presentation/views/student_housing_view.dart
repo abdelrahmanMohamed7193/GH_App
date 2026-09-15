@@ -1,9 +1,10 @@
 import 'package:aqarat/core/constants/app_colors.dart';
-import 'package:aqarat/core/constants/app_properties.dart';
 import 'package:aqarat/core/extensions/navigation_extension.dart';
 import 'package:aqarat/core/router/app_routes.dart';
 import 'package:aqarat/features/company_services/data/models/service_model.dart';
 import 'package:aqarat/features/popular_homes/presentation/views/widgets/property_grid_card.dart';
+import 'package:aqarat/features/properties/presentation/widgets/category_section_body.dart';
+import 'package:aqarat/features/real_estate/data/models/property_model.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -17,49 +18,28 @@ class StudentHousingView extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: AppColors.scaffoldBackground,
-      body: Column(
-        children: [
-          _buildAppBar(context, service),
-          Expanded(
-            child: LayoutBuilder(
-              builder: (context, constraints) {
-                final crossAxisCount = constraints.maxWidth > 600 ? 3 : 2;
-                return Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 16.w),
-                  child: GridView.builder(
-                    physics: const BouncingScrollPhysics(),
-                    padding: EdgeInsets.only(top: 16.h, bottom: 24.h),
-                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: crossAxisCount,
-                      mainAxisSpacing: 14.h,
-                      crossAxisSpacing: 14.w,
-                      childAspectRatio: 0.68,
-                    ),
-                    itemCount: AppProperties.defaultProperties.length,
-                    itemBuilder: (context, index) {
-                      final property = AppProperties.defaultProperties[index];
-                      return PropertyGridCard(
-                        property: property,
-                        onTap: () {
-                          context.pushNamed(
-                            Routes.popularHomeDetails,
-                            arguments: property,
-                          );
-                        },
-                        onFavoriteTap: () {},
-                      );
-                    },
-                  ),
-                );
-              },
-            ),
-          ),
-        ],
+      body: CategorySectionBody(
+        category: 'StudentHousing',
+        childAspectRatio: 0.68,
+        appBarBuilder: (ctx, count) => _buildAppBar(ctx, service, count),
+        cardBuilder: (ctx, item) {
+          return PropertyGridCard(
+            property: PropertyModel.fromItems(item),
+            onTap: () {
+              if (item.id == null) return;
+              ctx.pushNamed(
+                Routes.popularHomeDetails,
+                arguments: {'propertyId': item.id},
+              );
+            },
+            onFavoriteTap: () {},
+          );
+        },
       ),
     );
   }
 
-  Widget _buildAppBar(BuildContext context, ServiceModel? service) {
+  Widget _buildAppBar(BuildContext context, ServiceModel? service, int count) {
     final title = service?.title.tr() ?? 'Student Housing';
     return Container(
       padding: EdgeInsets.fromLTRB(16.w, 48.h, 16.w, 16.h),
@@ -106,7 +86,7 @@ class StudentHousingView extends StatelessWidget {
                 ),
                 SizedBox(height: 2.h),
                 Text(
-                  '${AppProperties.defaultProperties.length} properties',
+                  '$count properties',
                   style: TextStyle(
                     fontSize: 12.sp,
                     color: AppColors.textSecondary,
