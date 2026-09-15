@@ -6,6 +6,7 @@ import 'package:aqarat/features/fav/presentation/view_model/fav_cubit.dart';
 import 'package:aqarat/features/fav/presentation/view_model/fav_states.dart';
 import 'package:aqarat/features/fav/presentation/views/widgets/favorites_loader.dart';
 import 'package:aqarat/features/home/presentation/views/widgets/home_offer_badge.dart';
+import 'package:aqarat/features/properties/data/repos/properties_repos_impl.dart';
 import 'package:aqarat/features/properties/presentation/view_model/properties_cubit.dart';
 import 'package:aqarat/features/properties/presentation/view_model/properties_states.dart';
 import 'package:aqarat/features/real_estate/data/models/property_model.dart';
@@ -16,8 +17,30 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-class SpecialOffersView extends StatelessWidget {
+class SpecialOffersView extends StatefulWidget {
   const SpecialOffersView({super.key});
+
+  @override
+  State<SpecialOffersView> createState() => _SpecialOffersViewState();
+}
+
+class _SpecialOffersViewState extends State<SpecialOffersView> {
+  /// Dedicated cubit instance so this page always shows the full,
+  /// unfiltered offers list regardless of other screens' filters.
+  late final PropertiesCubit _cubit;
+
+  @override
+  void initState() {
+    super.initState();
+    _cubit = PropertiesCubit(getIt.get<PropertiesRepoImpl>())
+      ..getAllProperties();
+  }
+
+  @override
+  void dispose() {
+    _cubit.close();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -55,11 +78,14 @@ class SpecialOffersView extends StatelessWidget {
           centerTitle: true,
         ),
         body: FavoritesLoader(
-          child: BlocBuilder<PropertiesCubit, PropertiesState>(
-            builder: (context, state) {
-              if (state is PropertiesLoading) {
-                return _buildLoading();
-              }
+          child: BlocProvider.value(
+            value: _cubit,
+            child: BlocBuilder<PropertiesCubit, PropertiesState>(
+              builder: (context, state) {
+                if (state is PropertiesLoading ||
+                    state is PropertiesInitial) {
+                  return _buildLoading();
+                }
 
               final allItems = context.read<PropertiesCubit>().properties;
               final filteredItems = allItems.where((item) {
@@ -133,7 +159,8 @@ class SpecialOffersView extends StatelessWidget {
                   },
                 ),
               );
-            },
+              },
+            ),
           ),
         ),
       ),

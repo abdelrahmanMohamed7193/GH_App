@@ -48,7 +48,13 @@ class _LayoutViewState extends State<LayoutView> {
                 ),
                 body: Container(
                   color: AppColors.background,
-                  child: layoutCubit.screens[LayoutCubit.pageIndex],
+                  // IndexedStack keeps every tab mounted, so switching tabs
+                  // no longer disposes their State/Cubits and coming back
+                  // shows the cached data instantly without refetching.
+                  child: IndexedStack(
+                    index: LayoutCubit.pageIndex,
+                    children: layoutCubit.screens,
+                  ),
                 ),
                 bottomNavigationBar: const BottomNavigationBarWidget(),
               ),

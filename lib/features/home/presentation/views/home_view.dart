@@ -1,3 +1,4 @@
+import 'package:aqarat/core/app_services/remote_services/service_locator.dart';
 import 'package:aqarat/core/constants/app_colors.dart';
 import 'package:aqarat/core/extensions/navigation_extension.dart';
 import 'package:aqarat/core/router/app_routes.dart';
@@ -7,6 +8,7 @@ import 'package:aqarat/features/home/presentation/views/widgets/home_search_bar_
 import 'package:aqarat/features/home/presentation/views/widgets/sell_rent_banner_widget.dart';
 import 'package:aqarat/features/layout/presentation/view_model/layout_cubit.dart';
 import 'package:aqarat/features/properties/data/models/properties_model.dart';
+import 'package:aqarat/features/properties/data/repos/properties_repos_impl.dart';
 import 'package:aqarat/features/properties/presentation/view_model/properties_cubit.dart';
 import 'package:aqarat/features/properties/presentation/view_model/properties_states.dart';
 import 'package:aqarat/features/real_estate/data/models/property_model.dart';
@@ -29,21 +31,26 @@ class _HomeViewState extends State<HomeView>
   @override
   bool get wantKeepAlive => true; // تثبيت حالة الشاشة
 
+  /// Dedicated cubit instance for the home offers, isolated from the
+  /// shared one so other screens (categories, filters, search) can never
+  /// wipe or replace the home data while navigating back and forth.
+  late final PropertiesCubit _homeCubit;
+
   /// Last successfully loaded offers, kept as a stable fallback so the
-  /// section doesn't blink out while the shared list is being refreshed
-  /// elsewhere (the refresh momentarily empties the cubit list).
+  /// section doesn't blink out during this cubit's own refresh cycles.
   List<PropertyModel> _lastOffers = const [];
 
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
-      final cubit = context.read<PropertiesCubit>();
-      if (cubit.properties.isEmpty) {
-        cubit.getAllProperties();
-      }
-    });
+    _homeCubit = PropertiesCubit(getIt.get<PropertiesRepoImpl>())
+      ..getAllProperties();
+  }
+
+  @override
+  void dispose() {
+    _homeCubit.close();
+    super.dispose();
   }
 
   /// Filters items with an active offer and sorts them so the biggest
@@ -152,8 +159,10 @@ class _HomeViewState extends State<HomeView>
 
           // 3. Special Offers Section
           Expanded(
-            child: BlocBuilder<PropertiesCubit, PropertiesState>(
-              builder: (context, state) {
+            child: BlocProvider.value(
+              value: _homeCubit,
+              child: BlocBuilder<PropertiesCubit, PropertiesState>(
+                builder: (context, state) {
                 final offers = _filterAndSortOffers(
                   context.read<PropertiesCubit>().properties,
                 );
@@ -179,7 +188,8 @@ class _HomeViewState extends State<HomeView>
                     context.pushNamed(Routes.specialOffers);
                   },
                 );
-              },
+                },
+              ),
             ),
           ),
           SizedBox(height: 7.h),
