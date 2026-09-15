@@ -201,5 +201,10 @@ class ArLang {
     "onboardingInvestmentTitle": "اعرض عقارك واستثمر بنجاح",
     "onboardingInvestmentSubtitle":
         "أضف عقاراتك ليصل لآلاف المستثمرين، أو استثمر في أفضل الفرص المتاحة.",
+
+    "chooseLanguage": "اختر اللغة",
+    "chooseLanguageSubtitle": "اختر لغة التطبيق المفضلة لديك",
+    "arabic": "العربية",
+    "english": "English",
   };
 }

@@ -11,6 +11,10 @@ class AppAssets {
   static const String onboardingInvestment =
       '$imagesPath/onboarding_investment.png';
 
+  static const String flagsPath = 'assets/images/flags';
+  static const String flagEgypt = '$flagsPath/eg.svg';
+  static const String flagUSA = '$flagsPath/us.svg';
+
   static const String svgPath = 'assets/images/svgs';
   static const String profile = '$svgPath/profile-round-1345-svgrepo-com.svg';
   static const String bookings = '$svgPath/booking-svgrepo-com.svg';

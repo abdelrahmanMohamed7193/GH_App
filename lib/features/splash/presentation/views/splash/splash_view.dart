@@ -14,7 +14,9 @@ class SplashView extends StatelessWidget {
       create: (context) => SplashCubit()..initSplash(),
       child: BlocListener<SplashCubit, SplashState>(
         listener: (context, state) {
-          if (state is SplashNavigateToOnboarding) {
+          if (state is SplashNavigateToLanguage) {
+            Navigator.pushReplacementNamed(context, '/language');
+          } else if (state is SplashNavigateToOnboarding) {
             Navigator.pushReplacementNamed(context, '/onboarding');
           } else if (state is SplashNavigateToLogin) {
             Navigator.pushReplacementNamed(context, '/login');

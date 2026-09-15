@@ -21,6 +21,7 @@ import 'package:page_transition/page_transition.dart';
 import '../../../features/auth/login/presentation/views/login/login_view.dart';
 import '../../../features/auth/register/presentation/views/register/register_view.dart';
 import '../../../features/auth/verify_email/presentation/views/verify_email/verify_email_view.dart';
+import '../../../features/language/presentation/views/language/language_selection_view.dart';
 import '../../../features/layout/presentation/views/layout_view.dart';
 import '../../../features/onboarding/presentation/views/onboarding/onboarding_view.dart';
 import '../../../features/profile/presentation/views/profile_view.dart';
@@ -58,6 +59,8 @@ class AppRouter {
     switch (settings.name) {
       case Routes.splash:
         return transition(screen: const SplashView());
+      case Routes.language:
+        return transition(screen: const LanguageSelectionView());
       case Routes.onboarding:
         return transition(screen: const OnboardingView());
       case Routes.login:

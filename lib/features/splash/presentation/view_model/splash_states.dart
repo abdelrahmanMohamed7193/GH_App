@@ -4,6 +4,8 @@ class SplashInitial extends SplashState {}
 
 class SplashLoading extends SplashState {}
 
+class SplashNavigateToLanguage extends SplashState {}
+
 class SplashNavigateToOnboarding extends SplashState {}
 
 class SplashNavigateToLogin extends SplashState {}

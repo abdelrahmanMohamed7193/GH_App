@@ -8,6 +8,6 @@ class SplashCubit extends Cubit<SplashState> {
   Future<void> initSplash() async {
     emit(SplashLoading());
     await Future.delayed(const Duration(seconds: 3));
-    emit(SplashNavigateToOnboarding());
+    emit(SplashNavigateToLanguage());
   }
 }

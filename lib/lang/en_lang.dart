@@ -200,5 +200,10 @@ class EnLang {
     "onboardingInvestmentTitle": "List Your Property & Invest Smartly",
     "onboardingInvestmentSubtitle":
         "Post your real estate to reach thousands of investors, or discover prime investment opportunities.",
+
+    "chooseLanguage": "Choose Language",
+    "chooseLanguageSubtitle": "Select your preferred app language",
+    "arabic": "العربية",
+    "english": "English",
   };
 }
