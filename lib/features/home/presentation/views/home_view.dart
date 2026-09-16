@@ -3,6 +3,7 @@ import 'package:aqarat/core/constants/app_colors.dart';
 import 'package:aqarat/core/extensions/navigation_extension.dart';
 import 'package:aqarat/core/router/app_routes.dart';
 import 'package:aqarat/core/utils/field_visibility.dart';
+import 'package:aqarat/core/utils/services_navigation_handler.dart';
 import 'package:aqarat/features/company_services/presentation/views/widgets/company_services_section_widget.dart';
 import 'package:aqarat/features/home/presentation/views/widgets/home_search_bar_widget.dart';
 import 'package:aqarat/features/home/presentation/views/widgets/sell_rent_banner_widget.dart';
@@ -58,8 +59,7 @@ class _HomeViewState extends State<HomeView>
   List<PropertyModel> _filterAndSortOffers(List<Items> all) {
     return all
         .where(
-          (item) =>
-              (item.hasOffer ?? false) && hasAmount(item.offerPercentage),
+          (item) => (item.hasOffer ?? false) && hasAmount(item.offerPercentage),
         )
         .map((item) => PropertyModel.fromItems(item))
         .toList()
@@ -153,16 +153,13 @@ class _HomeViewState extends State<HomeView>
                   context.pushNamed(Routes.allCompanyServices);
                 },
                 onServiceTap: (service) {
-                  context.pushNamed(
-                    Routes.properties,
-                    arguments: {
-                      "categoryName": service.title,
-                      "value": service.value,
-                    },
+                  ServicesNavigationHandler.handleServiceNavigation(
+                    context,
+                    service,
                   );
                 },
               ),
-              SizedBox(height: 3.h),
+              SizedBox(height: 13.h),
 
               // 3. Special Offers Section
               SizedBox(
@@ -171,37 +168,37 @@ class _HomeViewState extends State<HomeView>
                   value: _homeCubit,
                   child: BlocBuilder<PropertiesCubit, PropertiesState>(
                     builder: (context, state) {
-                    if (state is PropertiesLoading) {
-                      return _buildOffersShimmer();
-                    }
+                      if (state is PropertiesLoading) {
+                        return _buildOffersShimmer();
+                      }
 
-                    final offers = _filterAndSortOffers(
-                      context.read<PropertiesCubit>().properties,
-                    );
-                    if (offers.isNotEmpty) _lastOffers = offers;
-                    final display = offers.isNotEmpty ? offers : _lastOffers;
+                      final offers = _filterAndSortOffers(
+                        context.read<PropertiesCubit>().properties,
+                      );
+                      if (offers.isNotEmpty) _lastOffers = offers;
+                      final display = offers.isNotEmpty ? offers : _lastOffers;
 
-                    if (display.isEmpty) {
-                      return const SizedBox.shrink();
-                    }
+                      if (display.isEmpty) {
+                        return const SizedBox.shrink();
+                      }
 
-                    return SpecialOffersSectionWidget(
-                      properties: display,
-                      onPropertyTap: (property) {
-                        context.pushNamed(
-                          Routes.popularHomeDetails,
-                          arguments: {'propertyId': property.id},
-                        );
-                      },
-                      onSeeAllTap: () {
-                        context.pushNamed(Routes.specialOffers);
-                      },
-                    );
+                      return SpecialOffersSectionWidget(
+                        properties: display,
+                        onPropertyTap: (property) {
+                          context.pushNamed(
+                            Routes.popularHomeDetails,
+                            arguments: {'propertyId': property.id},
+                          );
+                        },
+                        onSeeAllTap: () {
+                          context.pushNamed(Routes.specialOffers);
+                        },
+                      );
                     },
                   ),
                 ),
               ),
-              SizedBox(height: 7.h),
+              SizedBox(height: 9.h),
 
               Padding(
                 padding: EdgeInsetsDirectional.symmetric(horizontal: 16.w),
@@ -209,7 +206,10 @@ class _HomeViewState extends State<HomeView>
                   onListNowTap: () {
                     final service = CompanyServicesSectionWidget.defaultServices
                         .firstWhere((s) => s.id == 6);
-                    context.pushNamed(Routes.listProperty, arguments: service);
+                    ServicesNavigationHandler.handleServiceNavigation(
+                      context,
+                      service,
+                    );
                   },
                 ),
               ),

@@ -17,6 +17,7 @@ import 'package:aqarat/features/properties_details/presentation/views/widgets/de
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/app_services/remote_services/service_locator.dart';
 import '../../data/repos/properties_details_repos_impl.dart';
@@ -270,8 +271,16 @@ class PropertiesDetailsView extends StatelessWidget {
                       // =====================================================
                       bottomSheet: DetailsBottomBar(
                         isBooked: property.isBooked ?? false,
-                        onCallTap: () {},
-                        onChatTap: () {},
+                        onWhatsAppTap: () async {
+                          final Uri uri =
+                              Uri.parse('https://wa.me/201097639878');
+                          if (await canLaunchUrl(uri)) {
+                            await launchUrl(
+                              uri,
+                              mode: LaunchMode.externalApplication,
+                            );
+                          }
+                        },
                         onBookTap: () => BookingBottomSheet.show(
                           context,
                           propertyId: property.id!,

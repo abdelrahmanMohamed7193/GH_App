@@ -2,11 +2,9 @@ import 'package:aqarat/core/constants/app_colors.dart';
 import 'package:aqarat/core/widgets/custom_cached_network_image.dart';
 import 'package:aqarat/features/company_services/data/models/service_model.dart';
 import 'package:aqarat/lang/lang_keys.dart';
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:shimmer/shimmer.dart';
 
 class CompanyServicesSectionWidget extends StatelessWidget {
   final List<ServiceModel>? services;
@@ -24,7 +22,7 @@ class CompanyServicesSectionWidget extends StatelessWidget {
     const ServiceModel(
       id: 1,
       title: LangKeys.realEstate,
-      value:  "Luxury",
+      value: "Luxury",
       icon: 'real_estate',
       imagePath:
           'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=400&q=80',
@@ -32,7 +30,7 @@ class CompanyServicesSectionWidget extends StatelessWidget {
     const ServiceModel(
       id: 2,
       title: LangKeys.hotelRooms,
-      value:  "HotelRoom",
+      value: "HotelRoom",
       icon: 'hotel',
       imagePath:
           'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=400&q=80',
@@ -40,7 +38,7 @@ class CompanyServicesSectionWidget extends StatelessWidget {
     const ServiceModel(
       id: 3,
       title: LangKeys.studentHousing,
-      value:  "StudentHousing",
+      value: "StudentHousing",
       icon: 'student',
       imagePath:
           'https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=400&q=80',
@@ -48,7 +46,7 @@ class CompanyServicesSectionWidget extends StatelessWidget {
     const ServiceModel(
       id: 4,
       title: LangKeys.workspaces,
-      value:  "Workspace",
+      value: "Workspace",
       icon: 'workspace',
       imagePath:
           'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=400&q=80',
@@ -122,7 +120,7 @@ class CompanyServicesSectionWidget extends StatelessWidget {
         ),
         SizedBox(height: 8.h),
         SizedBox(
-          height: 120.h,
+          height: 110.h,
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
             physics: const BouncingScrollPhysics(),
@@ -233,8 +231,9 @@ class CompanyServicesSectionWidget extends StatelessWidget {
       'student' || 'housing' => Icons.school_outlined,
       'workspace' || 'office' => Icons.business_center_outlined,
       'company' || 'corporate' => Icons.corporate_fare_outlined,
-      'list_property' || 'sell_rent' || 'add_property' =>
-        Icons.add_home_work_outlined,
+      'list_property' ||
+      'sell_rent' ||
+      'add_property' => Icons.add_home_work_outlined,
       _ => Icons.business_outlined,
     };
   }

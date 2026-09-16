@@ -1,6 +1,6 @@
 import 'package:aqarat/core/constants/app_colors.dart';
 import 'package:aqarat/core/extensions/navigation_extension.dart';
-import 'package:aqarat/core/router/app_routes.dart';
+import 'package:aqarat/core/utils/services_navigation_handler.dart';
 import 'package:aqarat/features/company_services/data/models/service_model.dart';
 import 'package:aqarat/features/company_services/presentation/views/widgets/company_services_section_widget.dart';
 import 'package:aqarat/features/company_services/presentation/views/widgets/service_grid_card.dart';
@@ -34,16 +34,17 @@ class AllCompanyServicesView extends StatelessWidget {
                       crossAxisSpacing: 14.w,
                       childAspectRatio: 0.85,
                     ),
-                    itemCount: CompanyServicesSectionWidget.defaultServices.length,
+                    itemCount:
+                        CompanyServicesSectionWidget.defaultServices.length,
                     itemBuilder: (context, index) {
                       final ServiceModel category =
                           CompanyServicesSectionWidget.defaultServices[index];
                       return ServiceGridCard(
                         category: category,
                         onTap: () {
-                          context.pushNamed(
-                            _getRouteForServiceId(category.id),
-                            arguments: category,
+                          ServicesNavigationHandler.handleServiceNavigation(
+                            context,
+                            category,
                           );
                         },
                       );
@@ -56,25 +57,6 @@ class AllCompanyServicesView extends StatelessWidget {
         ],
       ),
     );
-  }
-
-  String _getRouteForServiceId(int id) {
-    switch (id) {
-      case 1:
-        return Routes.realEstate;
-      case 2:
-        return Routes.hotelRooms;
-      case 3:
-        return Routes.studentHousing;
-      case 4:
-        return Routes.workspaces;
-      case 5:
-        return Routes.companyFormation;
-      case 6:
-        return Routes.listProperty;
-      default:
-        return Routes.realEstate;
-    }
   }
 
   Widget _buildAppBar(BuildContext context) {

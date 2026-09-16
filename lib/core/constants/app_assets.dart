@@ -21,4 +21,10 @@ class AppAssets {
   static const String search = '$svgPath/search-alt-2-svgrepo-com.svg';
   static const String home = '$svgPath/home-1-svgrepo-com.svg';
   static const String notify = '$svgPath/notifications-alert-svgrepo-com.svg';
+
+  // Social Media
+  static const String facebook = '$imagesPath/facebook.png';
+  static const String instagram = '$imagesPath/instagram.jpg';
+  static const String linkedIn = '$imagesPath/linkedIn.png';
+  static const String tikTok = '$imagesPath/tikTok.png';
 }

@@ -208,7 +208,8 @@ class _ProfileViewContent extends StatelessWidget {
 
   Widget _buildStats(BuildContext context) {
     final favCount = context.watch<FavCubit>().favorites.length.toString();
-    final bookingsCount = context.watch<MyBookingsCubit>().bookings.length.toString();
+    final bookingsCount =
+        context.watch<MyBookingsCubit>().bookings.length.toString();
 
     return Container(
       padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 12.w),
@@ -225,6 +226,7 @@ class _ProfileViewContent extends StatelessWidget {
             value: bookingsCount,
             label: context.tr(LangKeys.bookings),
             icon: Icons.calendar_today_rounded,
+            onTap: () => context.pushNamed(Routes.myBookings),
           ),
           _buildDivider(),
           _buildStatItem(
@@ -232,6 +234,7 @@ class _ProfileViewContent extends StatelessWidget {
             value: favCount,
             label: context.tr(LangKeys.favorites),
             icon: Icons.favorite_rounded,
+            onTap: () => context.pushNamed(Routes.favorites),
           ),
         ],
       ),
@@ -243,38 +246,46 @@ class _ProfileViewContent extends StatelessWidget {
     required String value,
     required String label,
     required IconData icon,
+    VoidCallback? onTap,
   }) {
     return Expanded(
-      child: Column(
-        children: [
-          Container(
-            padding: EdgeInsets.all(10.w),
-            decoration: BoxDecoration(
-              color: AppColors.primarySoft,
-              shape: BoxShape.circle,
-            ),
-            child: Icon(icon, size: 20.sp, color: AppColors.primary),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(12.r),
+        child: Padding(
+          padding: EdgeInsets.symmetric(vertical: 4.h),
+          child: Column(
+            children: [
+              Container(
+                padding: EdgeInsets.all(10.w),
+                decoration: const BoxDecoration(
+                  color: AppColors.primarySoft,
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(icon, size: 20.sp, color: AppColors.primary),
+              ),
+              SizedBox(height: 8.h),
+              Text(
+                value,
+                style: TextStyle(
+                  fontSize: 20.sp,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.primary,
+                  fontFamily: 'Cairo',
+                ),
+              ),
+              SizedBox(height: 4.h),
+              Text(
+                label,
+                style: TextStyle(
+                  fontSize: 12.sp,
+                  color: AppColors.textSecondary,
+                  fontFamily: 'Cairo',
+                ),
+              ),
+            ],
           ),
-          SizedBox(height: 8.h),
-          Text(
-            value,
-            style: TextStyle(
-              fontSize: 20.sp,
-              fontWeight: FontWeight.bold,
-              color: AppColors.primary,
-              fontFamily: 'Cairo',
-            ),
-          ),
-          SizedBox(height: 4.h),
-          Text(
-            label,
-            style: TextStyle(
-              fontSize: 12.sp,
-              color: AppColors.textSecondary,
-              fontFamily: 'Cairo',
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }
@@ -294,29 +305,25 @@ class _ProfileViewContent extends StatelessWidget {
         children: [
           _buildMenuItem(
             context: context,
-            icon: Icons.person_outline,
-            title: context.tr(LangKeys.editProfile),
-            onTap: () {},
-          ),
-          _buildDividerHorizontal(),
-          _buildMenuItem(
-            context: context,
             icon: Icons.favorite_border,
             title: context.tr(LangKeys.favorites),
             onTap: () => context.pushNamed(Routes.favorites),
           ),
+          _buildDividerHorizontal(),
           _buildMenuItem(
             context: context,
             icon: Icons.calendar_today_outlined,
             title: context.tr(LangKeys.myBookings),
             onTap: () => context.pushNamed(Routes.myBookings),
           ),
+          _buildDividerHorizontal(),
           _buildMenuItem(
             context: context,
             icon: Icons.info_outline,
             title: context.tr(LangKeys.aboutUs),
             onTap: () {},
           ),
+          _buildDividerHorizontal(),
           _buildMenuItem(
             context: context,
             icon: Icons.help_outline,
@@ -330,7 +337,13 @@ class _ProfileViewContent extends StatelessWidget {
   }
 
   Widget _buildDividerHorizontal() {
-    return Divider(height: 1.h, thickness: 1, color: AppColors.divider, indent: 16.w, endIndent: 16.w);
+    return Divider(
+      height: 1.h,
+      thickness: 1,
+      color: AppColors.divider,
+      indent: 16.w,
+      endIndent: 16.w,
+    );
   }
 
   Widget _buildMenuItem({
@@ -381,96 +394,170 @@ class _ProfileViewContent extends StatelessWidget {
   Widget _buildContactUs(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.all(16.w),
+      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 18.h),
       decoration: BoxDecoration(
         color: AppColors.surface,
-        borderRadius: BorderRadius.circular(16.r),
+        borderRadius: BorderRadius.circular(20.r),
         boxShadow: AppColors.softShadow,
+        border: Border.all(
+          color: AppColors.primary.withValues(alpha: 0.06),
+          width: 1.w,
+        ),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Icon(Icons.support_agent_rounded, size: 20.sp, color: AppColors.primary),
-              SizedBox(width: 8.w),
-              Text(
-                context.tr(LangKeys.contactUs),
-                style: TextStyle(
-                  fontSize: 16.sp,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.textPrimary,
-                  fontFamily: 'Cairo',
+              Container(
+                padding: EdgeInsets.all(8.w),
+                decoration: BoxDecoration(
+                  color: AppColors.primarySoft,
+                  borderRadius: BorderRadius.circular(10.r),
+                ),
+                child: Icon(
+                  Icons.support_agent_rounded,
+                  size: 20.sp,
+                  color: AppColors.primary,
                 ),
               ),
+              SizedBox(width: 10.w),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    context.tr(LangKeys.contactUs),
+                    style: TextStyle(
+                      fontSize: 15.sp,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.textPrimary,
+                      fontFamily: 'Cairo',
+                    ),
+                  ),
+                  SizedBox(height: 2.h),
+                  Text(
+                    'تابعنا على وسائل التواصل الاجتماعي',
+                    style: TextStyle(
+                      fontSize: 11.sp,
+                      color: AppColors.textSecondary,
+                      fontFamily: 'Cairo',
+                    ),
+                  ),
+                ],
+              ),
             ],
           ),
-          SizedBox(height: 4.h),
-          Text(
-            'تابعنا على وسائل التواصل',
-            style: TextStyle(
-              fontSize: 12.sp,
-              color: AppColors.textSecondary,
-              fontFamily: 'Cairo',
+          SizedBox(height: 18.h),
+          Container(
+            padding: EdgeInsets.symmetric(vertical: 12.h, horizontal: 8.w),
+            decoration: BoxDecoration(
+              color: AppColors.scaffoldBackground.withValues(alpha: 0.6),
+              borderRadius: BorderRadius.circular(16.r),
+              border: Border.all(
+                color: AppColors.grey200.withValues(alpha: 0.8),
+                width: 1.w,
+              ),
             ),
-          ),
-          SizedBox(height: 16.h),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: [
-              _buildSocialButton(
-                icon: Icons.camera_alt_rounded,
-                label: 'Instagram',
-                color: const Color(0xFFE1306C),
-                onTap: () => _launchUrl('https://www.instagram.com/global_holding_real_estate?igsh=MWNsMTk3N3hrYnM5cg=='),
-              ),
-              _buildSocialButton(
-                icon: Icons.facebook_rounded,
-                label: 'Facebook',
-                color: const Color(0xFF1877F2),
-                onTap: () => _launchUrl('https://www.facebook.com/share/1BvfFCKcbw/?mibextid=wwXIfr'),
-              ),
-              _buildSocialButton(
-                icon: Icons.music_note_rounded,
-                label: 'TikTok',
-                color: const Color(0xFF000000),
-                onTap: () => _launchUrl('https://www.tiktok.com/@globalholdingrealestate?_r=1&_t=ZS-990v23GTttR'),
-              ),
-              _buildSocialButton(
-                icon: Icons.business_center_rounded,
-                label: 'LinkedIn',
-                color: const Color(0xFF0A66C2),
-                onTap: () => _launchUrl('https://www.linkedin.com/company/global-holding-ghpm/'),
-              ),
-            ],
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                _buildSocialCard(
+                  assetPath: 'assets/images/facebook.png',
+                  label: 'Facebook',
+                  color: const Color(0xFF1877F2),
+                  onTap: () => _launchUrl(
+                    'https://www.facebook.com/share/1BvfFCKcbw/?mibextid=wwXIfr',
+                  ),
+                ),
+                _buildSocialCard(
+                  assetPath: 'assets/images/instagram.jpg',
+                  label: 'Instagram',
+                  color: const Color(0xFFE1306C),
+                  isJpg: true,
+                  onTap: () => _launchUrl(
+                    'https://www.instagram.com/global_holding_real_estate?igsh=MWNsMTk3N3hrYnM5cg==',
+                  ),
+                ),
+                _buildSocialCard(
+                  assetPath: 'assets/images/tikTok.png',
+                  label: 'TikTok',
+                  color: const Color(0xFF010101),
+                  onTap: () => _launchUrl(
+                    'https://www.tiktok.com/@globalholdingrealestate?_r=1&_t=ZS-990v23GTttR',
+                  ),
+                ),
+                _buildSocialCard(
+                  assetPath: 'assets/images/linkedIn.png',
+                  label: 'LinkedIn',
+                  color: const Color(0xFF0A66C2),
+                  onTap: () => _launchUrl(
+                    'https://www.linkedin.com/company/global-holding-ghpm/',
+                  ),
+                ),
+              ],
+            ),
           ),
         ],
       ),
     );
   }
 
-  Widget _buildSocialButton({
-    required IconData icon,
+  Widget _buildSocialCard({
+    required String assetPath,
     required String label,
     required Color color,
     required VoidCallback onTap,
+    bool isJpg = false,
   }) {
     return Column(
+      mainAxisSize: MainAxisSize.min,
       children: [
         Material(
           color: Colors.transparent,
           child: InkWell(
             onTap: onTap,
             borderRadius: BorderRadius.circular(14.r),
+            splashColor: color.withValues(alpha: 0.15),
+            highlightColor: color.withValues(alpha: 0.08),
             child: Ink(
               width: 52.w,
               height: 52.w,
               decoration: BoxDecoration(
-                color: color.withValues(alpha: 0.1),
+                color: AppColors.surface,
                 borderRadius: BorderRadius.circular(14.r),
-                border: Border.all(color: color.withValues(alpha: 0.15), width: 1.w),
+                border: Border.all(
+                  color: color.withValues(alpha: 0.2),
+                  width: 1.2.w,
+                ),
+                boxShadow: [
+                  BoxShadow(
+                    color: color.withValues(alpha: 0.08),
+                    blurRadius: 8,
+                    offset: const Offset(0, 2),
+                  ),
+                ],
               ),
-              child: Icon(icon, size: 26.sp, color: color),
+              child: Center(
+                child: Padding(
+                  padding: EdgeInsets.all(10.w),
+                  child: isJpg
+                      ? ClipRRect(
+                          borderRadius: BorderRadius.circular(6.r),
+                          child: Image.asset(
+                            assetPath,
+                            width: 28.w,
+                            height: 28.w,
+                            fit: BoxFit.cover,
+                          ),
+                        )
+                      : Image.asset(
+                          assetPath,
+                          width: 28.w,
+                          height: 28.w,
+                          fit: BoxFit.contain,
+                        ),
+                ),
+              ),
             ),
           ),
         ),
@@ -481,7 +568,7 @@ class _ProfileViewContent extends StatelessWidget {
             fontSize: 11.sp,
             color: AppColors.textSecondary,
             fontFamily: 'Cairo',
-            fontWeight: FontWeight.w500,
+            fontWeight: FontWeight.w600,
           ),
         ),
       ],
