@@ -78,8 +78,13 @@ class CompanyServicesSectionWidget extends StatelessWidget {
         ? services!
         : defaultServices;
 
+    // Filter to hide Student Housing (id: 3) and List Property (id: 6) from main Home services UI grid
+    final visibleServices =
+        list.where((s) => s.id != 3 && s.id != 6).toList();
+
     return Column(
       mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
           padding: EdgeInsetsDirectional.symmetric(horizontal: 16.w),
@@ -118,18 +123,23 @@ class CompanyServicesSectionWidget extends StatelessWidget {
             ],
           ),
         ),
-        SizedBox(height: 8.h),
-        SizedBox(
-          height: 110.h,
-          child: ListView.separated(
-            scrollDirection: Axis.horizontal,
-            physics: const BouncingScrollPhysics(),
-            padding: EdgeInsetsDirectional.symmetric(horizontal: 16.w),
-            itemCount: list.length,
-            separatorBuilder: (_, _) => SizedBox(width: 12.w),
+        SizedBox(height: 10.h),
+        Padding(
+          padding: EdgeInsetsDirectional.symmetric(horizontal: 16.w),
+          child: GridView.builder(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            padding: EdgeInsets.zero,
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2,
+              crossAxisSpacing: 12.w,
+              mainAxisSpacing: 12.h,
+              childAspectRatio: 1.45,
+            ),
+            itemCount: visibleServices.length,
             itemBuilder: (context, index) {
-              final service = list[index];
-              return _buildServiceCard(context, service);
+              final service = visibleServices[index];
+              return _buildModernServiceCard(context, service);
             },
           ),
         ),
@@ -137,88 +147,94 @@ class CompanyServicesSectionWidget extends StatelessWidget {
     );
   }
 
-  Widget _buildServiceCard(BuildContext context, ServiceModel service) {
-    return GestureDetector(
-      onTap: () => onServiceTap?.call(service),
-      child: SizedBox(
-        width: 118.w,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            Container(
-              width: 118.w,
-              height: 88.h,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(16.r),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.07),
-                    blurRadius: 8,
-                    offset: const Offset(0, 3),
+  Widget _buildModernServiceCard(BuildContext context, ServiceModel service) {
+    return Container(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(16.r),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.06),
+            blurRadius: 10,
+            offset: const Offset(0, 3),
+          ),
+        ],
+      ),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: () => onServiceTap?.call(service),
+          borderRadius: BorderRadius.circular(16.r),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(16.r),
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                if (service.imagePath != null && service.imagePath!.isNotEmpty)
+                  CustomNetWorkImage(
+                    imageUrl: service.imagePath!,
+                    width: double.infinity,
+                    height: double.infinity,
+                    fit: BoxFit.cover,
+                    raduis: 0,
+                  )
+                else
+                  Container(color: AppColors.primarySoft),
+                Container(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        Colors.black.withValues(alpha: 0.15),
+                        Colors.black.withValues(alpha: 0.72),
+                      ],
+                    ),
                   ),
-                ],
-              ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(16.r),
-                child: Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    CustomNetWorkImage(
-                      imageUrl: service.imagePath!,
-                      width: 118.w,
-                      height: 88.h,
-                      fit: BoxFit.cover,
-                      raduis: 0,
-                    ),
-                    Container(
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                          colors: [
-                            Colors.black.withValues(alpha: 0.1),
-                            Colors.black.withValues(alpha: 0.3),
-                          ],
-                        ),
-                      ),
-                    ),
-                    Center(
-                      child: Container(
-                        padding: EdgeInsets.all(7.w),
+                ),
+                Padding(
+                  padding: EdgeInsets.all(10.w),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Container(
+                        padding: EdgeInsets.all(6.w),
                         decoration: BoxDecoration(
-                          color: Colors.black.withValues(alpha: 0.35),
+                          color: Colors.white.withValues(alpha: 0.22),
                           borderRadius: BorderRadius.circular(10.r),
                           border: Border.all(
-                            color: Colors.white.withValues(alpha: 0.4),
+                            color: Colors.white.withValues(alpha: 0.35),
                             width: 1,
                           ),
                         ),
                         child: Icon(
                           _getServiceIcon(service.icon),
                           color: Colors.white,
-                          size: 20.sp,
+                          size: 18.sp,
                         ),
                       ),
-                    ),
-                  ],
+                      SizedBox(
+                        width: double.infinity,
+                        child: Text(
+                          context.tr(service.title),
+                          textAlign: TextAlign.center,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 13.sp,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.white,
+                            fontFamily: 'Cairo',
+                            height: 1.2,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
+              ],
             ),
-            SizedBox(height: 6.h),
-            Text(
-              context.tr(service.title),
-              textAlign: TextAlign.center,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontSize: 11.sp,
-                fontWeight: FontWeight.w600,
-                color: AppColors.textPrimary,
-                fontFamily: 'Cairo',
-                height: 1.2,
-              ),
-            ),
-          ],
+          ),
         ),
       ),
     );
@@ -227,7 +243,7 @@ class CompanyServicesSectionWidget extends StatelessWidget {
   IconData _getServiceIcon(String? icon) {
     return switch (icon) {
       'real_estate' || 'luxury' || 'villa' => Icons.home_work_outlined,
-      'hotel' || 'suite' || 'room' => Icons.bed_outlined,
+      'hotel' || 'suite' || 'room' => Icons.apartment_rounded,
       'student' || 'housing' => Icons.school_outlined,
       'workspace' || 'office' => Icons.business_center_outlined,
       'company' || 'corporate' => Icons.corporate_fare_outlined,

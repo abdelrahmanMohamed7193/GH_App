@@ -266,20 +266,20 @@ class PropertyCard extends StatelessWidget {
             ),
 
             // =================================================
-            // Price
+            // Price (soft-hidden for Real Estate)
             // =================================================
 
-            Text(
-              _formatPrice(),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontSize: 15.sp,
-                fontWeight: FontWeight.bold,
-                color: AppColors.primary,
-                fontFamily: 'Cairo',
-              ),
-            ),
+            // Text(
+            //   _formatPrice(),
+            //   maxLines: 1,
+            //   overflow: TextOverflow.ellipsis,
+            //   style: TextStyle(
+            //     fontSize: 15.sp,
+            //     fontWeight: FontWeight.bold,
+            //     color: AppColors.primary,
+            //     fontFamily: 'Cairo',
+            //   ),
+            // ),
 
             // =================================================
             // Location

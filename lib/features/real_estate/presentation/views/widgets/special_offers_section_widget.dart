@@ -18,7 +18,7 @@ class SpecialOffersSectionWidget extends StatelessWidget {
   final ValueChanged<PropertyModel>? onPropertyTap;
   final ValueChanged<PropertyModel>? onFavoriteTap;
   final VoidCallback? onSeeAllTap;
-  final bool isExpanded;
+  final bool isScrollable;
 
   const SpecialOffersSectionWidget({
     super.key,
@@ -26,7 +26,7 @@ class SpecialOffersSectionWidget extends StatelessWidget {
     this.onPropertyTap,
     this.onFavoriteTap,
     this.onSeeAllTap,
-    this.isExpanded = true,
+    this.isScrollable = true,
   });
 
   @override
@@ -42,6 +42,7 @@ class SpecialOffersSectionWidget extends StatelessWidget {
       child: FavoritesLoader(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: isScrollable ? MainAxisSize.max : MainAxisSize.min,
           children: [
             Padding(
               padding: EdgeInsetsDirectional.symmetric(horizontal: 16.w),
@@ -81,33 +82,41 @@ class SpecialOffersSectionWidget extends StatelessWidget {
               ),
             ),
             SizedBox(height: 8.h),
-            if (isExpanded)
+            if (isScrollable)
               Expanded(
-                child: ListView.separated(
-                  scrollDirection: Axis.horizontal,
-                  physics: const BouncingScrollPhysics(),
-                  padding: EdgeInsetsDirectional.only(
-                    start: 16.w,
-                    end: 16.w,
-                    bottom: 4.h,
+                child: Padding(
+                  padding: EdgeInsetsDirectional.symmetric(horizontal: 16.w),
+                  child: GridView.builder(
+                    physics: const BouncingScrollPhysics(),
+                    padding: EdgeInsets.only(bottom: 6.h),
+                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: 2,
+                      crossAxisSpacing: 12.w,
+                      mainAxisSpacing: 12.h,
+                      childAspectRatio: 0.85,
+                    ),
+                    itemCount: list.length,
+                    itemBuilder: (context, index) {
+                      final property = list[index];
+                      return _buildOfferPropertyCard(property);
+                    },
                   ),
-                  itemCount: list.length,
-                  separatorBuilder: (_, _) => SizedBox(width: 14.w),
-                  itemBuilder: (context, index) {
-                    final property = list[index];
-                    return _buildOfferPropertyCard(property);
-                  },
                 ),
               )
             else
-              SizedBox(
-                height: 250.h,
-                child: ListView.separated(
-                  scrollDirection: Axis.horizontal,
-                  physics: const BouncingScrollPhysics(),
-                  padding: EdgeInsetsDirectional.symmetric(horizontal: 16.w),
+              Padding(
+                padding: EdgeInsetsDirectional.symmetric(horizontal: 16.w),
+                child: GridView.builder(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  padding: EdgeInsets.zero,
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    crossAxisSpacing: 12.w,
+                    mainAxisSpacing: 12.h,
+                    childAspectRatio: 0.85,
+                  ),
                   itemCount: list.length,
-                  separatorBuilder: (_, _) => SizedBox(width: 14.w),
                   itemBuilder: (context, index) {
                     final property = list[index];
                     return _buildOfferPropertyCard(property);
@@ -121,45 +130,43 @@ class SpecialOffersSectionWidget extends StatelessWidget {
   }
 
   Widget _buildOfferPropertyCard(PropertyModel property) {
-    return SizedBox(
-      width: 260.w,
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(22.r),
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            BlocBuilder<FavCubit, FavState>(
-              builder: (context, favState) {
-                final favCubit = context.read<FavCubit>();
-                return RealEstateCard(
-                  property: property.copyWith(
-                    isFavorite: favCubit.isFavorite(property.id),
-                  ),
-                  onTap: () => onPropertyTap?.call(property),
-                  onFavoriteTap: () {
-                    favCubit.toggleFavorite(
-                      FavModel(
-                        id: property.id,
-                        title: property.location,
-                        status: property.status,
-                        price: property.price,
-                        city: property.location,
-                      ),
-                    );
-                  },
-                );
-              },
-            ),
-            if (property.hasOffer && property.offerPercentage > 0)
-              PositionedDirectional(
-                top: 0,
-                start: 0,
-                child: HomeOfferBadge(
-                  offerPercentage: property.offerPercentage,
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(18.r),
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          BlocBuilder<FavCubit, FavState>(
+            builder: (context, favState) {
+              final favCubit = context.read<FavCubit>();
+              return RealEstateCard(
+                isGrid: true,
+                property: property.copyWith(
+                  isFavorite: favCubit.isFavorite(property.id),
                 ),
+                onTap: () => onPropertyTap?.call(property),
+                onFavoriteTap: () {
+                  favCubit.toggleFavorite(
+                    FavModel(
+                      id: property.id,
+                      title: property.location,
+                      status: property.status,
+                      price: property.price,
+                      city: property.location,
+                    ),
+                  );
+                },
+              );
+            },
+          ),
+          if (property.hasOffer && property.offerPercentage > 0)
+            PositionedDirectional(
+              top: 0,
+              start: 0,
+              child: HomeOfferBadge(
+                offerPercentage: property.offerPercentage,
               ),
-          ],
-        ),
+            ),
+        ],
       ),
     );
   }

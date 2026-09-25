@@ -84,18 +84,21 @@ class _HomeViewState extends State<HomeView>
         ),
         SizedBox(height: 8.h),
         Expanded(
-          child: ListView.separated(
-            scrollDirection: Axis.horizontal,
-            physics: const NeverScrollableScrollPhysics(),
-            padding: EdgeInsetsDirectional.only(
-              start: 16.w,
-              end: 16.w,
-              bottom: 4.h,
+          child: Padding(
+            padding: EdgeInsetsDirectional.symmetric(horizontal: 16.w),
+            child: GridView.builder(
+              physics: const NeverScrollableScrollPhysics(),
+              padding: EdgeInsets.zero,
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                crossAxisSpacing: 12.w,
+                mainAxisSpacing: 12.h,
+                childAspectRatio: 0.85,
+              ),
+              itemCount: 4,
+              itemBuilder: (_, _) =>
+                  _shimmerBox(width: double.infinity, height: double.infinity),
             ),
-            itemCount: 3,
-            separatorBuilder: (_, _) => SizedBox(width: 14.w),
-            itemBuilder: (_, _) =>
-                _shimmerBox(width: 260.w, height: double.infinity),
           ),
         ),
       ],
@@ -124,97 +127,96 @@ class _HomeViewState extends State<HomeView>
     ); // 2. ضروري جداً استدعاء super.build للحفاظ على الـ KeepAlive
 
     return Padding(
-      padding: EdgeInsetsDirectional.only(top: 12.h, bottom: 6.h),
+      padding: EdgeInsetsDirectional.only(top: 10.h, bottom: 6.h),
       child: RefreshIndicator(
         onRefresh: () async {
           await _homeCubit.refreshProperties();
         },
         color: AppColors.primary,
-        child: SingleChildScrollView(
-          physics: const AlwaysScrollableScrollPhysics(),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // 1. Search Bar Section (Fixed at top)
-              Padding(
-                padding: EdgeInsetsDirectional.symmetric(horizontal: 16.w),
-                child: HomeSearchBarWidget(
-                  readOnly: true,
-                  onTap: () {
-                    context.read<LayoutCubit>().changeBottomNav(1, context);
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // 1. Search Bar Section (Fixed at top)
+            Padding(
+              padding: EdgeInsetsDirectional.symmetric(horizontal: 16.w),
+              child: HomeSearchBarWidget(
+                readOnly: true,
+                onTap: () {
+                  context.read<LayoutCubit>().changeBottomNav(1, context);
+                },
+              ),
+            ),
+            SizedBox(height: 10.h),
+
+            // 2. Company Services Section (2x2 Grid - Fixed at top)
+            CompanyServicesSectionWidget(
+              onSeeAllTap: () {
+                context.pushNamed(Routes.allCompanyServices);
+              },
+              onServiceTap: (service) {
+                ServicesNavigationHandler.handleServiceNavigation(
+                  context,
+                  service,
+                );
+              },
+            ),
+            SizedBox(height: 10.h),
+
+            // 3. Special Offers Section (Scrollable vertical area)
+            Expanded(
+              child: BlocProvider.value(
+                value: _homeCubit,
+                child: BlocBuilder<PropertiesCubit, PropertiesState>(
+                  builder: (context, state) {
+                    if (state is PropertiesLoading) {
+                      return _buildOffersShimmer();
+                    }
+
+                    final offers = _filterAndSortOffers(
+                      context.read<PropertiesCubit>().properties,
+                    );
+                    if (offers.isNotEmpty) _lastOffers = offers;
+                    final display = offers.isNotEmpty ? offers : _lastOffers;
+
+                    if (display.isEmpty) {
+                      return const SizedBox.shrink();
+                    }
+
+                    return SpecialOffersSectionWidget(
+                      isScrollable: true,
+                      properties: display,
+                      onPropertyTap: (property) {
+                        context.pushNamed(
+                          Routes.popularHomeDetails,
+                          arguments: {'propertyId': property.id},
+                        );
+                      },
+                      onSeeAllTap: () {
+                        context.pushNamed(Routes.specialOffers);
+                      },
+                    );
                   },
                 ),
               ),
-              SizedBox(height: 12.h),
+            ),
+            SizedBox(height: 8.h),
 
-              // 2. Company Services Section (Fixed at top)
-              CompanyServicesSectionWidget(
-                onSeeAllTap: () {
-                  context.pushNamed(Routes.allCompanyServices);
-                },
-                onServiceTap: (service) {
+            // 4. Fixed Bottom "Sell or Rent" Container (Pinned above BottomNavigationBar)
+            Padding(
+              padding: EdgeInsetsDirectional.symmetric(horizontal: 16.w),
+              child: SellRentBannerWidget(
+                onListNowTap: () {
+                  final service = CompanyServicesSectionWidget.defaultServices
+                      .firstWhere((s) => s.id == 6);
                   ServicesNavigationHandler.handleServiceNavigation(
                     context,
                     service,
                   );
                 },
               ),
-              SizedBox(height: 13.h),
-
-              // 3. Special Offers Section
-              SizedBox(
-                height: 300.h,
-                child: BlocProvider.value(
-                  value: _homeCubit,
-                  child: BlocBuilder<PropertiesCubit, PropertiesState>(
-                    builder: (context, state) {
-                      if (state is PropertiesLoading) {
-                        return _buildOffersShimmer();
-                      }
-
-                      final offers = _filterAndSortOffers(
-                        context.read<PropertiesCubit>().properties,
-                      );
-                      if (offers.isNotEmpty) _lastOffers = offers;
-                      final display = offers.isNotEmpty ? offers : _lastOffers;
-
-                      if (display.isEmpty) {
-                        return const SizedBox.shrink();
-                      }
-
-                      return SpecialOffersSectionWidget(
-                        properties: display,
-                        onPropertyTap: (property) {
-                          context.pushNamed(
-                            Routes.popularHomeDetails,
-                            arguments: {'propertyId': property.id},
-                          );
-                        },
-                        onSeeAllTap: () {
-                          context.pushNamed(Routes.specialOffers);
-                        },
-                      );
-                    },
-                  ),
-                ),
-              ),
-              SizedBox(height: 9.h),
-
-              Padding(
-                padding: EdgeInsetsDirectional.symmetric(horizontal: 16.w),
-                child: SellRentBannerWidget(
-                  onListNowTap: () {
-                    final service = CompanyServicesSectionWidget.defaultServices
-                        .firstWhere((s) => s.id == 6);
-                    ServicesNavigationHandler.handleServiceNavigation(
-                      context,
-                      service,
-                    );
-                  },
-                ),
-              ),
-            ],
-          ),
+            ),
+            SizedBox(height: 4.h),
+          ],
         ),
       ),
     );

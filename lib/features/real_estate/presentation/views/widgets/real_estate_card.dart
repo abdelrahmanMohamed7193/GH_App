@@ -94,9 +94,9 @@ class RealEstateCard extends StatelessWidget {
         ? property.listingType
         : (hasText(property.status) ? property.status : null);
     return PositionedDirectional(
-      top: 12.h,
-      start: 12.w,
-      end: 12.w,
+      top: isGrid ? 8.h : 12.h,
+      start: isGrid ? 8.w : 12.w,
+      end: isGrid ? 8.w : 12.w,
       child: Row(
         mainAxisAlignment: badgeLabel == null
             ? MainAxisAlignment.end
@@ -113,7 +113,7 @@ class RealEstateCard extends StatelessWidget {
     return Container(
       padding: EdgeInsetsDirectional.symmetric(
         horizontal: isGrid ? 8.w : 12.w,
-        vertical: isGrid ? 4.h : 6.h,
+        vertical: isGrid ? 3.h : 6.h,
       ),
       decoration: BoxDecoration(
         color: Colors.white.withValues(alpha: 0.9),
@@ -122,8 +122,12 @@ class RealEstateCard extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.star_rounded, size: 17.sp, color: AppColors.secondary),
-          SizedBox(width: 4.w),
+          Icon(
+            Icons.star_rounded,
+            size: isGrid ? 14.sp : 17.sp,
+            color: AppColors.secondary,
+          ),
+          SizedBox(width: 3.w),
           Text(
             label,
             maxLines: 1,
@@ -144,7 +148,7 @@ class RealEstateCard extends StatelessWidget {
     return GestureDetector(
       onTap: onFavoriteTap,
       child: Container(
-        padding: EdgeInsets.all(7.w),
+        padding: EdgeInsets.all(isGrid ? 5.w : 7.w),
         decoration: BoxDecoration(
           color: Colors.white.withValues(alpha: 0.92),
           shape: BoxShape.circle,
@@ -153,7 +157,7 @@ class RealEstateCard extends StatelessWidget {
           property.isFavorite
               ? Icons.favorite_rounded
               : Icons.favorite_border_rounded,
-          size: 18.sp,
+          size: isGrid ? 15.sp : 18.sp,
           color: property.isFavorite
               ? AppColors.accentRed
               : AppColors.textPrimary,
@@ -168,45 +172,48 @@ class RealEstateCard extends StatelessWidget {
       property.area > 0;
 
   Widget _buildPriceAndLocation() {
-    final showPrice = hasPriceText(property.price);
+    // Soft-hide pricing UI for Real Estate (UI-only change, easily re-enabled)
+    const showPrice = false;
+    // final showPrice = hasPriceText(property.price);
     final showLocation = hasText(property.location);
     if (!showPrice && !showLocation) return const SizedBox.shrink();
     return PositionedDirectional(
-      start: 12.w,
-      bottom: _hasVisibleSpecs ? 58.h : 12.h,
-      end: 12.w,
+      start: isGrid ? 8.w : 12.w,
+      bottom: _hasVisibleSpecs ? (isGrid ? 40.h : 58.h) : (isGrid ? 8.h : 12.h),
+      end: isGrid ? 8.w : 12.w,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          if (showPrice)
-            Container(
-              padding: EdgeInsetsDirectional.symmetric(
-                horizontal: 12.w,
-                vertical: 5.h,
-              ),
-              decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: 0.92),
-                borderRadius: BorderRadius.circular(16.r),
-              ),
-              child: Text(
-                property.price,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: isGrid ? 10.sp : 13.sp,
-                  fontWeight: FontWeight.bold,
-                  color: AppColors.textPrimary,
-                  fontFamily: 'Cairo',
-                ),
-              ),
-            ),
-          if (showPrice && showLocation) SizedBox(height: 6.h),
+          // Price container soft-hidden:
+          // if (showPrice)
+          //   Container(
+          //     padding: EdgeInsetsDirectional.symmetric(
+          //       horizontal: 12.w,
+          //       vertical: 5.h,
+          //     ),
+          //     decoration: BoxDecoration(
+          //       color: Colors.white.withValues(alpha: 0.92),
+          //       borderRadius: BorderRadius.circular(16.r),
+          //     ),
+          //     child: Text(
+          //       property.price,
+          //       maxLines: 1,
+          //       overflow: TextOverflow.ellipsis,
+          //       style: TextStyle(
+          //         fontSize: isGrid ? 10.sp : 13.sp,
+          //         fontWeight: FontWeight.bold,
+          //         color: AppColors.textPrimary,
+          //         fontFamily: 'Cairo',
+          //       ),
+          //     ),
+          //   ),
+          // if (showPrice && showLocation) SizedBox(height: 6.h),
           if (showLocation)
             Container(
               padding: EdgeInsetsDirectional.symmetric(
-                horizontal: 10.w,
-                vertical: 5.h,
+                horizontal: isGrid ? 8.w : 10.w,
+                vertical: isGrid ? 3.h : 5.h,
               ),
               decoration: BoxDecoration(
                 color: Colors.white.withValues(alpha: 0.92),
@@ -217,10 +224,10 @@ class RealEstateCard extends StatelessWidget {
                 children: [
                   Icon(
                     Icons.location_on_rounded,
-                    size: 13.sp,
+                    size: isGrid ? 11.sp : 13.sp,
                     color: AppColors.textPrimary,
                   ),
-                  SizedBox(width: 4.w),
+                  SizedBox(width: 3.w),
                   Flexible(
                     child: Text(
                       property.location,
@@ -273,17 +280,17 @@ class RealEstateCard extends StatelessWidget {
     }
     if (specs.isEmpty) return const SizedBox.shrink();
     return PositionedDirectional(
-      start: 13.w,
-      end: 13.w,
-      bottom: 10.h,
+      start: isGrid ? 8.w : 13.w,
+      end: isGrid ? 8.w : 13.w,
+      bottom: isGrid ? 6.h : 10.h,
       child: Container(
         padding: EdgeInsetsDirectional.symmetric(
           horizontal: isGrid ? 4.w : 12.w,
-          vertical: 7.h,
+          vertical: isGrid ? 4.h : 7.h,
         ),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(14.r),
+          borderRadius: BorderRadius.circular(isGrid ? 10.r : 14.r),
         ),
         child: FittedBox(
           fit: BoxFit.scaleDown,

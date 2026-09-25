@@ -54,16 +54,34 @@ class ProfileNameAndNotificationIcon extends StatelessWidget {
               const ProfileAvatar(size: 44, borderWidth: 2),
               SizedBox(width: 12.w),
               Expanded(
-                child: Text(
-                  '${context.tr(LangKeys.welcomeBack)}, $userName 👋',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 15.sp,
-                    color: AppColors.textPrimary,
-                    fontFamily: 'Cairo',
-                    fontWeight: FontWeight.bold,
-                  ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      context.tr(LangKeys.welcomeBack),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 12.sp,
+                        color: AppColors.textSecondary,
+                        fontFamily: 'Cairo',
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                    Text(
+                      '$userName 👋',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 15.sp,
+                        color: AppColors.textPrimary,
+                        fontFamily: 'Cairo',
+                        fontWeight: FontWeight.bold,
+                        height: 1.2,
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ],
