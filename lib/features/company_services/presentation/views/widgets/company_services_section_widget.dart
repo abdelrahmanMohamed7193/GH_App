@@ -25,7 +25,7 @@ class CompanyServicesSectionWidget extends StatelessWidget {
       value: "Luxury",
       icon: 'real_estate',
       imagePath:
-          'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=400&q=80',
+          'https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=600&q=80',
     ),
     const ServiceModel(
       id: 2,
@@ -33,7 +33,7 @@ class CompanyServicesSectionWidget extends StatelessWidget {
       value: "HotelRoom",
       icon: 'hotel',
       imagePath:
-          'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=400&q=80',
+          'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=600&q=80',
     ),
     const ServiceModel(
       id: 3,
@@ -41,7 +41,7 @@ class CompanyServicesSectionWidget extends StatelessWidget {
       value: "StudentHousing",
       icon: 'student',
       imagePath:
-          'https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=400&q=80',
+          'https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=600&q=80',
     ),
     const ServiceModel(
       id: 4,
@@ -49,7 +49,7 @@ class CompanyServicesSectionWidget extends StatelessWidget {
       value: "Workspace",
       icon: 'workspace',
       imagePath:
-          'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=400&q=80',
+          'https://images.unsplash.com/photo-1527192491265-7e15c55b1ed2?auto=format&fit=crop&w=600&q=80',
     ),
     const ServiceModel(
       id: 5,
@@ -57,7 +57,7 @@ class CompanyServicesSectionWidget extends StatelessWidget {
       value: "",
       icon: 'company',
       imagePath:
-          'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=400&q=80',
+          'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=600&q=80',
     ),
     const ServiceModel(
       id: 6,
@@ -65,7 +65,7 @@ class CompanyServicesSectionWidget extends StatelessWidget {
       value: "",
       icon: 'list_property',
       imagePath:
-          'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=400&q=80',
+          'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=600&q=80',
     ),
   ];
 
@@ -79,8 +79,7 @@ class CompanyServicesSectionWidget extends StatelessWidget {
         : defaultServices;
 
     // Filter to hide Student Housing (id: 3) and List Property (id: 6) from main Home services UI grid
-    final visibleServices =
-        list.where((s) => s.id != 3 && s.id != 6).toList();
+    final visibleServices = list.where((s) => s.id != 3 && s.id != 6).toList();
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -123,17 +122,17 @@ class CompanyServicesSectionWidget extends StatelessWidget {
             ],
           ),
         ),
-        SizedBox(height: 10.h),
+        SizedBox(height: 5.h),
         Padding(
-          padding: EdgeInsetsDirectional.symmetric(horizontal: 16.w),
+          padding: EdgeInsetsDirectional.symmetric(horizontal: 14.w),
           child: GridView.builder(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
             padding: EdgeInsets.zero,
             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 2,
-              crossAxisSpacing: 12.w,
-              mainAxisSpacing: 12.h,
+              crossAxisSpacing: 6.w,
+              mainAxisSpacing: 6.h,
               childAspectRatio: 1.45,
             ),
             itemCount: visibleServices.length,
@@ -170,13 +169,23 @@ class CompanyServicesSectionWidget extends StatelessWidget {
               fit: StackFit.expand,
               children: [
                 if (service.imagePath != null && service.imagePath!.isNotEmpty)
-                  CustomNetWorkImage(
-                    imageUrl: service.imagePath!,
-                    width: double.infinity,
-                    height: double.infinity,
-                    fit: BoxFit.cover,
-                    raduis: 0,
-                  )
+                  if (service.imagePath!.startsWith('http'))
+                    CustomNetWorkImage(
+                      imageUrl: service.imagePath!,
+                      width: double.infinity,
+                      height: double.infinity,
+                      fit: BoxFit.cover,
+                      raduis: 0,
+                    )
+                  else
+                    Image.asset(
+                      service.imagePath!,
+                      width: double.infinity,
+                      height: double.infinity,
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, _, _) =>
+                          Container(color: AppColors.primarySoft),
+                    )
                 else
                   Container(color: AppColors.primarySoft),
                 Container(

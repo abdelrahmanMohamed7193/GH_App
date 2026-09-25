@@ -162,9 +162,7 @@ class SpecialOffersSectionWidget extends StatelessWidget {
             PositionedDirectional(
               top: 0,
               start: 0,
-              child: HomeOfferBadge(
-                offerPercentage: property.offerPercentage,
-              ),
+              child: HomeOfferBadge(offerPercentage: property.offerPercentage),
             ),
         ],
       ),

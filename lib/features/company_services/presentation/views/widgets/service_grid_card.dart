@@ -49,17 +49,25 @@ class ServiceGridCard extends StatelessWidget {
   }
 
   Widget _buildBackgroundImage() {
-    if (category.imagePath != null && category.imagePath!.startsWith('http')) {
-      return CachedNetworkImage(
-        imageUrl: category.imagePath!,
-        fit: BoxFit.cover,
-        placeholder: (_, _) => Shimmer.fromColors(
-          baseColor: Colors.grey.shade300,
-          highlightColor: Colors.grey.shade100,
-          child: Container(color: Colors.white),
-        ),
-        errorWidget: (_, _, _) => _buildPlaceholder(),
-      );
+    if (category.imagePath != null && category.imagePath!.isNotEmpty) {
+      if (category.imagePath!.startsWith('http')) {
+        return CachedNetworkImage(
+          imageUrl: category.imagePath!,
+          fit: BoxFit.cover,
+          placeholder: (_, _) => Shimmer.fromColors(
+            baseColor: Colors.grey.shade300,
+            highlightColor: Colors.grey.shade100,
+            child: Container(color: Colors.white),
+          ),
+          errorWidget: (_, _, _) => _buildPlaceholder(),
+        );
+      } else {
+        return Image.asset(
+          category.imagePath!,
+          fit: BoxFit.cover,
+          errorBuilder: (_, _, _) => _buildPlaceholder(),
+        );
+      }
     }
     return _buildPlaceholder();
   }

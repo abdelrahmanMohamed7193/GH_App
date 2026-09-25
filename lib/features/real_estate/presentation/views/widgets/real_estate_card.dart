@@ -111,6 +111,7 @@ class RealEstateCard extends StatelessWidget {
 
   Widget _buildStatusBadge(String label) {
     return Container(
+      margin: EdgeInsetsDirectional.symmetric(vertical: 7.h),
       padding: EdgeInsetsDirectional.symmetric(
         horizontal: isGrid ? 8.w : 12.w,
         vertical: isGrid ? 3.h : 6.h,
@@ -124,8 +125,8 @@ class RealEstateCard extends StatelessWidget {
         children: [
           Icon(
             Icons.star_rounded,
-            size: isGrid ? 14.sp : 17.sp,
-            color: AppColors.secondary,
+            size: isGrid ? 15.sp : 17.sp,
+            color: AppColors.warning.withOpacity(0.9),
           ),
           SizedBox(width: 3.w),
           Text(
@@ -167,9 +168,7 @@ class RealEstateCard extends StatelessWidget {
   }
 
   bool get _hasVisibleSpecs =>
-      hasCount(property.beds) ||
-      hasCount(property.baths) ||
-      property.area > 0;
+      hasCount(property.beds) || hasCount(property.baths) || property.area > 0;
 
   Widget _buildPriceAndLocation() {
     // Soft-hide pricing UI for Real Estate (UI-only change, easily re-enabled)
