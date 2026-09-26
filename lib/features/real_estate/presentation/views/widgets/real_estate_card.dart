@@ -2,6 +2,7 @@ import 'package:aqarat/core/app_services/remote_services/end_points.dart';
 import 'package:aqarat/core/constants/app_colors.dart';
 import 'package:aqarat/core/utils/field_visibility.dart';
 import 'package:aqarat/core/widgets/custom_cached_network_image.dart';
+import 'package:aqarat/features/home/presentation/views/widgets/home_offer_badge.dart';
 import 'package:aqarat/features/real_estate/data/models/property_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -22,6 +23,11 @@ class RealEstateCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final double offerVal = property.offerPercentage is num
+        ? (property.offerPercentage as num).toDouble()
+        : (double.tryParse(property.offerPercentage.toString()) ?? 0.0);
+    final bool showOffer = property.hasOffer && offerVal > 0;
+
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -43,8 +49,14 @@ class RealEstateCard extends StatelessWidget {
               _buildImage(),
               _buildGradientOverlay(),
               _buildTopBar(),
-              _buildPriceAndLocation(),
+              _buildPriceAndLocation(context),
               _buildSpecsBar(),
+              if (showOffer)
+                PositionedDirectional(
+                  top: 0,
+                  start: 0,
+                  child: HomeOfferBadge(offerPercentage: offerVal),
+                ),
             ],
           ),
         ),
@@ -81,7 +93,7 @@ class RealEstateCard extends StatelessWidget {
           colors: [
             Colors.black.withValues(alpha: 0.15),
             Colors.transparent,
-            Colors.black.withValues(alpha: 0.4),
+            Colors.black.withValues(alpha: 0.45),
           ],
           stops: const [0.0, 0.4, 1.0],
         ),
@@ -126,7 +138,7 @@ class RealEstateCard extends StatelessWidget {
           Icon(
             Icons.star_rounded,
             size: isGrid ? 15.sp : 17.sp,
-            color: AppColors.warning.withOpacity(0.9),
+            color: AppColors.warning.withValues(alpha: 0.9),
           ),
           SizedBox(width: 3.w),
           Text(
@@ -170,44 +182,27 @@ class RealEstateCard extends StatelessWidget {
   bool get _hasVisibleSpecs =>
       hasCount(property.beds) || hasCount(property.baths) || property.area > 0;
 
-  Widget _buildPriceAndLocation() {
-    // Soft-hide pricing UI for Real Estate (UI-only change, easily re-enabled)
+  Widget _buildPriceAndLocation(BuildContext context) {
     const showPrice = false;
-    // final showPrice = hasPriceText(property.price);
     final showLocation = hasText(property.location);
-    if (!showPrice && !showLocation) return const SizedBox.shrink();
+    final showCategory = hasText(property.category);
+
+    if (!showPrice && !showLocation && !showCategory) {
+      return const SizedBox.shrink();
+    }
+
     return PositionedDirectional(
       start: isGrid ? 8.w : 12.w,
-      bottom: _hasVisibleSpecs ? (isGrid ? 40.h : 58.h) : (isGrid ? 8.h : 12.h),
+      bottom: _hasVisibleSpecs ? (isGrid ? 38.h : 54.h) : (isGrid ? 8.h : 12.h),
       end: isGrid ? 8.w : 12.w,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          // Price container soft-hidden:
-          // if (showPrice)
-          //   Container(
-          //     padding: EdgeInsetsDirectional.symmetric(
-          //       horizontal: 12.w,
-          //       vertical: 5.h,
-          //     ),
-          //     decoration: BoxDecoration(
-          //       color: Colors.white.withValues(alpha: 0.92),
-          //       borderRadius: BorderRadius.circular(16.r),
-          //     ),
-          //     child: Text(
-          //       property.price,
-          //       maxLines: 1,
-          //       overflow: TextOverflow.ellipsis,
-          //       style: TextStyle(
-          //         fontSize: isGrid ? 10.sp : 13.sp,
-          //         fontWeight: FontWeight.bold,
-          //         color: AppColors.textPrimary,
-          //         fontFamily: 'Cairo',
-          //       ),
-          //     ),
-          //   ),
-          // if (showPrice && showLocation) SizedBox(height: 6.h),
+          if (showCategory) ...[
+            _buildCategoryBadge(context),
+            SizedBox(height: 3.h),
+          ],
           if (showLocation)
             Container(
               padding: EdgeInsetsDirectional.symmetric(
@@ -246,6 +241,76 @@ class RealEstateCard extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  Widget _buildCategoryBadge(BuildContext context) {
+    final String label = _getCategoryLabel(property.category);
+    final IconData icon = _getCategoryIcon(property.category);
+
+    return Container(
+      padding: EdgeInsetsDirectional.symmetric(
+        horizontal: isGrid ? 8.w : 10.w,
+        vertical: isGrid ? 3.h : 5.h,
+      ),
+      decoration: BoxDecoration(
+        color: AppColors.primary.withValues(alpha: 0.92),
+        borderRadius: BorderRadius.circular(16.r),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: isGrid ? 11.sp : 13.sp, color: Colors.white),
+          SizedBox(width: 3.w),
+          Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              fontSize: isGrid ? 9.sp : 11.sp,
+              fontWeight: FontWeight.bold,
+              color: Colors.white,
+              fontFamily: 'Cairo',
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  String _getCategoryLabel(String category) {
+    final cat = category.toLowerCase();
+    if (cat.contains('luxury') ||
+        cat.contains('real') ||
+        cat.contains('عقار')) {
+      return 'عقارات';
+    } else if (cat.contains('hotel') || cat.contains('فندق')) {
+      return 'غرفة فندقية';
+    } else if (cat.contains('workspace') ||
+        cat.contains('عمل') ||
+        cat.contains('مكتب')) {
+      return 'مساحة عمل';
+    } else if (cat.contains('student') || cat.contains('طلاب')) {
+      return 'سكن طلاب';
+    }
+    return category;
+  }
+
+  IconData _getCategoryIcon(String category) {
+    final cat = category.toLowerCase();
+    if (cat.contains('luxury') ||
+        cat.contains('real') ||
+        cat.contains('عقار')) {
+      return Icons.home_work_rounded;
+    } else if (cat.contains('hotel') || cat.contains('فندق')) {
+      return Icons.hotel_rounded;
+    } else if (cat.contains('workspace') ||
+        cat.contains('عمل') ||
+        cat.contains('مكتب')) {
+      return Icons.business_center_rounded;
+    } else if (cat.contains('student') || cat.contains('طلاب')) {
+      return Icons.school_rounded;
+    }
+    return Icons.category_rounded;
   }
 
   Widget _buildSpecsBar() {

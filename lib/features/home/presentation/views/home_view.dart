@@ -126,7 +126,7 @@ class _HomeViewState extends State<HomeView>
     ); // 2. ضروري جداً استدعاء super.build للحفاظ على الـ KeepAlive
 
     return Padding(
-      padding: EdgeInsetsDirectional.only(top: 5.h, bottom: 2.h),
+      padding: EdgeInsetsDirectional.only(top: 5.h, bottom: 0.h),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -140,7 +140,7 @@ class _HomeViewState extends State<HomeView>
               },
             ),
           ),
-          SizedBox(height: 6.h),
+          SizedBox(height: 4.h),
 
           // 2. Middle Scrollable Area (Starts from Company Services through Special Offers)
           Expanded(
@@ -165,7 +165,7 @@ class _HomeViewState extends State<HomeView>
                         );
                       },
                     ),
-                    SizedBox(height: 12.h),
+                    SizedBox(height: 8.h),
 
                     // 3. Special Offers Section
                     BlocProvider.value(
@@ -180,8 +180,9 @@ class _HomeViewState extends State<HomeView>
                             context.read<PropertiesCubit>().properties,
                           );
                           if (offers.isNotEmpty) _lastOffers = offers;
-                          final display =
-                              offers.isNotEmpty ? offers : _lastOffers;
+                          final display = offers.isNotEmpty
+                              ? offers
+                              : _lastOffers;
 
                           if (display.isEmpty) {
                             return const SizedBox.shrink();
@@ -212,7 +213,7 @@ class _HomeViewState extends State<HomeView>
 
           // 4. Fixed Bottom "Sell or Rent" Container (Pinned above BottomNavigationBar)
           Padding(
-            padding: EdgeInsetsDirectional.fromSTEB(15.w, 4.h, 15.w, 0),
+            padding: EdgeInsetsDirectional.fromSTEB(15.w, 2.h, 15.w, 0),
             child: SellRentBannerWidget(
               onListNowTap: () {
                 final service = CompanyServicesSectionWidget.defaultServices

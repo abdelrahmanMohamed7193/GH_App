@@ -50,6 +50,40 @@ class Helpers {
     );
   }
 
+  /// فتح رابط الخريطة المباشر (Google Maps Link) أو فتح الإحداثيات إن لم يوجد رابط
+  static Future<void> openMapLink({
+    String? mapLink,
+    double? latitude,
+    double? longitude,
+  }) async {
+    // 1. إذا كان رابط جوجل مابس متوفراً
+    if (mapLink != null && mapLink.trim().isNotEmpty) {
+      final String trimmed = mapLink.trim();
+      final Uri? uri = Uri.tryParse(
+        trimmed.startsWith('http') ? trimmed : 'https://$trimmed',
+      );
+      if (uri != null) {
+        try {
+          final bool launched = await launchUrl(
+            uri,
+            mode: LaunchMode.externalNonBrowserApplication,
+          );
+          if (!launched) {
+            await launchUrl(uri, mode: LaunchMode.platformDefault);
+          }
+          return;
+        } catch (e) {
+          debugPrint('Error launching map link: $e');
+        }
+      }
+    }
+
+    // 2. إذا لم يتوفر رابط، نستخدم الإحداثيات بدلاً منه
+    if (latitude != null && longitude != null) {
+      await openMap(latitude, longitude);
+    }
+  }
+
   /// فتح إحداثيات الموقع على تطبيق Google Maps الخارجي
   static Future<void> openMap(double? latitude, double? longitude) async {
     if (latitude == null || longitude == null) return;

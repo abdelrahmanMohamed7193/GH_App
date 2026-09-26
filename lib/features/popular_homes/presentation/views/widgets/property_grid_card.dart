@@ -1,5 +1,6 @@
 import 'package:aqarat/core/constants/app_colors.dart';
 import 'package:aqarat/core/utils/field_visibility.dart';
+import 'package:aqarat/features/home/presentation/views/widgets/home_offer_badge.dart';
 import 'package:aqarat/features/real_estate/data/models/property_model.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
@@ -38,7 +39,7 @@ class PropertyGridCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             _buildImage(),
-            _buildInfo(),
+            _buildInfo(context),
           ],
         ),
       ),
@@ -46,6 +47,11 @@ class PropertyGridCard extends StatelessWidget {
   }
 
   Widget _buildImage() {
+    final double offerVal = property.offerPercentage is num
+        ? (property.offerPercentage as num).toDouble()
+        : (double.tryParse(property.offerPercentage.toString()) ?? 0.0);
+    final bool showOffer = property.hasOffer && offerVal > 0;
+
     return Expanded(
       flex: 5,
       child: Stack(
@@ -54,6 +60,7 @@ class PropertyGridCard extends StatelessWidget {
             borderRadius: BorderRadius.vertical(top: Radius.circular(18.r)),
             child: SizedBox(
               width: double.infinity,
+              height: double.infinity,
               child: property.imagePath.startsWith('http')
                   ? CachedNetworkImage(
                       imageUrl: property.imagePath,
@@ -78,6 +85,12 @@ class PropertyGridCard extends StatelessWidget {
             right: 10.w,
             child: _buildFavoriteButton(),
           ),
+          if (showOffer)
+            PositionedDirectional(
+              top: 0,
+              start: 0,
+              child: HomeOfferBadge(offerPercentage: offerVal),
+            ),
         ],
       ),
     );
@@ -136,9 +149,11 @@ class PropertyGridCard extends StatelessWidget {
     );
   }
 
-  Widget _buildInfo() {
+  Widget _buildInfo(BuildContext context) {
     final showPrice = hasPriceText(property.price);
     final showLocation = hasText(property.location);
+    final showCategory = hasText(property.category);
+
     final specs = <Widget>[];
     if (hasCount(property.beds)) {
       specs.add(
@@ -167,21 +182,24 @@ class PropertyGridCard extends StatelessWidget {
         ),
       );
     }
+
     return Expanded(
       flex: 4,
       child: Padding(
-        padding: EdgeInsets.fromLTRB(12.w, 10.h, 12.w, 10.h),
+        padding: EdgeInsets.fromLTRB(10.w, 8.h, 10.w, 8.h),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
+            if (showCategory)
+              _buildCategoryBadge(property.category),
             if (showPrice)
               Text(
                 property.price,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  fontSize: 15.sp,
+                  fontSize: 14.sp,
                   fontWeight: FontWeight.bold,
                   color: AppColors.primary,
                   fontFamily: 'Cairo',
@@ -192,7 +210,7 @@ class PropertyGridCard extends StatelessWidget {
                 children: [
                   Icon(
                     Icons.location_on_rounded,
-                    size: 13.sp,
+                    size: 12.sp,
                     color: AppColors.textSecondary,
                   ),
                   SizedBox(width: 2.w),
@@ -202,7 +220,7 @@ class PropertyGridCard extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        fontSize: 11.sp,
+                        fontSize: 10.5.sp,
                         color: AppColors.textSecondary,
                         fontFamily: 'Cairo',
                       ),
@@ -224,6 +242,43 @@ class PropertyGridCard extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  Widget _buildCategoryBadge(String category) {
+    final String label = _getCategoryLabel(category);
+
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 2.h),
+      decoration: BoxDecoration(
+        color: AppColors.primarySoft,
+        borderRadius: BorderRadius.circular(8.r),
+      ),
+      child: Text(
+        label,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: TextStyle(
+          fontSize: 9.sp,
+          fontWeight: FontWeight.bold,
+          color: AppColors.primary,
+          fontFamily: 'Cairo',
+        ),
+      ),
+    );
+  }
+
+  String _getCategoryLabel(String category) {
+    final cat = category.toLowerCase();
+    if (cat.contains('luxury') || cat.contains('real') || cat.contains('عقار')) {
+      return 'عقارات';
+    } else if (cat.contains('hotel') || cat.contains('فندق')) {
+      return 'غرفة فندقية';
+    } else if (cat.contains('workspace') || cat.contains('عمل') || cat.contains('مكتب')) {
+      return 'مساحة عمل';
+    } else if (cat.contains('student') || cat.contains('طلاب')) {
+      return 'سكن طلاب';
+    }
+    return category;
   }
 
   Widget _buildSpecItem({

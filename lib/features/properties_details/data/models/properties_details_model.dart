@@ -1,4 +1,3 @@
-
 class PropertiesDetailsModel {
   int? id;
   String? title;
@@ -30,8 +29,45 @@ class PropertiesDetailsModel {
   dynamic capacity;
   dynamic workspaceCategory;
   dynamic bathroomsCount;
+  String? phoneNumber1;
+  String? phoneNumber2;
+  String? googleMapsLink;
 
-  PropertiesDetailsModel({this.id, this.title, this.description, this.category, this.status, this.price, this.city, this.address, this.areaInMeters, this.createdAt, this.imageUrls, this.listingType, this.offerPercentage, this.hasOffer, this.latitude, this.longitude, this.bedroomsCount, this.nightsMinStay, this.academicTermDuration, this.seatsCapacity, this.isBooked, this.pricingType, this.amenities, this.genderType, this.roomType, this.nearestUniversity, this.hotelRoomType, this.capacity, this.workspaceCategory, this.bathroomsCount});
+  PropertiesDetailsModel({
+    this.id,
+    this.title,
+    this.description,
+    this.category,
+    this.status,
+    this.price,
+    this.city,
+    this.address,
+    this.areaInMeters,
+    this.createdAt,
+    this.imageUrls,
+    this.listingType,
+    this.offerPercentage,
+    this.hasOffer,
+    this.latitude,
+    this.longitude,
+    this.bedroomsCount,
+    this.nightsMinStay,
+    this.academicTermDuration,
+    this.seatsCapacity,
+    this.isBooked,
+    this.pricingType,
+    this.amenities,
+    this.genderType,
+    this.roomType,
+    this.nearestUniversity,
+    this.hotelRoomType,
+    this.capacity,
+    this.workspaceCategory,
+    this.bathroomsCount,
+    this.phoneNumber1,
+    this.phoneNumber2,
+    this.googleMapsLink,
+  });
 
   PropertiesDetailsModel.fromJson(Map<String, dynamic> json) {
     id = json["id"];
@@ -44,7 +80,9 @@ class PropertiesDetailsModel {
     address = json["address"];
     areaInMeters = json["areaInMeters"];
     createdAt = json["createdAt"];
-    imageUrls = json["imageUrls"] == null ? null : List<String>.from(json["imageUrls"]);
+    imageUrls = json["imageUrls"] == null
+        ? null
+        : List<String>.from(json["imageUrls"]);
     listingType = json["listingType"];
     offerPercentage = json["offerPercentage"];
     hasOffer = json["hasOffer"];
@@ -64,6 +102,9 @@ class PropertiesDetailsModel {
     capacity = json["capacity"];
     workspaceCategory = json["workspaceCategory"];
     bathroomsCount = json["bathroomsCount"];
+    phoneNumber1 = json["phoneNumber1"];
+    phoneNumber2 = json["phoneNumber2"];
+    googleMapsLink = json["googleMapsLink"];
   }
 
   Map<String, dynamic> toJson() {
@@ -78,7 +119,7 @@ class PropertiesDetailsModel {
     _data["address"] = address;
     _data["areaInMeters"] = areaInMeters;
     _data["createdAt"] = createdAt;
-    if(imageUrls != null) {
+    if (imageUrls != null) {
       _data["imageUrls"] = imageUrls;
     }
     _data["listingType"] = listingType;
@@ -100,6 +141,9 @@ class PropertiesDetailsModel {
     _data["capacity"] = capacity;
     _data["workspaceCategory"] = workspaceCategory;
     _data["bathroomsCount"] = bathroomsCount;
+    _data["phoneNumber1"] = phoneNumber1;
+    _data["phoneNumber2"] = phoneNumber2;
+    _data["googleMapsLink"] = googleMapsLink;
     return _data;
   }
 }

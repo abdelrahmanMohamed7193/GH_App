@@ -91,9 +91,9 @@ class SpecialOffersSectionWidget extends StatelessWidget {
                     padding: EdgeInsets.only(bottom: 6.h),
                     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: 2,
-                      crossAxisSpacing: 12.w,
-                      mainAxisSpacing: 12.h,
-                      childAspectRatio: 0.85,
+                      crossAxisSpacing: 10.w,
+                      mainAxisSpacing: 10.h,
+                      childAspectRatio: 0.90,
                     ),
                     itemCount: list.length,
                     itemBuilder: (context, index) {
@@ -112,9 +112,9 @@ class SpecialOffersSectionWidget extends StatelessWidget {
                   padding: EdgeInsets.zero,
                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: 2,
-                    crossAxisSpacing: 12.w,
-                    mainAxisSpacing: 12.h,
-                    childAspectRatio: 0.85,
+                    crossAxisSpacing: 10.w,
+                    mainAxisSpacing: 10.h,
+                    childAspectRatio: 0.90,
                   ),
                   itemCount: list.length,
                   itemBuilder: (context, index) {

@@ -14,8 +14,11 @@ class FavModel {
   String? listingType;
   dynamic offerPercentage;
   bool? hasOffer;
+  String? phoneNumber1;
+  String? phoneNumber2;
+  String? googleMapsLink;
 
-  FavModel({this.id, this.title, this.description, this.category, this.status, this.price, this.city, this.address, this.areaInMeters, this.createdAt, this.imageUrls, this.listingType, this.offerPercentage, this.hasOffer});
+  FavModel({this.id, this.title, this.description, this.category, this.status, this.price, this.city, this.address, this.areaInMeters, this.createdAt, this.imageUrls, this.listingType, this.offerPercentage, this.hasOffer, this.phoneNumber1, this.phoneNumber2, this.googleMapsLink});
 
   FavModel.fromJson(Map<String, dynamic> json) {
     id = json["id"];
@@ -32,6 +35,9 @@ class FavModel {
     listingType = json["listingType"];
     offerPercentage = json["offerPercentage"];
     hasOffer = json["hasOffer"] ?? false;
+    phoneNumber1 = json["phoneNumber1"];
+    phoneNumber2 = json["phoneNumber2"];
+    googleMapsLink = json["googleMapsLink"];
   }
 
   Map<String, dynamic> toJson() {
@@ -52,6 +58,9 @@ class FavModel {
     _data["listingType"] = listingType;
     _data["offerPercentage"] = offerPercentage;
     _data["hasOffer"] = hasOffer;
+    _data["phoneNumber1"] = phoneNumber1;
+    _data["phoneNumber2"] = phoneNumber2;
+    _data["googleMapsLink"] = googleMapsLink;
     return _data;
   }
 }

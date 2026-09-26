@@ -60,8 +60,11 @@ class Items {
   dynamic capacity;
   dynamic workspaceCategory;
   int? bathroomsCount;
+  String? phoneNumber1;
+  String? phoneNumber2;
+  String? googleMapsLink;
 
-  Items({this.id, this.title, this.description, this.category, this.status, this.price, this.city, this.address, this.areaInMeters, this.createdAt, this.imageUrls, this.listingType, this.offerPercentage, this.hasOffer, this.latitude, this.longitude, this.bedroomsCount, this.nightsMinStay, this.academicTermDuration, this.seatsCapacity, this.isBooked, this.pricingType, this.amenities, this.genderType, this.roomType, this.nearestUniversity, this.hotelRoomType, this.capacity, this.workspaceCategory, this.bathroomsCount});
+  Items({this.id, this.title, this.description, this.category, this.status, this.price, this.city, this.address, this.areaInMeters, this.createdAt, this.imageUrls, this.listingType, this.offerPercentage, this.hasOffer, this.latitude, this.longitude, this.bedroomsCount, this.nightsMinStay, this.academicTermDuration, this.seatsCapacity, this.isBooked, this.pricingType, this.amenities, this.genderType, this.roomType, this.nearestUniversity, this.hotelRoomType, this.capacity, this.workspaceCategory, this.bathroomsCount, this.phoneNumber1, this.phoneNumber2, this.googleMapsLink});
 
   Items.fromJson(Map<String, dynamic> json) {
     id = json["id"];
@@ -94,6 +97,9 @@ class Items {
     capacity = json["capacity"];
     workspaceCategory = json["workspaceCategory"];
     bathroomsCount = json["bathroomsCount"];
+    phoneNumber1 = json["phoneNumber1"];
+    phoneNumber2 = json["phoneNumber2"];
+    googleMapsLink = json["googleMapsLink"];
   }
 
   Map<String, dynamic> toJson() {
@@ -130,6 +136,9 @@ class Items {
     _data["capacity"] = capacity;
     _data["workspaceCategory"] = workspaceCategory;
     _data["bathroomsCount"] = bathroomsCount;
+    _data["phoneNumber1"] = phoneNumber1;
+    _data["phoneNumber2"] = phoneNumber2;
+    _data["googleMapsLink"] = googleMapsLink;
     return _data;
   }
 }

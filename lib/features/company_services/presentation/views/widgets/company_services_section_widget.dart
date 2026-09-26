@@ -133,7 +133,7 @@ class CompanyServicesSectionWidget extends StatelessWidget {
               crossAxisCount: 2,
               crossAxisSpacing: 6.w,
               mainAxisSpacing: 6.h,
-              childAspectRatio: 1.45,
+              childAspectRatio: 1.6,
             ),
             itemCount: visibleServices.length,
             itemBuilder: (context, index) {

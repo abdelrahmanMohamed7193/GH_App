@@ -12,8 +12,18 @@ class DetailsLocationCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final bool hasMapLink =
+        property.googleMapsLink != null &&
+        property.googleMapsLink!.trim().isNotEmpty;
     final bool hasCoordinates =
         property.latitude != null && property.longitude != null;
+    final bool canOpenMap = hasMapLink || hasCoordinates;
+
+    double? parseCoord(dynamic val) {
+      if (val is num) return val.toDouble();
+      if (val is String) return double.tryParse(val);
+      return null;
+    }
 
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 20.w),
@@ -33,9 +43,12 @@ class DetailsLocationCard extends StatelessWidget {
           Material(
             color: Colors.transparent,
             child: InkWell(
-              onTap: hasCoordinates
-                  ? () =>
-                        Helpers.openMap(property.latitude!, property.longitude!)
+              onTap: canOpenMap
+                  ? () => Helpers.openMapLink(
+                      mapLink: property.googleMapsLink,
+                      latitude: parseCoord(property.latitude),
+                      longitude: parseCoord(property.longitude),
+                    )
                   : null,
               borderRadius: BorderRadius.circular(20.r),
               child: Ink(
@@ -75,7 +88,7 @@ class DetailsLocationCard extends StatelessWidget {
                         ),
                       ),
                     ],
-                    if (hasCoordinates) ...[
+                    if (canOpenMap) ...[
                       SizedBox(height: 8.h),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
