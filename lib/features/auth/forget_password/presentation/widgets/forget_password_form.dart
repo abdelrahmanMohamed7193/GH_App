@@ -22,12 +22,8 @@ class _ForgetPasswordFormState
   final GlobalKey<FormState> _formKey =
   GlobalKey<FormState>();
 
-  final TextEditingController _emailController =
-  TextEditingController();
-
   @override
   void dispose() {
-    _emailController.dispose();
     super.dispose();
   }
 
@@ -36,10 +32,9 @@ class _ForgetPasswordFormState
       return;
     }
 
-    context
-        .read<ForgetPasswordCubit>()
-        .sendPasswordResetEmail(
-      email: _emailController.text,
+    final cubit = context.read<ForgetPasswordCubit>();
+    cubit.sendPasswordResetEmail(
+      email: cubit.emailController.text,
     );
   }
 
@@ -49,13 +44,14 @@ class _ForgetPasswordFormState
       builder: (context, state) {
         final isLoading =
         state is ForgetPasswordLoading;
+        final cubit = context.read<ForgetPasswordCubit>();
 
         return Form(
           key: _formKey,
           child: Column(
             children: [
               TextFormField(
-                controller: _emailController,
+                controller: cubit.emailController,
                 keyboardType: TextInputType.emailAddress,
                 textInputAction: TextInputAction.done,
                 decoration: InputDecoration(

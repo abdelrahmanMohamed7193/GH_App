@@ -21,6 +21,7 @@ class Routes {
   static const String companyFormation = '/company-formation';
   static const String listProperty = '/list-property';
   static const String forgetPassword = '/forgetPassword';
+  static const String resetPassword = '/resetPassword';
   static const String properties = '/properties';
   static const String myBookings = '/myBookings';
   static const String favorites = '/favorites';

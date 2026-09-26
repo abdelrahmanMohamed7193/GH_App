@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'package:dartz/dartz.dart';
 import '../../../../../core/app_services/remote_services/api_service.dart';
 import '../../../../../core/app_services/remote_services/end_points.dart';
@@ -16,12 +15,11 @@ class ForgetPasswordRepoImpl implements ForgetPasswordRepo {
     required String email,
   }) async {
     try {
-      var data = json.encode({
-        "email": "ahmed.test@example.com"
-      });
       final response = await apiService!.postData(
         endPoint: EndPoints.forgotPassword,
-        data: data,
+        data: {
+          "email": email.trim(),
+        },
       );
       final result = ForgetPasswordModel.fromJson(response.data);
       return right(result);

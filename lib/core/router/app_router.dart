@@ -1,5 +1,6 @@
 import 'package:aqarat/core/app_services/remote_services/service_locator.dart';
 import 'package:aqarat/features/auth/forget_password/presentation/views/forget_password_view.dart';
+import 'package:aqarat/features/auth/reset_password/presentation/views/reset_password_view.dart';
 import 'package:aqarat/features/company_formation/presentation/views/company_formation_view.dart';
 import 'package:aqarat/features/company_services/presentation/views/all_company_services_view.dart';
 import 'package:aqarat/features/fav/presentation/view_model/fav_cubit.dart';
@@ -100,6 +101,11 @@ class AppRouter {
       case Routes.forgetPassword:
         return transition(
           screen: const ForgetPasswordView(),
+          type: PageTransitionType.rightToLeft,
+        );
+      case Routes.resetPassword:
+        return transition(
+          screen: const ResetPasswordView(),
           type: PageTransitionType.rightToLeft,
         );
       case Routes.allCompanyServices:

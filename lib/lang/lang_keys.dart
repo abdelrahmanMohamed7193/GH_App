@@ -83,6 +83,11 @@ abstract class LangKeys {
   static const resetLinkSent = "resetLinkSent";
   static const resetLinkSentDesc = "resetLinkSentDesc";
   static const backToLogin = "backToLogin";
+  static const resetPasswordTitle = "resetPasswordTitle";
+  static const resetPasswordSubtitle = "resetPasswordSubtitle";
+  static const newPassword = "newPassword";
+  static const resetPasswordButton = "resetPasswordButton";
+  static const resetPasswordSuccess = "resetPasswordSuccess";
   static const hintEightChars = "hintEightChars";
   static const hintUpperCase = "hintUpperCase";
   static const hintLowerCase = "hintLowerCase";

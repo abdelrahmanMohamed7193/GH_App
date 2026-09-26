@@ -150,7 +150,11 @@ class PropertyGridCard extends StatelessWidget {
   }
 
   Widget _buildInfo(BuildContext context) {
-    final showPrice = hasPriceText(property.price);
+    final catLower = property.category.toLowerCase();
+    final bool isRealEstate = catLower.contains('luxury') || catLower.contains('real');
+
+    // Hide price only for Real Estate/Luxury; show for all other categories
+    final showPrice = hasPriceText(property.price) && !isRealEstate;
     final showLocation = hasText(property.location);
     final showCategory = hasText(property.category);
 
@@ -192,10 +196,10 @@ class PropertyGridCard extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             if (showCategory)
-              _buildCategoryBadge(property.category),
+              _buildCategoryBadge(context, property.category),
             if (showPrice)
               Text(
-                property.price,
+                _formatPrice(property.price),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
@@ -244,8 +248,8 @@ class PropertyGridCard extends StatelessWidget {
     );
   }
 
-  Widget _buildCategoryBadge(String category) {
-    final String label = _getCategoryLabel(category);
+  Widget _buildCategoryBadge(BuildContext context, String category) {
+    final String label = _getCategoryLabel(context, category);
 
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 6.w, vertical: 2.h),
@@ -267,18 +271,29 @@ class PropertyGridCard extends StatelessWidget {
     );
   }
 
-  String _getCategoryLabel(String category) {
+  String _getCategoryLabel(BuildContext context, String category) {
+    final bool isArabic = Localizations.localeOf(context).languageCode == 'ar';
     final cat = category.toLowerCase();
     if (cat.contains('luxury') || cat.contains('real') || cat.contains('عقار')) {
-      return 'عقارات';
+      return isArabic ? 'عقارات' : 'Real Estate';
     } else if (cat.contains('hotel') || cat.contains('فندق')) {
-      return 'غرفة فندقية';
+      return isArabic ? 'شقة فندقية' : 'Hotel Apartment';
     } else if (cat.contains('workspace') || cat.contains('عمل') || cat.contains('مكتب')) {
-      return 'مساحة عمل';
+      return isArabic ? 'مكاتب عمل' : 'Workspaces';
     } else if (cat.contains('student') || cat.contains('طلاب')) {
-      return 'سكن طلاب';
+      return isArabic ? 'سكن طلاب' : 'Student Housing';
     }
     return category;
+  }
+
+  String _formatPrice(dynamic priceVal) {
+    if (priceVal == null) return '';
+    final String pStr = priceVal.toString();
+    final String formatted = pStr.replaceAllMapped(
+      RegExp(r'(\d)(?=(\d{3})+(?!\d))'),
+      (match) => '${match[1]},',
+    );
+    return '$formatted EGP';
   }
 
   Widget _buildSpecItem({

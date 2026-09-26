@@ -43,7 +43,8 @@ class EnLang {
     "listProperty": "List Property",
     "propertiesCount": "{count} properties",
     "noPropertiesFound": "No properties found",
-    "noPropertiesDescription": "There are no properties available at the moment.",
+    "noPropertiesDescription":
+        "There are no properties available at the moment.",
     "tryAgain": "Try Again",
     "retry": "Retry",
     "failedToLoadMore": "Failed to load more",
@@ -78,14 +79,20 @@ class EnLang {
     "verifySuccess": "Account verified successfully",
     "forgotPasswordTitle": "Forgot Password?",
     "forgotPasswordSubtitle":
-        "Enter your email associated with your account, and we'll send you a link to reset your password.",
+        "Enter your email associated with your account, and we'll send you a verification code to reset your password.",
     "enterEmail": "Enter email",
     "enterValidEmail": "Enter a valid email",
-    "sendResetLink": "Send Reset Link",
-    "resetLinkSent": "Reset Link Sent",
+    "sendResetLink": "Send Verification Code",
+    "resetLinkSent": "Verification Code Sent",
     "resetLinkSentDesc":
-        "A link to reset your password has been sent to your email.\nPlease check your inbox or spam folder.",
+        "A verification code has been sent to your email.\nPlease check your inbox or spam folder.",
     "backToLogin": "Back to Login",
+    "resetPasswordTitle": "Reset Password",
+    "resetPasswordSubtitle":
+        "Enter the code sent to your email and your new password",
+    "newPassword": "New Password",
+    "resetPasswordButton": "Update Password",
+    "resetPasswordSuccess": "Password updated successfully",
     "hintEightChars": "At least 8 characters",
     "hintUpperCase": "Uppercase (A-Z)",
     "hintLowerCase": "Lowercase (a-z)",
@@ -98,7 +105,8 @@ class EnLang {
     "passwordUpperCase": "Password must contain at least one uppercase letter",
     "passwordLowerCase": "Password must contain at least one lowercase letter",
     "passwordNumber": "Password must contain at least one number",
-    "passwordSpecialChar": "Password must contain at least one special character",
+    "passwordSpecialChar":
+        "Password must contain at least one special character",
     "phoneRequired": "Phone number is required",
     "phoneInvalid": "Invalid phone number (01XXXXXXXXX)",
     "nameRequired": "Name is required",
@@ -131,7 +139,8 @@ class EnLang {
     "favorites": "Favorites",
     "favoritesCount": "{count} favorites",
     "noFavoritesFound": "No favorites yet",
-    "noFavoritesDescription": "Tap the heart icon on any property to save it here.",
+    "noFavoritesDescription":
+        "Tap the heart icon on any property to save it here.",
     "favoriteAdded": "Added to favorites",
     "favoriteRemoved": "Removed from favorites",
     "favoriteActionFailed": "Couldn't update favorites. Please try again.",
@@ -181,7 +190,8 @@ class EnLang {
     "needsVirtualOffice": "No - Need Virtual Office",
     "needsWorkspace": "No - Need Workspace",
     "documentAttachment": "Document Attachment",
-    "documentAttachmentHint": "Select file (PDF, JPG, PNG up to 5MB) - National ID / Passport",
+    "documentAttachmentHint":
+        "Select file (PDF, JPG, PNG up to 5MB) - National ID / Passport",
     "additionalNotes": "Additional Notes",
     "submitCompanyRequest": "Submit Request",
     "companyFormationDescription":
@@ -206,7 +216,7 @@ class EnLang {
     "arabic": "العربية",
     "english": "English",
 
-    "features": "Features",
+    "features": "Amenities",
     "nights": "Nights",
     "seats": "Seats",
     "capacityLabel": "Capacity",

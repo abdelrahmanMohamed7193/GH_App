@@ -6,6 +6,7 @@ class EndPoints {
   static const String verifyEmail = 'auth/verify-email';
   static const String resendCode = 'auth/resend-code';
   static const String forgotPassword = 'auth/forgot-password';
+  static const String resetPassword = 'auth/reset-password';
   static const String properties = 'properties';
   static const String cities = 'properties/cities';
   static const String bookings = 'bookings';

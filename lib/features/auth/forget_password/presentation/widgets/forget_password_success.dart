@@ -1,7 +1,12 @@
 import 'package:aqarat/core/constants/app_colors.dart';
+import 'package:aqarat/core/extensions/navigation_extension.dart';
+import 'package:aqarat/core/router/app_routes.dart';
 import 'package:aqarat/lang/lang_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../view_model/forget_password_cubit.dart';
 
 class ForgetPasswordSuccess extends StatelessWidget {
   const ForgetPasswordSuccess({
@@ -10,6 +15,9 @@ class ForgetPasswordSuccess extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cubit = context.read<ForgetPasswordCubit>();
+    final email = cubit.emailController.text;
+
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(24),
@@ -61,11 +69,24 @@ class ForgetPasswordSuccess extends StatelessWidget {
               height: 52,
               child: ElevatedButton(
                 onPressed: () {
-                  Navigator.pop(context);
+                  context.pushNamed(Routes.resetPassword, arguments: email);
                 },
-                child: Text(
-                  context.tr(LangKeys.backToLogin),
+                child: const Text(
+                  'إدخال كود الاستعادة',
+                  style: TextStyle(fontFamily: 'Cairo', fontWeight: FontWeight.bold),
                 ),
+              ),
+            ),
+
+            const SizedBox(height: 12),
+
+            TextButton(
+              onPressed: () {
+                Navigator.pop(context);
+              },
+              child: Text(
+                context.tr(LangKeys.backToLogin),
+                style: const TextStyle(fontFamily: 'Cairo'),
               ),
             ),
           ],

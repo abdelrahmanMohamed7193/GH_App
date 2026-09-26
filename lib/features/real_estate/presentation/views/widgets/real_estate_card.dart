@@ -93,7 +93,7 @@ class RealEstateCard extends StatelessWidget {
           colors: [
             Colors.black.withValues(alpha: 0.15),
             Colors.transparent,
-            Colors.black.withValues(alpha: 0.45),
+            Colors.black.withValues(alpha: 0.50),
           ],
           stops: const [0.0, 0.4, 1.0],
         ),
@@ -129,7 +129,7 @@ class RealEstateCard extends StatelessWidget {
         vertical: isGrid ? 3.h : 6.h,
       ),
       decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.9),
+        color: AppColors.primary.withValues(alpha: 0.92),
         borderRadius: BorderRadius.circular(20.r),
       ),
       child: Row(
@@ -138,7 +138,7 @@ class RealEstateCard extends StatelessWidget {
           Icon(
             Icons.star_rounded,
             size: isGrid ? 15.sp : 17.sp,
-            color: AppColors.warning.withValues(alpha: 0.9),
+            color: AppColors.secondary,
           ),
           SizedBox(width: 3.w),
           Text(
@@ -148,7 +148,7 @@ class RealEstateCard extends StatelessWidget {
             style: TextStyle(
               fontSize: isGrid ? 9.sp : 11.sp,
               fontWeight: FontWeight.bold,
-              color: AppColors.textPrimary,
+              color: Colors.white,
               fontFamily: 'Cairo',
             ),
           ),
@@ -163,7 +163,7 @@ class RealEstateCard extends StatelessWidget {
       child: Container(
         padding: EdgeInsets.all(isGrid ? 5.w : 7.w),
         decoration: BoxDecoration(
-          color: Colors.white.withValues(alpha: 0.92),
+          color: AppColors.primary.withValues(alpha: 0.92),
           shape: BoxShape.circle,
         ),
         child: Icon(
@@ -173,7 +173,7 @@ class RealEstateCard extends StatelessWidget {
           size: isGrid ? 15.sp : 18.sp,
           color: property.isFavorite
               ? AppColors.accentRed
-              : AppColors.textPrimary,
+              : Colors.white,
         ),
       ),
     );
@@ -183,11 +183,21 @@ class RealEstateCard extends StatelessWidget {
       hasCount(property.beds) || hasCount(property.baths) || property.area > 0;
 
   Widget _buildPriceAndLocation(BuildContext context) {
-    const showPrice = false;
-    final showLocation = hasText(property.location);
-    final showCategory = hasText(property.category);
+    final catLower = property.category.toLowerCase();
+    final bool isRealEstate =
+        catLower.contains('luxury') ||
+        catLower.contains('real') ||
+        catLower.isEmpty;
 
-    if (!showPrice && !showLocation && !showCategory) {
+    // Show price for non-real estate items (e.g. Hotel Rooms, Workspaces in Special Offers)
+    final bool showPrice = hasPriceText(property.price) && !isRealEstate;
+    final String cityText = hasText(property.city)
+        ? property.city
+        : property.location;
+    final bool showCity = hasText(cityText);
+    final bool showCategory = hasText(property.category);
+
+    if (!showPrice && !showCity && !showCategory) {
       return const SizedBox.shrink();
     }
 
@@ -199,18 +209,45 @@ class RealEstateCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
+          // 1. Price at the top in Gold
+          if (showPrice) ...[
+            Container(
+              padding: EdgeInsetsDirectional.symmetric(
+                horizontal: isGrid ? 9.w : 11.w,
+                vertical: isGrid ? 3.h : 5.h,
+              ),
+              decoration: BoxDecoration(
+                color: AppColors.primary.withValues(alpha: 0.92),
+                borderRadius: BorderRadius.circular(16.r),
+              ),
+              child: Text(
+                _formatPrice(property.price),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: isGrid ? 10.sp : 12.sp,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.secondary, // Gold for price
+                  fontFamily: 'Cairo',
+                ),
+              ),
+            ),
+            SizedBox(height: 3.h),
+          ],
+          // 2. Category below price
           if (showCategory) ...[
             _buildCategoryBadge(context),
             SizedBox(height: 3.h),
           ],
-          if (showLocation)
+          // 3. City below category
+          if (showCity)
             Container(
               padding: EdgeInsetsDirectional.symmetric(
                 horizontal: isGrid ? 8.w : 10.w,
                 vertical: isGrid ? 3.h : 5.h,
               ),
               decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: 0.92),
+                color: AppColors.primary.withValues(alpha: 0.92),
                 borderRadius: BorderRadius.circular(16.r),
               ),
               child: Row(
@@ -219,18 +256,18 @@ class RealEstateCard extends StatelessWidget {
                   Icon(
                     Icons.location_on_rounded,
                     size: isGrid ? 11.sp : 13.sp,
-                    color: AppColors.textPrimary,
+                    color: Colors.white,
                   ),
                   SizedBox(width: 3.w),
                   Flexible(
                     child: Text(
-                      property.location,
+                      cityText,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontSize: isGrid ? 9.sp : 11.sp,
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.textPrimary,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
                         fontFamily: 'Cairo',
                       ),
                     ),
@@ -244,7 +281,7 @@ class RealEstateCard extends StatelessWidget {
   }
 
   Widget _buildCategoryBadge(BuildContext context) {
-    final String label = _getCategoryLabel(property.category);
+    final String label = _getCategoryLabel(context, property.category);
     final IconData icon = _getCategoryIcon(property.category);
 
     return Container(
@@ -268,7 +305,7 @@ class RealEstateCard extends StatelessWidget {
             style: TextStyle(
               fontSize: isGrid ? 9.sp : 11.sp,
               fontWeight: FontWeight.bold,
-              color: Colors.white,
+              color: Colors.white, // White text
               fontFamily: 'Cairo',
             ),
           ),
@@ -277,20 +314,21 @@ class RealEstateCard extends StatelessWidget {
     );
   }
 
-  String _getCategoryLabel(String category) {
+  String _getCategoryLabel(BuildContext context, String category) {
+    final bool isArabic = Localizations.localeOf(context).languageCode == 'ar';
     final cat = category.toLowerCase();
     if (cat.contains('luxury') ||
         cat.contains('real') ||
         cat.contains('عقار')) {
-      return 'عقارات';
+      return isArabic ? 'عقارات' : 'Real Estate';
     } else if (cat.contains('hotel') || cat.contains('فندق')) {
-      return 'غرفة فندقية';
+      return isArabic ? 'شقة فندقية' : 'Hotel Apartment';
     } else if (cat.contains('workspace') ||
         cat.contains('عمل') ||
         cat.contains('مكتب')) {
-      return 'مساحة عمل';
+      return isArabic ? 'مكاتب عمل' : 'Workspaces';
     } else if (cat.contains('student') || cat.contains('طلاب')) {
-      return 'سكن طلاب';
+      return isArabic ? 'سكن طلاب' : 'Student Housing';
     }
     return category;
   }
@@ -313,15 +351,21 @@ class RealEstateCard extends StatelessWidget {
     return Icons.category_rounded;
   }
 
+  String _formatPrice(dynamic priceVal) {
+    if (priceVal == null) return '';
+    final String pStr = priceVal.toString();
+    final String formatted = pStr.replaceAllMapped(
+      RegExp(r'(\d)(?=(\d{3})+(?!\d))'),
+      (match) => '${match[1]},',
+    );
+    return '$formatted EGP';
+  }
+
   Widget _buildSpecsBar() {
     final specs = <Widget>[];
     if (hasCount(property.beds)) {
       specs.add(
-        _buildSpecItem(
-          icon: Icons.bed_outlined,
-          text: '${property.beds} Bed',
-          color: AppColors.specBed,
-        ),
+        _buildSpecItem(icon: Icons.bed_outlined, text: '${property.beds} Bed'),
       );
     }
     if (hasCount(property.baths)) {
@@ -329,7 +373,6 @@ class RealEstateCard extends StatelessWidget {
         _buildSpecItem(
           icon: Icons.bathtub_outlined,
           text: '${property.baths} Bath',
-          color: AppColors.specBath,
         ),
       );
     }
@@ -338,7 +381,6 @@ class RealEstateCard extends StatelessWidget {
         _buildSpecItem(
           icon: Icons.square_foot_rounded,
           text: '${property.area.toInt()} sqm',
-          color: AppColors.specArea,
         ),
       );
     }
@@ -349,11 +391,11 @@ class RealEstateCard extends StatelessWidget {
       bottom: isGrid ? 6.h : 10.h,
       child: Container(
         padding: EdgeInsetsDirectional.symmetric(
-          horizontal: isGrid ? 4.w : 12.w,
-          vertical: isGrid ? 4.h : 7.h,
+          horizontal: isGrid ? 6.w : 12.w,
+          vertical: isGrid ? 4.h : 6.h,
         ),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: AppColors.primary.withValues(alpha: 0.92),
           borderRadius: BorderRadius.circular(isGrid ? 10.r : 14.r),
         ),
         child: FittedBox(
@@ -372,23 +414,19 @@ class RealEstateCard extends StatelessWidget {
     );
   }
 
-  Widget _buildSpecItem({
-    required IconData icon,
-    required String text,
-    required Color color,
-  }) {
+  Widget _buildSpecItem({required IconData icon, required String text}) {
     return Row(
       children: [
-        Icon(icon, size: isGrid ? 16.sp : 16.sp, color: color),
+        Icon(icon, size: isGrid ? 15.sp : 16.sp, color: Colors.white),
         SizedBox(width: 3.w),
         Text(
           text,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: TextStyle(
-            fontSize: isGrid ? 10.sp : 11.sp,
+            fontSize: isGrid ? 9.5.sp : 11.sp,
             fontWeight: FontWeight.bold,
-            color: AppColors.textPrimary,
+            color: Colors.white,
             fontFamily: 'Cairo',
           ),
         ),
@@ -397,6 +435,10 @@ class RealEstateCard extends StatelessWidget {
   }
 
   Widget _buildDivider() {
-    return Container(height: 12.h, width: 1, color: AppColors.grey300);
+    return Container(
+      height: 12.h,
+      width: 1,
+      color: Colors.white.withValues(alpha: 0.4),
+    );
   }
 }

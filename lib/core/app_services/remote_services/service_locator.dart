@@ -6,6 +6,7 @@ import 'package:get_it/get_it.dart';
 import '../../../features/auth/forget_password/data/repos/forget_password_repo_impl.dart';
 import '../../../features/auth/login/data/repos/login_repos_imple.dart';
 import '../../../features/auth/register/data/repos/register_repos_imple.dart';
+import '../../../features/auth/reset_password/data/repos/reset_password_repo_impl.dart';
 import '../../../features/auth/verify_email/data/repos/verify_email_repos_imple.dart';
 import '../../../features/company_formation/data/repos/company_formation_repo_impl.dart';
 import '../../../features/company_formation/presentation/view_model/company_formation_cubit.dart';
@@ -37,6 +38,9 @@ void setup() {
   getIt.registerSingleton<HomeRepoImpl>(HomeRepoImpl(getIt.get<ApiService>()));
   getIt.registerSingleton<ForgetPasswordRepoImpl>(
     ForgetPasswordRepoImpl(getIt.get<ApiService>()),
+  );
+  getIt.registerSingleton<ResetPasswordRepoImpl>(
+    ResetPasswordRepoImpl(getIt.get<ApiService>()),
   );
   getIt.registerSingleton<PropertiesDetailsRepoImpl>(
     PropertiesDetailsRepoImpl(getIt.get<ApiService>()),
@@ -82,7 +86,5 @@ void setup() {
     CompanyFormationRepoImpl(getIt.get<ApiService>()),
   );
 
-  getIt.registerFactory<CompanyFormationCubit>(
-    () => CompanyFormationCubit(),
-  );
+  getIt.registerFactory<CompanyFormationCubit>(() => CompanyFormationCubit());
 }

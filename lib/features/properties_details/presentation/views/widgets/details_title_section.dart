@@ -14,6 +14,11 @@ class DetailsTitleSection extends StatelessWidget {
     final bool hasOffer =
         (property.hasOffer == true) && ((property.offerPercentage ?? 0) > 0);
 
+    final catLower = (property.category ?? '').toLowerCase();
+    final bool isRealEstate = catLower.contains('luxury') ||
+        catLower.contains('real') ||
+        catLower.isEmpty;
+
     return Padding(
       padding: EdgeInsets.fromLTRB(20.w, 20.h, 20.w, 0),
       child: Column(
@@ -21,9 +26,12 @@ class DetailsTitleSection extends StatelessWidget {
         children: [
           Row(
             crossAxisAlignment: CrossAxisAlignment.center,
+            mainAxisAlignment: isRealEstate
+                ? MainAxisAlignment.end
+                : MainAxisAlignment.spaceBetween,
             children: [
-              Expanded(
-                child: Row(
+              if (!isRealEstate)
+                Row(
                   children: [
                     Text(
                       '${property.price ?? 0} EGP',
@@ -58,7 +66,6 @@ class DetailsTitleSection extends StatelessWidget {
                     ],
                   ],
                 ),
-              ),
               if (property.category != null && property.category!.isNotEmpty)
                 _CategoryBadge(category: property.category!),
             ],

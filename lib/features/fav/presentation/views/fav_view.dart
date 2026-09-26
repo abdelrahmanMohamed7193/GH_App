@@ -1,10 +1,12 @@
 import 'package:aqarat/core/constants/app_colors.dart';
 import 'package:aqarat/core/extensions/navigation_extension.dart';
+import 'package:aqarat/core/router/app_routes.dart';
 import 'package:aqarat/features/fav/data/models/fav_model.dart';
 import 'package:aqarat/features/fav/presentation/view_model/fav_cubit.dart';
 import 'package:aqarat/features/fav/presentation/view_model/fav_states.dart';
-import 'package:aqarat/features/fav/presentation/views/widgets/fav_card.dart';
 import 'package:aqarat/features/fav/presentation/views/widgets/fav_toast_listener.dart';
+import 'package:aqarat/features/real_estate/data/models/property_model.dart';
+import 'package:aqarat/features/real_estate/presentation/views/widgets/real_estate_card.dart';
 import 'package:aqarat/lang/lang_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -330,12 +332,54 @@ class _FavViewState extends State<FavView> {
     );
   }
 
+  PropertyModel _mapFavToProperty(FavModel fav) {
+    double toDouble(dynamic value) {
+      if (value is num) return value.toDouble();
+      if (value is String) return double.tryParse(value) ?? 0.0;
+      return 0.0;
+    }
+
+    final double offer = toDouble(fav.offerPercentage);
+    final String firstImage = (fav.imageUrls?.isNotEmpty ?? false)
+        ? fav.imageUrls!.first.toString()
+        : '';
+
+    String buildLocation(String? c, String? a) {
+      final cityStr = c ?? '';
+      final addrStr = a ?? '';
+      if (cityStr.isNotEmpty && addrStr.isNotEmpty) return '$cityStr, $addrStr';
+      if (cityStr.isNotEmpty) return cityStr;
+      return addrStr;
+    }
+
+    return PropertyModel(
+      id: fav.id ?? 0,
+      title: fav.title ?? '',
+      price: fav.price?.toString() ?? '',
+      location: buildLocation(fav.city, fav.address),
+      city: fav.city ?? '',
+      address: fav.address ?? '',
+      beds: 0,
+      baths: 0,
+      area: toDouble(fav.areaInMeters),
+      status: fav.status ?? '',
+      imagePath: firstImage,
+      imageUrls: fav.imageUrls ?? [],
+      isFavorite: true,
+      hasOffer: (fav.hasOffer ?? false) && (offer > 0.0),
+      offerPercentage: offer,
+      category: fav.category ?? '',
+      listingType: fav.listingType ?? '',
+      phoneNumber1: fav.phoneNumber1 ?? '',
+      phoneNumber2: fav.phoneNumber2 ?? '',
+      googleMapsLink: fav.googleMapsLink ?? '',
+    );
+  }
+
   Widget _buildContent({
     required List<FavModel> favorites,
     required FavState state,
   }) {
-    final loadingId = state is FavToggleLoading ? state.propertyId : null;
-
     return Column(
       children: [
         _buildTopBar(context, favorites.length),
@@ -358,16 +402,26 @@ class _FavViewState extends State<FavView> {
                     crossAxisCount: crossAxisCount,
                     mainAxisSpacing: 14.h,
                     crossAxisSpacing: 14.w,
-                    childAspectRatio: 0.68,
+                    childAspectRatio: 0.85,
                   ),
                   itemCount: favorites.length,
                   itemBuilder: (context, index) {
                     final fav = favorites[index];
-                    return FavCard(
-                      property: fav,
-                      isRemoving: fav.id == loadingId,
-                      onFavoriteTap: () =>
-                          context.read<FavCubit>().toggleFavorite(fav),
+                    final propertyModel = _mapFavToProperty(fav);
+
+                    return RealEstateCard(
+                      property: propertyModel,
+                      isGrid: true,
+                      onTap: () {
+                        if (fav.id == null) return;
+                        context.pushNamed(
+                          Routes.popularHomeDetails,
+                          arguments: {'propertyId': fav.id},
+                        );
+                      },
+                      onFavoriteTap: () {
+                        context.read<FavCubit>().toggleFavorite(fav);
+                      },
                     );
                   },
                 );
