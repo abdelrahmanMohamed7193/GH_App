@@ -291,7 +291,11 @@ class _ProfileViewContent extends StatelessWidget {
   }
 
   Widget _buildDivider() {
-    return Container(width: 1.w, height: 48.h, color: AppColors.divider);
+    return Container(
+      width: 1.w,
+      height: 44.h,
+      color: AppColors.grey200.withValues(alpha: 0.8),
+    );
   }
 
   Widget _buildMenu(BuildContext context) {
@@ -317,18 +321,10 @@ class _ProfileViewContent extends StatelessWidget {
             onTap: () => context.pushNamed(Routes.myBookings),
           ),
           _buildDividerHorizontal(),
-          _buildMenuItem(
+          _buildCompanyMenuItem(
             context: context,
-            icon: Icons.info_outline,
             title: context.tr(LangKeys.aboutUs),
-            onTap: () {},
-          ),
-          _buildDividerHorizontal(),
-          _buildMenuItem(
-            context: context,
-            icon: Icons.help_outline,
-            title: context.tr(LangKeys.help),
-            onTap: () {},
+            onTap: () => _showAboutCompanyDialog(context),
             isLast: true,
           ),
         ],
@@ -339,10 +335,82 @@ class _ProfileViewContent extends StatelessWidget {
   Widget _buildDividerHorizontal() {
     return Divider(
       height: 1.h,
-      thickness: 1,
-      color: AppColors.divider,
+      thickness: 0.6,
+      color: AppColors.grey200.withValues(alpha: 0.8),
       indent: 16.w,
       endIndent: 16.w,
+    );
+  }
+
+  Widget _buildCompanyMenuItem({
+    required BuildContext context,
+    required String title,
+    required VoidCallback onTap,
+    bool isLast = false,
+  }) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(16.r),
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
+        child: Row(
+          children: [
+            Container(
+              padding: EdgeInsets.all(4.w),
+              decoration: BoxDecoration(
+                color: AppColors.primarySoft,
+                borderRadius: BorderRadius.circular(10.r),
+              ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(8.r),
+                child: Image.asset(
+                  'assets/images/logo.png',
+                  width: 28.w,
+                  height: 28.w,
+                  fit: BoxFit.cover,
+                  errorBuilder: (_, __, ___) => Icon(
+                    Icons.business_rounded,
+                    size: 20.sp,
+                    color: AppColors.primary,
+                  ),
+                ),
+              ),
+            ),
+            SizedBox(width: 14.w),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: TextStyle(
+                      fontSize: 15.sp,
+                      color: AppColors.textPrimary,
+                      fontFamily: 'Cairo',
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                  SizedBox(height: 2.h),
+                  Text(
+                    'GH Real Estate',
+                    style: TextStyle(
+                      fontSize: 12.sp,
+                      color: AppColors.secondary,
+                      fontFamily: 'Cairo',
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Icon(
+              Icons.arrow_forward_ios,
+              size: 14.sp,
+              color: AppColors.textHint,
+            ),
+          ],
+        ),
+      ),
     );
   }
 
@@ -388,6 +456,86 @@ class _ProfileViewContent extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+
+  void _showAboutCompanyDialog(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (context) {
+        return Container(
+          padding: EdgeInsets.fromLTRB(24.w, 24.h, 24.w, 36.h),
+          decoration: BoxDecoration(
+            color: AppColors.surface,
+            borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 40.w,
+                height: 4.h,
+                decoration: BoxDecoration(
+                  color: AppColors.grey300,
+                  borderRadius: BorderRadius.circular(2.r),
+                ),
+              ),
+              SizedBox(height: 20.h),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(16.r),
+                child: Image.asset(
+                  'assets/images/logo.png',
+                  width: 72.w,
+                  height: 72.w,
+                  fit: BoxFit.cover,
+                ),
+              ),
+              SizedBox(height: 14.h),
+              Text(
+                'GH Real Estate',
+                style: TextStyle(
+                  fontSize: 20.sp,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.primary,
+                  fontFamily: 'Cairo',
+                ),
+              ),
+              SizedBox(height: 8.h),
+              Text(
+                'الشركة الرائدة في مجال التطوير العقاري وإدارة الأملاك والخدمات العقارية المتكاملة.',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 13.sp,
+                  color: AppColors.textSecondary,
+                  fontFamily: 'Cairo',
+                  height: 1.5,
+                ),
+              ),
+              SizedBox(height: 24.h),
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton(
+                  onPressed: () => Navigator.pop(context),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.primary,
+                    foregroundColor: Colors.white,
+                    padding: EdgeInsets.symmetric(vertical: 12.h),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12.r),
+                    ),
+                  ),
+                  child: const Text(
+                    'حسناً',
+                    style: TextStyle(fontFamily: 'Cairo', fontWeight: FontWeight.bold),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 
@@ -438,7 +586,7 @@ class _ProfileViewContent extends StatelessWidget {
                   Text(
                     'تابعنا على وسائل التواصل الاجتماعي',
                     style: TextStyle(
-                      fontSize: 11.sp,
+                      fontSize: 13.sp,
                       color: AppColors.textSecondary,
                       fontFamily: 'Cairo',
                     ),

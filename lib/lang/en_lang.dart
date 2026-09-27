@@ -151,7 +151,7 @@ class EnLang {
     "help": "Help",
     "logout": "Logout",
     "userName": "Username",
-    "aboutUs": "About Us",
+    "aboutUs": "About Company",
     "contactUs": "Contact Us",
     "account": "Account",
 
