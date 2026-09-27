@@ -86,5 +86,7 @@ void setup() {
     CompanyFormationRepoImpl(getIt.get<ApiService>()),
   );
 
-  getIt.registerFactory<CompanyFormationCubit>(() => CompanyFormationCubit());
+  getIt.registerFactory<CompanyFormationCubit>(
+    () => CompanyFormationCubit(getIt<CompanyFormationRepoImpl>()),
+  );
 }

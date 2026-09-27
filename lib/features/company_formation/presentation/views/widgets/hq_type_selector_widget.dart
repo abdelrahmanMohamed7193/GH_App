@@ -58,32 +58,39 @@ class HqTypeSelectorWidget extends StatelessWidget {
     required ValueChanged<String?> onChanged,
   }) {
     final isSelected = value == groupValue;
-    return Container(
-      margin: EdgeInsets.only(bottom: 8.h),
-      decoration: BoxDecoration(
+    // Material (not Container/DecoratedBox) paints the background so the
+    // inner RadioListTile's ink splash has a Material ancestor to paint on.
+    return Padding(
+      padding: EdgeInsets.only(bottom: 8.h),
+      child: Material(
         color: isSelected ? AppColors.primarySoft : AppColors.grey50,
-        borderRadius: BorderRadius.circular(12.r),
-        border: Border.all(
-          color: isSelected ? AppColors.primary : AppColors.grey200,
-          width: 1.2,
-        ),
-      ),
-      child: RadioListTile<String>(
-        value: value,
-        groupValue: groupValue,
-        onChanged: onChanged,
-        activeColor: AppColors.primary,
-        contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 2.h),
-        title: Text(
-          title,
-          style: TextStyle(
-            fontSize: 13.sp,
-            fontWeight: FontWeight.w500,
-            color: AppColors.textPrimary,
-            fontFamily: 'Cairo',
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12.r),
+          side: BorderSide(
+            color: isSelected ? AppColors.primary : AppColors.grey200,
+            width: 1.2,
           ),
         ),
-        dense: true,
+        child: RadioListTile<String>(
+          value: value,
+          groupValue: groupValue,
+          onChanged: onChanged,
+          activeColor: AppColors.primary,
+          contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 2.h),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12.r),
+          ),
+          title: Text(
+            title,
+            style: TextStyle(
+              fontSize: 13.sp,
+              fontWeight: FontWeight.w500,
+              color: AppColors.textPrimary,
+              fontFamily: 'Cairo',
+            ),
+          ),
+          dense: true,
+        ),
       ),
     );
   }

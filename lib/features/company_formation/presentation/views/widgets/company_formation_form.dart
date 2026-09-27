@@ -7,6 +7,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:image_picker/image_picker.dart';
 
 import 'document_uploader_widget.dart';
 import 'hq_type_selector_widget.dart';
@@ -54,7 +55,7 @@ class CompanyFormationForm extends StatelessWidget {
             DropdownButtonFormField<String>(
               value: cubit.selectedCompanyType,
               decoration: InputDecoration(
-                labelText: context.tr(LangKeys.companyName),
+                labelText: context.tr(LangKeys.companyType),
                 labelStyle: TextStyle(
                   fontFamily: 'Cairo',
                   fontSize: 14.sp,
@@ -127,9 +128,15 @@ class CompanyFormationForm extends StatelessWidget {
             SizedBox(height: 16.h),
             DocumentUploaderWidget(
               filePath: cubit.selectedDocumentPath,
-              onPick: () {
-                // TODO: integrate file_picker
-                cubit.pickDocument('dummy/path/document.pdf');
+              onPick: () async {
+                try {
+                  final picked = await ImagePicker().pickImage(
+                    source: ImageSource.gallery,
+                  );
+                  if (picked != null) cubit.pickDocument(picked.path);
+                } catch (_) {
+                  // TODO: add file_picker for PDF support; gallery covers JPG/PNG for now.
+                }
               },
             ),
             SizedBox(height: 16.h),

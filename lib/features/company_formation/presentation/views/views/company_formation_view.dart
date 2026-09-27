@@ -1,5 +1,7 @@
+import 'package:aqarat/core/app_services/remote_services/service_locator.dart';
 import 'package:aqarat/core/constants/app_colors.dart';
 import 'package:aqarat/core/widgets/custom_button.dart';
+import 'package:aqarat/features/company_formation/data/repos/company_formation_repo_impl.dart';
 import 'package:aqarat/features/company_formation/presentation/view_model/company_formation_cubit.dart';
 import 'package:aqarat/features/company_formation/presentation/view_model/company_formation_states.dart';
 import 'package:aqarat/features/company_formation/presentation/views/widgets/company_formation_form.dart';
@@ -16,7 +18,8 @@ class CompanyFormationView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => CompanyFormationCubit(),
+      create: (context) =>
+          CompanyFormationCubit(getIt.get<CompanyFormationRepoImpl>()),
       child: Scaffold(
         backgroundColor: AppColors.background,
         appBar: AppBar(
@@ -92,11 +95,29 @@ class CompanyFormationView extends StatelessWidget {
                     CustomButton(
                       text: context.tr(LangKeys.submitCompanyRequest),
                       isLoading: state is CompanyFormationLoadingState,
-                      onPressed: () {
-                        if (cubit.formKey.currentState!.validate()) {
-                          cubit.submitCompanyFormationRequest();
-                        }
-                      },
+                      onPressed: state is CompanyFormationLoadingState
+                          ? null
+                          : () {
+                              if (!cubit.formKey.currentState!.validate()) {
+                                return;
+                              }
+                              final selectionError =
+                                  cubit.validateSelections();
+                              if (selectionError != null) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    content: Text(
+                                      selectionError == 'companyTypeRequired'
+                                          ? context.tr(LangKeys.companyType)
+                                          : context.tr(LangKeys.hqStatus),
+                                    ),
+                                    backgroundColor: AppColors.error,
+                                  ),
+                                );
+                                return;
+                              }
+                              cubit.submitCompanyFormationRequest();
+                            },
                     ),
                     SizedBox(height: 24.h),
                   ],
