@@ -1,11 +1,11 @@
 import 'package:aqarat/core/app_services/remote_services/service_locator.dart';
 import 'package:aqarat/core/constants/app_colors.dart';
 import 'package:aqarat/core/extensions/navigation_extension.dart';
+import 'package:aqarat/core/router/app_routes.dart';
 import 'package:aqarat/features/fav/data/models/fav_model.dart';
 import 'package:aqarat/features/fav/presentation/view_model/fav_cubit.dart';
 import 'package:aqarat/features/fav/presentation/view_model/fav_states.dart';
 import 'package:aqarat/features/fav/presentation/views/widgets/favorites_loader.dart';
-import 'package:aqarat/features/home/presentation/views/widgets/home_offer_badge.dart';
 import 'package:aqarat/features/properties/data/repos/properties_repos_impl.dart';
 import 'package:aqarat/features/properties/presentation/view_model/properties_cubit.dart';
 import 'package:aqarat/features/properties/presentation/view_model/properties_states.dart';
@@ -114,9 +114,10 @@ class _SpecialOffersViewState extends State<SpecialOffersView> {
                   padding: EdgeInsets.only(top: 16.h, bottom: 24.h),
                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: 2,
-                    childAspectRatio: 0.70,
-                    crossAxisSpacing: 12.w,
-                    mainAxisSpacing: 12.h,
+                    // Same layout as PropertiesView.
+                    childAspectRatio: 0.63,
+                    crossAxisSpacing: 14.w,
+                    mainAxisSpacing: 14.h,
                   ),
                   itemCount: properties.length,
                   itemBuilder: (context, index) {
@@ -125,34 +126,30 @@ class _SpecialOffersViewState extends State<SpecialOffersView> {
                       builder: (context, favState) {
                         final favCubit = context.read<FavCubit>();
                         final isFav = favCubit.isFavorite(property.id);
-                        return Stack(
-                          children: [
-                            RealEstateCard(
-                              property: property.copyWith(isFavorite: isFav),
-                              isGrid: true,
-                              onTap: () {
-                                // Navigate to details route if required
-                              },
-                              onFavoriteTap: () {
-                                favCubit.toggleFavorite(
-                                  FavModel(
-                                    id: property.id,
-                                    title: property.location,
-                                    status: property.status,
-                                    price: property.price,
-                                    city: property.location,
-                                  ),
-                                );
-                              },
-                            ),
-                            PositionedDirectional(
-                              top: 0,
-                              start: 0,
-                              child: HomeOfferBadge(
-                                offerPercentage: property.offerPercentage,
+                        // Same card used in PropertiesView.
+                        return RealEstateCard(
+                          property: property.copyWith(isFavorite: isFav),
+                          isGrid: true,
+                          onTap: () {
+                            context.pushNamed(
+                              Routes.popularHomeDetails,
+                              arguments: {'propertyId': property.id},
+                            );
+                          },
+                          onFavoriteTap: () {
+                            favCubit.toggleFavorite(
+                              FavModel(
+                                id: property.id,
+                                title: property.title,
+                                status: property.status,
+                                price: property.price,
+                                city: property.city,
+                                address: property.address,
+                                category: property.category,
+                                imageUrls: property.imageUrls,
                               ),
-                            ),
-                          ],
+                            );
+                          },
                         );
                       },
                     );
@@ -173,9 +170,9 @@ class _SpecialOffersViewState extends State<SpecialOffersView> {
       physics: const NeverScrollableScrollPhysics(),
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,
-        mainAxisSpacing: 12.h,
-        crossAxisSpacing: 12.w,
-        childAspectRatio: 0.70,
+        mainAxisSpacing: 14.h,
+        crossAxisSpacing: 14.w,
+        childAspectRatio: 0.63,
       ),
       itemCount: 6,
       itemBuilder: (context, index) => Container(

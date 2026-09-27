@@ -4,7 +4,6 @@ import 'package:aqarat/features/fav/data/models/fav_model.dart';
 import 'package:aqarat/features/fav/presentation/view_model/fav_cubit.dart';
 import 'package:aqarat/features/fav/presentation/view_model/fav_states.dart';
 import 'package:aqarat/features/fav/presentation/views/widgets/favorites_loader.dart';
-import 'package:aqarat/features/home/presentation/views/widgets/home_offer_badge.dart';
 import 'package:aqarat/features/real_estate/data/models/property_model.dart';
 import 'package:aqarat/features/real_estate/presentation/views/widgets/real_estate_card.dart';
 import 'package:aqarat/lang/lang_keys.dart';
@@ -19,6 +18,7 @@ class SpecialOffersSectionWidget extends StatelessWidget {
   final ValueChanged<PropertyModel>? onFavoriteTap;
   final VoidCallback? onSeeAllTap;
   final bool isScrollable;
+  final String titleKey;
 
   const SpecialOffersSectionWidget({
     super.key,
@@ -27,6 +27,7 @@ class SpecialOffersSectionWidget extends StatelessWidget {
     this.onFavoriteTap,
     this.onSeeAllTap,
     this.isScrollable = true,
+    this.titleKey = LangKeys.popularHomes,
   });
 
   @override
@@ -51,7 +52,7 @@ class SpecialOffersSectionWidget extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Text(
-                    context.tr(LangKeys.popularHomes),
+                    context.tr(titleKey),
                     style: TextStyle(
                       fontSize: 16.sp,
                       fontWeight: FontWeight.bold,
@@ -91,9 +92,10 @@ class SpecialOffersSectionWidget extends StatelessWidget {
                     padding: EdgeInsets.only(bottom: 6.h),
                     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: 2,
-                      crossAxisSpacing: 10.w,
-                      mainAxisSpacing: 10.h,
-                      childAspectRatio: 0.90,
+                      crossAxisSpacing: 14.w,
+                      mainAxisSpacing: 14.h,
+                      // Same layout as PropertiesView.
+                      childAspectRatio: 0.63,
                     ),
                     itemCount: list.length,
                     itemBuilder: (context, index) {
@@ -112,9 +114,10 @@ class SpecialOffersSectionWidget extends StatelessWidget {
                   padding: EdgeInsets.zero,
                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: 2,
-                    crossAxisSpacing: 10.w,
-                    mainAxisSpacing: 10.h,
-                    childAspectRatio: 0.90,
+                    crossAxisSpacing: 14.w,
+                    mainAxisSpacing: 14.h,
+                    // Same layout as PropertiesView.
+                    childAspectRatio: 0.63,
                   ),
                   itemCount: list.length,
                   itemBuilder: (context, index) {
@@ -129,43 +132,38 @@ class SpecialOffersSectionWidget extends StatelessWidget {
     );
   }
 
+  /// Same card used in PropertiesView ([RealEstateCard] with `isGrid: true`).
+  /// The card itself renders offer badge, category ("Luxury"), city and specs.
   Widget _buildOfferPropertyCard(PropertyModel property) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(18.r),
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          BlocBuilder<FavCubit, FavState>(
-            builder: (context, favState) {
-              final favCubit = context.read<FavCubit>();
-              return RealEstateCard(
-                isGrid: true,
-                property: property.copyWith(
-                  isFavorite: favCubit.isFavorite(property.id),
-                ),
-                onTap: () => onPropertyTap?.call(property),
-                onFavoriteTap: () {
-                  favCubit.toggleFavorite(
-                    FavModel(
-                      id: property.id,
-                      title: property.location,
-                      status: property.status,
-                      price: property.price,
-                      city: property.location,
-                    ),
-                  );
-                },
-              );
-            },
+    return BlocBuilder<FavCubit, FavState>(
+      builder: (context, favState) {
+        final favCubit = context.read<FavCubit>();
+        return RealEstateCard(
+          isGrid: true,
+          property: property.copyWith(
+            isFavorite: favCubit.isFavorite(property.id),
           ),
-          if (property.hasOffer && property.offerPercentage > 0)
-            PositionedDirectional(
-              top: 0,
-              start: 0,
-              child: HomeOfferBadge(offerPercentage: property.offerPercentage),
-            ),
-        ],
-      ),
+          onTap: () => onPropertyTap?.call(property),
+          onFavoriteTap: () {
+            if (onFavoriteTap != null) {
+              onFavoriteTap!.call(property);
+              return;
+            }
+            favCubit.toggleFavorite(
+              FavModel(
+                id: property.id,
+                title: property.title,
+                status: property.status,
+                price: property.price,
+                city: property.city,
+                address: property.address,
+                category: property.category,
+                imageUrls: property.imageUrls,
+              ),
+            );
+          },
+        );
+      },
     );
   }
 }

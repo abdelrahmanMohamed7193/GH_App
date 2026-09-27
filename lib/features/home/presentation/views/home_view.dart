@@ -14,6 +14,7 @@ import 'package:aqarat/features/properties/presentation/view_model/properties_cu
 import 'package:aqarat/features/properties/presentation/view_model/properties_states.dart';
 import 'package:aqarat/features/real_estate/data/models/property_model.dart';
 import 'package:aqarat/features/real_estate/presentation/views/widgets/special_offers_section_widget.dart';
+import 'package:aqarat/lang/lang_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -41,6 +42,10 @@ class _HomeViewState extends State<HomeView>
   /// section doesn't blink out during this cubit's own refresh cycles.
   List<PropertyModel> _lastOffers = const [];
 
+  /// Last successfully loaded Luxury items ("category": "Luxury"),
+  /// shown in its own section under Special Offers.
+  List<PropertyModel> _lastLuxury = const [];
+
   @override
   void initState() {
     super.initState();
@@ -64,6 +69,17 @@ class _HomeViewState extends State<HomeView>
         .map((item) => PropertyModel.fromItems(item))
         .toList()
       ..sort((a, b) => b.offerPercentage.compareTo(a.offerPercentage));
+  }
+
+  /// Filters items whose API `"category"` is Luxury.
+  List<PropertyModel> _filterLuxury(List<Items> all) {
+    return all
+        .where(
+          (item) =>
+              (item.category ?? '').toLowerCase().contains('luxury'),
+        )
+        .map((item) => PropertyModel.fromItems(item))
+        .toList();
   }
 
   /// Stable placeholder shown only on the very first load, matching the
@@ -91,9 +107,9 @@ class _HomeViewState extends State<HomeView>
             padding: EdgeInsets.zero,
             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 2,
-              crossAxisSpacing: 12.w,
-              mainAxisSpacing: 12.h,
-              childAspectRatio: 0.85,
+              crossAxisSpacing: 14.w,
+              mainAxisSpacing: 14.h,
+              childAspectRatio: 0.63,
             ),
             itemCount: 4,
             itemBuilder: (_, _) =>
@@ -199,6 +215,55 @@ class _HomeViewState extends State<HomeView>
                             },
                             onSeeAllTap: () {
                               context.pushNamed(Routes.specialOffers);
+                            },
+                          );
+                        },
+                      ),
+                    ),
+                    SizedBox(height: 8.h),
+
+                    // 4. Luxury Section ("category": "Luxury") under Special Offers.
+                    // Same RealEstateCard used in PropertiesView, vertical scroll
+                    // with the parent SingleChildScrollView (isScrollable: false).
+                    BlocProvider.value(
+                      value: _homeCubit,
+                      child: BlocBuilder<PropertiesCubit, PropertiesState>(
+                        builder: (context, state) {
+                          if (state is PropertiesLoading &&
+                              _lastLuxury.isEmpty) {
+                            return const SizedBox.shrink();
+                          }
+
+                          final luxury = _filterLuxury(
+                            context.read<PropertiesCubit>().properties,
+                          );
+                          if (luxury.isNotEmpty) _lastLuxury = luxury;
+                          final display = luxury.isNotEmpty
+                              ? luxury
+                              : _lastLuxury;
+
+                          if (display.isEmpty) {
+                            return const SizedBox.shrink();
+                          }
+
+                          return SpecialOffersSectionWidget(
+                            isScrollable: false,
+                            titleKey: LangKeys.realEstate,
+                            properties: display,
+                            onPropertyTap: (property) {
+                              context.pushNamed(
+                                Routes.popularHomeDetails,
+                                arguments: {'propertyId': property.id},
+                              );
+                            },
+                            onSeeAllTap: () {
+                              final service =
+                                  CompanyServicesSectionWidget.defaultServices
+                                      .firstWhere((s) => s.id == 1);
+                              ServicesNavigationHandler.handleServiceNavigation(
+                                context,
+                                service,
+                              );
                             },
                           );
                         },

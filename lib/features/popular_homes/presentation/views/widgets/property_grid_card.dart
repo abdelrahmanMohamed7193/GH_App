@@ -274,7 +274,9 @@ class PropertyGridCard extends StatelessWidget {
   String _getCategoryLabel(BuildContext context, String category) {
     final bool isArabic = Localizations.localeOf(context).languageCode == 'ar';
     final cat = category.toLowerCase();
-    if (cat.contains('luxury') || cat.contains('real') || cat.contains('عقار')) {
+    if (cat.contains('luxury')) {
+      return isArabic ? 'فاخر' : 'Luxury';
+    } else if (cat.contains('real') || cat.contains('عقار')) {
       return isArabic ? 'عقارات' : 'Real Estate';
     } else if (cat.contains('hotel') || cat.contains('فندق')) {
       return isArabic ? 'شقة فندقية' : 'Hotel Apartment';

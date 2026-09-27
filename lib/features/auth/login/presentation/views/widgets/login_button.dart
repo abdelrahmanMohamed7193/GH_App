@@ -14,8 +14,8 @@ class LoginButton extends StatelessWidget {
     return BlocBuilder<LoginCubit, LoginState>(
       builder: (context, state) {
         final cubit = context.read<LoginCubit>();
-        cubit. emailController.text = "mustafa.bahr12323@gmail.com";
-        cubit.  passwordController.text = "Mm@123456";
+        // cubit. emailController.text = "mustafa.bahr12323@gmail.com";
+        // cubit.  passwordController.text = "Mm@123456";
         return CustomButton(
           text: context.tr(LangKeys.login),
           isLoading: state is LoginLoading,
