@@ -85,10 +85,19 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
     super.dispose();
   }
 
+  bool get _isRealEstatePage {
+    final cat = widget.pageCategory?.toLowerCase() ?? '';
+    return cat == 'luxury' || cat.contains('real');
+  }
+
   void _applyFilters() {
     final searchQuery = _searchController.text.trim();
-    final minPrice = double.tryParse(_minPriceController.text.trim());
-    final maxPrice = double.tryParse(_maxPriceController.text.trim());
+    final minPrice = _isRealEstatePage
+        ? null
+        : double.tryParse(_minPriceController.text.trim());
+    final maxPrice = _isRealEstatePage
+        ? null
+        : double.tryParse(_maxPriceController.text.trim());
     final minArea = double.tryParse(_minAreaController.text.trim());
     final maxArea = double.tryParse(_maxAreaController.text.trim());
 
@@ -148,32 +157,34 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
                   SizedBox(height: 8.h),
                   _buildCityDropdown(),
                   SizedBox(height: 20.h),
-                  _buildSectionTitle('Price Range'),
-                  SizedBox(height: 8.h),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: CustomTextField(
-                          controller: _minPriceController,
-                          hintText: 'Min',
-                          prefixIcon: Icons.attach_money,
-                          keyboardType: TextInputType.number,
-                          textInputAction: TextInputAction.next,
+                  if (!_isRealEstatePage) ...[
+                    _buildSectionTitle('Price Range'),
+                    SizedBox(height: 8.h),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: CustomTextField(
+                            controller: _minPriceController,
+                            hintText: 'Min',
+                            prefixIcon: Icons.attach_money,
+                            keyboardType: TextInputType.number,
+                            textInputAction: TextInputAction.next,
+                          ),
                         ),
-                      ),
-                      SizedBox(width: 12.w),
-                      Expanded(
-                        child: CustomTextField(
-                          controller: _maxPriceController,
-                          hintText: 'Max',
-                          prefixIcon: Icons.attach_money,
-                          keyboardType: TextInputType.number,
-                          textInputAction: TextInputAction.next,
+                        SizedBox(width: 12.w),
+                        Expanded(
+                          child: CustomTextField(
+                            controller: _maxPriceController,
+                            hintText: 'Max',
+                            prefixIcon: Icons.attach_money,
+                            keyboardType: TextInputType.number,
+                            textInputAction: TextInputAction.next,
+                          ),
                         ),
-                      ),
-                    ],
-                  ),
-                  SizedBox(height: 20.h),
+                      ],
+                    ),
+                    SizedBox(height: 20.h),
+                  ],
                   _buildSectionTitle('Area (m²)'),
                   SizedBox(height: 8.h),
                   Row(

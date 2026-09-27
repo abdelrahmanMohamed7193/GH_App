@@ -14,11 +14,15 @@ class AllCompanyServicesView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final visibleServices = CompanyServicesSectionWidget.defaultServices
+        .where((s) => s.id != 3)
+        .toList();
+
     return Scaffold(
       backgroundColor: AppColors.scaffoldBackground,
       body: Column(
         children: [
-          _buildAppBar(context),
+          _buildAppBar(context, visibleServices.length),
           Expanded(
             child: LayoutBuilder(
               builder: (context, constraints) {
@@ -34,11 +38,9 @@ class AllCompanyServicesView extends StatelessWidget {
                       crossAxisSpacing: 14.w,
                       childAspectRatio: 0.85,
                     ),
-                    itemCount:
-                        CompanyServicesSectionWidget.defaultServices.length,
+                    itemCount: visibleServices.length,
                     itemBuilder: (context, index) {
-                      final ServiceModel category =
-                          CompanyServicesSectionWidget.defaultServices[index];
+                      final ServiceModel category = visibleServices[index];
                       return ServiceGridCard(
                         category: category,
                         onTap: () {
@@ -59,7 +61,7 @@ class AllCompanyServicesView extends StatelessWidget {
     );
   }
 
-  Widget _buildAppBar(BuildContext context) {
+  Widget _buildAppBar(BuildContext context, int count) {
     return Container(
       padding: EdgeInsets.fromLTRB(16.w, 48.h, 16.w, 16.h),
       decoration: BoxDecoration(
@@ -102,7 +104,7 @@ class AllCompanyServicesView extends StatelessWidget {
             ),
           ),
           Text(
-            '${CompanyServicesSectionWidget.defaultServices.length} ${context.tr(LangKeys.services)}',
+            '$count ${context.tr(LangKeys.services)}',
             style: TextStyle(
               fontSize: 12.sp,
               color: AppColors.textSecondary,
