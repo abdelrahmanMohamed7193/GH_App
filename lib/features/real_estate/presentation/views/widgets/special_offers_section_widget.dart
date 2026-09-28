@@ -18,6 +18,7 @@ class SpecialOffersSectionWidget extends StatelessWidget {
   final ValueChanged<PropertyModel>? onFavoriteTap;
   final VoidCallback? onSeeAllTap;
   final bool isScrollable;
+  final bool showSeeAll;
   final String titleKey;
 
   const SpecialOffersSectionWidget({
@@ -27,6 +28,7 @@ class SpecialOffersSectionWidget extends StatelessWidget {
     this.onFavoriteTap,
     this.onSeeAllTap,
     this.isScrollable = true,
+    this.showSeeAll = true,
     this.titleKey = LangKeys.popularHomes,
   });
 
@@ -60,25 +62,26 @@ class SpecialOffersSectionWidget extends StatelessWidget {
                       fontFamily: 'Cairo',
                     ),
                   ),
-                  InkWell(
-                    onTap: onSeeAllTap ?? () {},
-                    borderRadius: BorderRadius.circular(8.r),
-                    child: Padding(
-                      padding: EdgeInsetsDirectional.symmetric(
-                        horizontal: 4.w,
-                        vertical: 2.h,
-                      ),
-                      child: Text(
-                        context.tr(LangKeys.seeAll),
-                        style: TextStyle(
-                          fontSize: 13.sp,
-                          fontWeight: FontWeight.w500,
-                          color: AppColors.textSecondary,
-                          fontFamily: 'Cairo',
+                  if (showSeeAll)
+                    InkWell(
+                      onTap: onSeeAllTap ?? () {},
+                      borderRadius: BorderRadius.circular(8.r),
+                      child: Padding(
+                        padding: EdgeInsetsDirectional.symmetric(
+                          horizontal: 4.w,
+                          vertical: 2.h,
+                        ),
+                        child: Text(
+                          context.tr(LangKeys.seeAll),
+                          style: TextStyle(
+                            fontSize: 13.sp,
+                            fontWeight: FontWeight.w500,
+                            color: AppColors.textSecondary,
+                            fontFamily: 'Cairo',
+                          ),
                         ),
                       ),
                     ),
-                  ),
                 ],
               ),
             ),
@@ -94,8 +97,7 @@ class SpecialOffersSectionWidget extends StatelessWidget {
                       crossAxisCount: 2,
                       crossAxisSpacing: 14.w,
                       mainAxisSpacing: 14.h,
-                      // Same layout as PropertiesView.
-                      childAspectRatio: 0.63,
+                      childAspectRatio: 0.85, // Even more compact cards to show scroll cue
                     ),
                     itemCount: list.length,
                     itemBuilder: (context, index) {
@@ -116,8 +118,7 @@ class SpecialOffersSectionWidget extends StatelessWidget {
                     crossAxisCount: 2,
                     crossAxisSpacing: 14.w,
                     mainAxisSpacing: 14.h,
-                    // Same layout as PropertiesView.
-                    childAspectRatio: 0.63,
+                    childAspectRatio: 0.85, // Even more compact cards to show scroll cue
                   ),
                   itemCount: list.length,
                   itemBuilder: (context, index) {
@@ -132,8 +133,6 @@ class SpecialOffersSectionWidget extends StatelessWidget {
     );
   }
 
-  /// Same card used in PropertiesView ([RealEstateCard] with `isGrid: true`).
-  /// The card itself renders offer badge, category ("Luxury"), city and specs.
   Widget _buildOfferPropertyCard(PropertyModel property) {
     return BlocBuilder<FavCubit, FavState>(
       builder: (context, favState) {

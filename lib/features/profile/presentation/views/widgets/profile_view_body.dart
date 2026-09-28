@@ -364,7 +364,7 @@ class _ProfileViewContent extends StatelessWidget {
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(8.r),
                 child: Image.asset(
-                  'assets/images/logo.png',
+                  'assets/images/LogoGH.png',
                   width: 28.w,
                   height: 28.w,
                   fit: BoxFit.cover,
@@ -460,6 +460,11 @@ class _ProfileViewContent extends StatelessWidget {
   }
 
   void _showAboutCompanyDialog(BuildContext context) {
+    final bool isArabic = Localizations.localeOf(context).languageCode == 'ar';
+    final String description = isArabic
+        ? 'Global Holding — شريكك العقاري المتكامل في مصر والإمارات. مع خبرة 15 عاماً في سوق دبي، نغطي التطوير العقاري، المبيعات الأولية وإعادة البيع، الاستثمار، الإيجار وإدارة الأملاك — كل ذلك وأكثر تحت سقف واحد موثوق.'
+        : 'Global Holding — your all-in-one real estate partner in Egypt & the UAE. With 15 years of Dubai market experience, we cover development, primary & resale, investment, rent and property management — all and more under one trusted roof.';
+
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -486,7 +491,7 @@ class _ProfileViewContent extends StatelessWidget {
               ClipRRect(
                 borderRadius: BorderRadius.circular(16.r),
                 child: Image.asset(
-                  'assets/images/logo.png',
+                  'assets/images/LogoGH.png',
                   width: 72.w,
                   height: 72.w,
                   fit: BoxFit.cover,
@@ -494,7 +499,7 @@ class _ProfileViewContent extends StatelessWidget {
               ),
               SizedBox(height: 14.h),
               Text(
-                'GH Real Estate',
+                'Global Holding',
                 style: TextStyle(
                   fontSize: 20.sp,
                   fontWeight: FontWeight.bold,
@@ -502,9 +507,19 @@ class _ProfileViewContent extends StatelessWidget {
                   fontFamily: 'Cairo',
                 ),
               ),
-              SizedBox(height: 8.h),
+              SizedBox(height: 4.h),
               Text(
-                'الشركة الرائدة في مجال التطوير العقاري وإدارة الأملاك والخدمات العقارية المتكاملة.',
+                'GH Real Estate',
+                style: TextStyle(
+                  fontSize: 14.sp,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.secondary,
+                  fontFamily: 'Cairo',
+                ),
+              ),
+              SizedBox(height: 12.h),
+              Text(
+                description,
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 13.sp,
@@ -526,9 +541,9 @@ class _ProfileViewContent extends StatelessWidget {
                       borderRadius: BorderRadius.circular(12.r),
                     ),
                   ),
-                  child: const Text(
-                    'حسناً',
-                    style: TextStyle(fontFamily: 'Cairo', fontWeight: FontWeight.bold),
+                  child: Text(
+                    isArabic ? 'حسناً' : 'OK',
+                    style: const TextStyle(fontFamily: 'Cairo', fontWeight: FontWeight.bold),
                   ),
                 ),
               ),

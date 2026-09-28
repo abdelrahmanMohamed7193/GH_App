@@ -1,6 +1,8 @@
+import 'dart:io';
 import 'package:aqarat/core/constants/app_colors.dart';
 import 'package:aqarat/core/widgets/custom_text_field.dart';
 import 'package:aqarat/features/list_property/presentation/view_model/list_property_cubit.dart';
+import 'package:aqarat/features/list_property/presentation/view_model/list_property_states.dart';
 import 'package:aqarat/lang/lang_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -38,23 +40,42 @@ class _ListPropertyFormState extends State<ListPropertyForm> {
         ),
         SizedBox(height: 14.h),
 
-        // 2. City
+        // 2. City Dropdown
+        Text(
+          context.tr(LangKeys.cityLabel),
+          style: TextStyle(
+            fontSize: 13.sp,
+            fontWeight: FontWeight.w600,
+            color: AppColors.textPrimary,
+            fontFamily: 'Cairo',
+          ),
+        ),
+        SizedBox(height: 8.h),
+        BlocBuilder<ListPropertyCubit, ListPropertyState>(
+          builder: (context, state) {
+            return _buildCityDropdown(context, cubit);
+          },
+        ),
+        SizedBox(height: 14.h),
+
+        // 3. Phone Number
         CustomTextField(
-          controller: cubit.cityController,
-          labelText: context.tr(LangKeys.cityLabel),
-          hintText: context.tr(LangKeys.cityHint),
-          prefixIcon: Icons.location_city_rounded,
+          controller: cubit.phoneController,
+          labelText: context.tr(LangKeys.phone),
+          hintText: context.tr(LangKeys.phoneHint),
+          prefixIcon: Icons.phone_outlined,
+          keyboardType: TextInputType.phone,
           textInputAction: TextInputAction.next,
           validator: (value) {
             if (value == null || value.trim().isEmpty) {
-              return context.tr(LangKeys.cityRequired);
+              return context.tr(LangKeys.phoneRequired);
             }
             return null;
           },
         ),
         SizedBox(height: 14.h),
 
-        // 3. Description (الوصف / الملاحظات)
+        // 4. Description (الوصف / الملاحظات)
         CustomTextField(
           controller: cubit.descriptionController,
           labelText: context.tr(LangKeys.descriptionLabel),
@@ -71,7 +92,7 @@ class _ListPropertyFormState extends State<ListPropertyForm> {
         ),
         SizedBox(height: 14.h),
 
-        // 4. Listing Type Choice (بيع / إيجار)
+        // 5. Listing Type Choice (بيع / إيجار)
         Text(
           context.tr(LangKeys.listingTypeLabel),
           style: TextStyle(
@@ -145,7 +166,7 @@ class _ListPropertyFormState extends State<ListPropertyForm> {
         ),
         SizedBox(height: 14.h),
 
-        // 5. Price
+        // 6. Price
         CustomTextField(
           controller: cubit.priceController,
           labelText: context.tr(LangKeys.priceLabel),
@@ -162,7 +183,7 @@ class _ListPropertyFormState extends State<ListPropertyForm> {
         ),
         SizedBox(height: 14.h),
 
-        // 6. Area
+        // 7. Area
         CustomTextField(
           controller: cubit.areaController,
           labelText: context.tr(LangKeys.areaLabel),
@@ -179,7 +200,7 @@ class _ListPropertyFormState extends State<ListPropertyForm> {
         ),
         SizedBox(height: 14.h),
 
-        // 7. Address
+        // 8. Address
         CustomTextField(
           controller: cubit.addressController,
           labelText: context.tr(LangKeys.addressLabel),
@@ -193,7 +214,183 @@ class _ListPropertyFormState extends State<ListPropertyForm> {
             return null;
           },
         ),
+        SizedBox(height: 16.h),
+
+        // 9. Property Images Section (1 to 3 images)
+        Text(
+          'صور العقار (بحد أقصى 3 صور)',
+          style: TextStyle(
+            fontSize: 13.sp,
+            fontWeight: FontWeight.w600,
+            color: AppColors.textPrimary,
+            fontFamily: 'Cairo',
+          ),
+        ),
+        SizedBox(height: 8.h),
+        BlocBuilder<ListPropertyCubit, ListPropertyState>(
+          builder: (context, state) {
+            return Row(
+              children: [
+                if (cubit.selectedImages.length < 3)
+                  GestureDetector(
+                    onTap: () => cubit.pickImages(),
+                    child: Container(
+                      width: 80.w,
+                      height: 80.w,
+                      decoration: BoxDecoration(
+                        color: AppColors.primarySoft,
+                        borderRadius: BorderRadius.circular(12.r),
+                        border: Border.all(
+                          color: AppColors.primary.withValues(alpha: 0.3),
+                          style: BorderStyle.solid,
+                        ),
+                      ),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(
+                            Icons.add_a_photo_rounded,
+                            color: AppColors.primary,
+                            size: 24.sp,
+                          ),
+                          SizedBox(height: 4.h),
+                          Text(
+                            'إضافة صورة',
+                            style: TextStyle(
+                              fontSize: 10.sp,
+                              color: AppColors.primary,
+                              fontFamily: 'Cairo',
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                if (cubit.selectedImages.isNotEmpty) ...[
+                  SizedBox(width: 10.w),
+                  Expanded(
+                    child: SizedBox(
+                      height: 80.w,
+                      child: ListView.separated(
+                        scrollDirection: Axis.horizontal,
+                        itemCount: cubit.selectedImages.length,
+                        separatorBuilder: (_, __) => SizedBox(width: 8.w),
+                        itemBuilder: (context, index) {
+                          final img = cubit.selectedImages[index];
+                          return Stack(
+                            children: [
+                              ClipRRect(
+                                borderRadius: BorderRadius.circular(12.r),
+                                child: Image.file(
+                                  File(img.path),
+                                  width: 80.w,
+                                  height: 80.w,
+                                  fit: BoxFit.cover,
+                                ),
+                              ),
+                              Positioned(
+                                top: 4.w,
+                                right: 4.w,
+                                child: GestureDetector(
+                                  onTap: () => cubit.removeImage(index),
+                                  child: Container(
+                                    padding: EdgeInsets.all(4.w),
+                                    decoration: const BoxDecoration(
+                                      color: Colors.black54,
+                                      shape: BoxShape.circle,
+                                    ),
+                                    child: Icon(
+                                      Icons.close,
+                                      size: 14.sp,
+                                      color: Colors.white,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          );
+                        },
+                      ),
+                    ),
+                  ),
+                ],
+              ],
+            );
+          },
+        ),
       ],
+    );
+  }
+
+  Widget _buildCityDropdown(BuildContext context, ListPropertyCubit cubit) {
+    final cities = cubit.cities;
+
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 16.w),
+      decoration: BoxDecoration(
+        color: AppColors.grey50,
+        borderRadius: BorderRadius.circular(12.r),
+        border: Border.all(color: AppColors.grey200),
+      ),
+      child: cities.isEmpty
+          ? Padding(
+              padding: EdgeInsets.symmetric(vertical: 16.h),
+              child: Row(
+                children: [
+                  SizedBox(
+                    width: 18.w,
+                    height: 18.w,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2.w,
+                      color: AppColors.primary,
+                    ),
+                  ),
+                  SizedBox(width: 12.w),
+                  Text(
+                    'Loading cities...',
+                    style: TextStyle(
+                      fontFamily: 'Cairo',
+                      fontSize: 14.sp,
+                      color: AppColors.textHint,
+                    ),
+                  ),
+                ],
+              ),
+            )
+          : DropdownButtonHideUnderline(
+              child: DropdownButton<String>(
+                value: cubit.selectedCity,
+                isExpanded: true,
+                hint: Text(
+                  context.tr(LangKeys.cityHint),
+                  style: TextStyle(
+                    fontFamily: 'Cairo',
+                    fontSize: 14.sp,
+                    color: AppColors.textHint,
+                  ),
+                ),
+                icon: Icon(
+                  Icons.keyboard_arrow_down_rounded,
+                  color: AppColors.grey400,
+                  size: 22.sp,
+                ),
+                style: TextStyle(
+                  fontFamily: 'Cairo',
+                  fontSize: 14.sp,
+                  color: AppColors.textPrimary,
+                ),
+                items: cities.map((String city) {
+                  return DropdownMenuItem<String>(
+                    value: city,
+                    child: Text(city),
+                  );
+                }).toList(),
+                onChanged: (String? value) {
+                  cubit.selectCity(value);
+                },
+              ),
+            ),
     );
   }
 }

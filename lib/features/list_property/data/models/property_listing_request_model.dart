@@ -15,6 +15,7 @@ class PropertyListingRequestModel {
   bool? isBooked;
   String? pricingType;
   List<dynamic>? imageUrls;
+  String? phoneNumber1;
 
   PropertyListingRequestModel({
     this.title,
@@ -33,6 +34,7 @@ class PropertyListingRequestModel {
     this.isBooked = false,
     this.pricingType = "Fixed",
     this.imageUrls,
+    this.phoneNumber1,
   });
 
   Map<String, dynamic> toJson() {
@@ -62,6 +64,7 @@ class PropertyListingRequestModel {
       "isBooked": isBooked ?? false,
       "pricingType": pricingType ?? "Fixed",
       "imageUrls": imageUrls ?? [],
+      "phoneNumber1": phoneNumber1 ?? "01012345678",
     };
   }
 }

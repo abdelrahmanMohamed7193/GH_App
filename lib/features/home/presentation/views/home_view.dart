@@ -42,9 +42,8 @@ class _HomeViewState extends State<HomeView>
   /// section doesn't blink out during this cubit's own refresh cycles.
   List<PropertyModel> _lastOffers = const [];
 
-  /// Last successfully loaded Luxury items ("category": "Luxury"),
-  /// shown in its own section under Special Offers.
-  List<PropertyModel> _lastLuxury = const [];
+  /// Last successfully loaded all properties, shown in its own section under Special Offers.
+  List<PropertyModel> _lastAllProperties = const [];
 
   @override
   void initState() {
@@ -71,15 +70,9 @@ class _HomeViewState extends State<HomeView>
       ..sort((a, b) => b.offerPercentage.compareTo(a.offerPercentage));
   }
 
-  /// Filters items whose API `"category"` is Luxury.
-  List<PropertyModel> _filterLuxury(List<Items> all) {
-    return all
-        .where(
-          (item) =>
-              (item.category ?? '').toLowerCase().contains('luxury'),
-        )
-        .map((item) => PropertyModel.fromItems(item))
-        .toList();
+  /// Maps all properties from API items.
+  List<PropertyModel> _mapAllProperties(List<Items> all) {
+    return all.map((item) => PropertyModel.fromItems(item)).toList();
   }
 
   /// Stable placeholder shown only on the very first load, matching the
@@ -109,11 +102,11 @@ class _HomeViewState extends State<HomeView>
               crossAxisCount: 2,
               crossAxisSpacing: 14.w,
               mainAxisSpacing: 14.h,
-              childAspectRatio: 0.63,
+              childAspectRatio: 0.75,
             ),
             itemCount: 4,
             itemBuilder: (_, _) =>
-                _shimmerBox(width: double.infinity, height: 180.h),
+                _shimmerBox(width: double.infinity, height: 160.h),
           ),
         ),
       ],
@@ -158,7 +151,7 @@ class _HomeViewState extends State<HomeView>
           ),
           SizedBox(height: 4.h),
 
-          // 2. Middle Scrollable Area (Starts from Company Services through Special Offers)
+          // 2. Middle Scrollable Area (Starts from Company Services through Special Offers & All Properties)
           Expanded(
             child: RefreshIndicator(
               onRefresh: () async {
@@ -220,27 +213,26 @@ class _HomeViewState extends State<HomeView>
                         },
                       ),
                     ),
-                    SizedBox(height: 8.h),
+                    SizedBox(height: 12.h),
 
-                    // 4. Luxury Section ("category": "Luxury") under Special Offers.
-                    // Same RealEstateCard used in PropertiesView, vertical scroll
-                    // with the parent SingleChildScrollView (isScrollable: false).
+                    // 4. All Properties Section (automatically displayed, scrolling directly inside Home, without See All button)
                     BlocProvider.value(
                       value: _homeCubit,
                       child: BlocBuilder<PropertiesCubit, PropertiesState>(
                         builder: (context, state) {
                           if (state is PropertiesLoading &&
-                              _lastLuxury.isEmpty) {
+                              _lastAllProperties.isEmpty) {
                             return const SizedBox.shrink();
                           }
 
-                          final luxury = _filterLuxury(
+                          final allProps = _mapAllProperties(
                             context.read<PropertiesCubit>().properties,
                           );
-                          if (luxury.isNotEmpty) _lastLuxury = luxury;
-                          final display = luxury.isNotEmpty
-                              ? luxury
-                              : _lastLuxury;
+                          if (allProps.isNotEmpty)
+                            _lastAllProperties = allProps;
+                          final display = allProps.isNotEmpty
+                              ? allProps
+                              : _lastAllProperties;
 
                           if (display.isEmpty) {
                             return const SizedBox.shrink();
@@ -248,7 +240,9 @@ class _HomeViewState extends State<HomeView>
 
                           return SpecialOffersSectionWidget(
                             isScrollable: false,
-                            titleKey: LangKeys.realEstate,
+                            showSeeAll: false, // Remove See All button
+                            titleKey:
+                                LangKeys.realEstate, // or All Properties title
                             properties: display,
                             onPropertyTap: (property) {
                               context.pushNamed(
@@ -256,20 +250,11 @@ class _HomeViewState extends State<HomeView>
                                 arguments: {'propertyId': property.id},
                               );
                             },
-                            onSeeAllTap: () {
-                              final service =
-                                  CompanyServicesSectionWidget.defaultServices
-                                      .firstWhere((s) => s.id == 1);
-                              ServicesNavigationHandler.handleServiceNavigation(
-                                context,
-                                service,
-                              );
-                            },
                           );
                         },
                       ),
                     ),
-                    SizedBox(height: 8.h),
+                    SizedBox(height: 16.h),
                   ],
                 ),
               ),

@@ -16,4 +16,5 @@ abstract class PropertiesRepo {
   });
 
   Future<Either<Failure, List<String>>> getCities();
+  Future<Either<Failure, List<String>>> getManagedCities();
 }

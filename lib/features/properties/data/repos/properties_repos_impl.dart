@@ -77,7 +77,7 @@ class PropertiesRepoImpl implements PropertiesRepo {
   Future<Either<Failure, List<String>>> getCities() async {
     try {
       final response = await apiService.getData(
-        endPoint: EndPoints.cities,
+        endPoint: EndPoints.propertiesCities,
       );
 
       final dynamic data = response.data;
@@ -89,6 +89,45 @@ class PropertiesRepoImpl implements PropertiesRepo {
         final items = data['data'] ?? data['cities'] ?? data['items'];
         if (items is List) {
           cities.addAll(items.map((item) => item.toString()));
+        }
+      }
+
+      return right(cities);
+    } catch (e) {
+      return left(handleError(e));
+    }
+  }
+
+  @override
+  Future<Either<Failure, List<String>>> getManagedCities() async {
+    try {
+      final response = await apiService.getData(
+        endPoint: EndPoints.cities,
+      );
+
+      final dynamic data = response.data;
+      final List<String> cities = [];
+
+      if (data is List) {
+        for (final item in data) {
+          if (item is Map) {
+            final name = item['name'] ?? item['title'] ?? item['cityName'];
+            if (name != null) cities.add(name.toString());
+          } else if (item != null) {
+            cities.add(item.toString());
+          }
+        }
+      } else if (data is Map<String, dynamic>) {
+        final items = data['data'] ?? data['cities'] ?? data['items'];
+        if (items is List) {
+          for (final item in items) {
+            if (item is Map) {
+              final name = item['name'] ?? item['title'] ?? item['cityName'];
+              if (name != null) cities.add(name.toString());
+            } else if (item != null) {
+              cities.add(item.toString());
+            }
+          }
         }
       }
 

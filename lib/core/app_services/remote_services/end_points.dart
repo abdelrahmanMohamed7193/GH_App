@@ -8,7 +8,9 @@ class EndPoints {
   static const String forgotPassword = 'auth/forgot-password';
   static const String resetPassword = 'auth/reset-password';
   static const String properties = 'properties';
-  static const String cities = 'properties/cities';
+  static const String propertiesAdmin = 'properties/admin';
+  static const String propertiesCities = 'properties/cities';
+  static const String cities = 'cities';
   static const String bookings = 'bookings';
   static const String myBookings = 'bookings/my-bookings';
 
@@ -17,4 +19,6 @@ class EndPoints {
       'https://realestateapi202-001-site1.jtempurl.com';
   static const String profile = 'profile';
   static const String companyFormation = 'companyformation';
+
+  static String propertyImages(int propertyId) => 'properties/$propertyId/images';
 }

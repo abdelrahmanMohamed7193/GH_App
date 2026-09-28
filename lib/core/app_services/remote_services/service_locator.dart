@@ -78,7 +78,10 @@ void setup() {
   );
 
   getIt.registerFactory<ListPropertyCubit>(
-    () => ListPropertyCubit(getIt<ListPropertyRepoImpl>()),
+    () => ListPropertyCubit(
+      getIt<ListPropertyRepoImpl>(),
+      getIt<PropertiesRepoImpl>(),
+    ),
   );
 
   // Company Formation

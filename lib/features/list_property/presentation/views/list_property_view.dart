@@ -6,6 +6,7 @@ import 'package:aqarat/features/list_property/presentation/view_model/list_prope
 import 'package:aqarat/features/list_property/presentation/views/widgets/list_property_button.dart';
 import 'package:aqarat/features/list_property/presentation/views/widgets/list_property_form.dart';
 import 'package:aqarat/features/list_property/presentation/views/widgets/list_property_header.dart';
+import 'package:aqarat/features/properties/data/repos/properties_repos_impl.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -23,7 +24,10 @@ class _ListPropertyViewState extends State<ListPropertyView> {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => ListPropertyCubit(getIt.get<ListPropertyRepoImpl>()),
+      create: (context) => ListPropertyCubit(
+        getIt.get<ListPropertyRepoImpl>(),
+        getIt.get<PropertiesRepoImpl>(),
+      )..getCities(),
       child: BlocListener<ListPropertyCubit, ListPropertyState>(
         listener: (context, state) {},
         child: Scaffold(
