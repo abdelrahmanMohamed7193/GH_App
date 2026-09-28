@@ -39,7 +39,7 @@ class RealEstateView extends StatelessWidget {
       value: getIt<FavCubit>(),
       child: FavoritesLoader(
         child: Scaffold(
-          backgroundColor: AppColors.scaffoldBackground,
+          backgroundColor: AppColors.primarySoft,
           body: CategorySectionBody(
             category: 'Luxury',
             showOffersOnly: effectiveShowOffers,

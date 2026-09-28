@@ -37,17 +37,17 @@ class _LayoutViewState extends State<LayoutView> {
                 layoutCubit.onPopInvoked(didPop, context);
               },
               child: Scaffold(
-                backgroundColor: AppColors.background,
+                backgroundColor: AppColors.primarySoft,
                 appBar: AppBar(
                   scrolledUnderElevation: 0,
                   automaticallyImplyLeading: false,
                   elevation: 0,
-                  backgroundColor: AppColors.background,
-                  foregroundColor: AppColors.background,
+                  backgroundColor: AppColors.primarySoft,
+                  foregroundColor: AppColors.primarySoft,
                   title: const ProfileNameAndNotificationIcon(),
                 ),
                 body: Container(
-                  color: AppColors.background,
+                  color: AppColors.primarySoft,
                   // IndexedStack keeps every tab mounted, so switching tabs
                   // no longer disposes their State/Cubits and coming back
                   // shows the cached data instantly without refetching.

@@ -17,7 +17,7 @@ class StudentHousingView extends StatelessWidget {
     final service = ModalRoute.of(context)!.settings.arguments as ServiceModel?;
 
     return Scaffold(
-      backgroundColor: AppColors.scaffoldBackground,
+      backgroundColor: AppColors.primarySoft,
       body: CategorySectionBody(
         category: 'StudentHousing',
         childAspectRatio: 0.68,

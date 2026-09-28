@@ -16,10 +16,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 class MyBookingsView extends StatefulWidget {
   final bool isEmbeddedInBottomNav;
 
-  const MyBookingsView({
-    super.key,
-    this.isEmbeddedInBottomNav = true,
-  });
+  const MyBookingsView({super.key, this.isEmbeddedInBottomNav = true});
 
   @override
   State<MyBookingsView> createState() => _MyBookingsViewState();
@@ -41,7 +38,7 @@ class _MyBookingsViewState extends State<MyBookingsView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.scaffoldBackground,
+      backgroundColor: AppColors.primarySoft,
       body: BlocBuilder<MyBookingsCubit, MyBookingsState>(
         builder: (context, state) {
           if (state is MyBookingsInitial) {
@@ -78,7 +75,12 @@ class _MyBookingsViewState extends State<MyBookingsView> {
 
   Widget _buildTopBar(BuildContext context, int count) {
     return Container(
-      padding: EdgeInsets.fromLTRB(16.w, widget.isEmbeddedInBottomNav ? 16.h : 48.h, 16.w, 16.h),
+      padding: EdgeInsets.fromLTRB(
+        16.w,
+        widget.isEmbeddedInBottomNav ? 16.h : 48.h,
+        16.w,
+        16.h,
+      ),
       decoration: BoxDecoration(
         color: AppColors.surface,
         boxShadow: [
@@ -123,7 +125,10 @@ class _MyBookingsViewState extends State<MyBookingsView> {
                 ),
                 SizedBox(height: 2.h),
                 Text(
-                  context.tr(LangKeys.bookingsCount, namedArgs: {'count': count.toString()}),
+                  context.tr(
+                    LangKeys.bookingsCount,
+                    namedArgs: {'count': count.toString()},
+                  ),
                   style: TextStyle(
                     fontSize: 12.sp,
                     color: AppColors.textSecondary,
@@ -194,7 +199,8 @@ class _MyBookingsViewState extends State<MyBookingsView> {
                   ),
                   SizedBox(height: 20.h),
                   ElevatedButton.icon(
-                    onPressed: () => context.read<MyBookingsCubit>().getMyBookings(),
+                    onPressed: () =>
+                        context.read<MyBookingsCubit>().getMyBookings(),
                     icon: const Icon(Icons.refresh_rounded),
                     label: Text(context.tr(LangKeys.retry)),
                   ),
@@ -253,7 +259,8 @@ class _MyBookingsViewState extends State<MyBookingsView> {
                   ),
                   SizedBox(height: 20.h),
                   ElevatedButton.icon(
-                    onPressed: () => context.read<MyBookingsCubit>().refreshBookings(),
+                    onPressed: () =>
+                        context.read<MyBookingsCubit>().refreshBookings(),
                     icon: const Icon(Icons.refresh_rounded),
                     label: Text(context.tr(LangKeys.tryAgain)),
                   ),
@@ -274,7 +281,9 @@ class _MyBookingsViewState extends State<MyBookingsView> {
           child: RefreshIndicator(
             onRefresh: () => context.read<MyBookingsCubit>().refreshBookings(),
             child: ListView.separated(
-              physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
+              physics: const AlwaysScrollableScrollPhysics(
+                parent: BouncingScrollPhysics(),
+              ),
               padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
               itemCount: bookings.length,
               separatorBuilder: (_, _) => SizedBox(height: 12.h),
@@ -287,11 +296,13 @@ class _MyBookingsViewState extends State<MyBookingsView> {
                   // This will gracefully fail if PropertiesCubit not in tree
                   final propertiesCubit = context.read<PropertiesCubit>();
                   final props = propertiesCubit.properties;
-                  final matching = props.where((p) => p.id == booking.propertyId).isNotEmpty
+                  final matching =
+                      props.where((p) => p.id == booking.propertyId).isNotEmpty
                       ? props.firstWhere((p) => p.id == booking.propertyId)
                       : null;
                   if (matching != null) {
-                    if (matching.imageUrls != null && matching.imageUrls!.isNotEmpty) {
+                    if (matching.imageUrls != null &&
+                        matching.imageUrls!.isNotEmpty) {
                       firstImageUrl = matching.imageUrls!.first.toString();
                     }
                     categoryName = matching.category;

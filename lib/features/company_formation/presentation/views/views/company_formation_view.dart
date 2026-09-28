@@ -43,23 +43,6 @@ class CompanyFormationView extends StatelessWidget {
             ),
           ),
           centerTitle: true,
-          actions: [
-            Padding(
-              padding: EdgeInsetsDirectional.only(end: 12.w),
-              child: Container(
-                padding: EdgeInsets.all(8.w),
-                decoration: const BoxDecoration(
-                  color: AppColors.surfaceVariant,
-                  shape: BoxShape.circle,
-                ),
-                child: Icon(
-                  Icons.notifications_outlined,
-                  size: 20.sp,
-                  color: AppColors.textPrimary,
-                ),
-              ),
-            ),
-          ],
         ),
         body: BlocConsumer<CompanyFormationCubit, CompanyFormationStates>(
           listener: (context, state) {
@@ -107,9 +90,7 @@ class CompanyFormationView extends StatelessWidget {
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   SnackBar(
                                     content: Text(
-                                      selectionError == 'companyTypeRequired'
-                                          ? context.tr(LangKeys.companyType)
-                                          : context.tr(LangKeys.hqStatus),
+                                      context.tr(LangKeys.hqStatus),
                                     ),
                                     backgroundColor: AppColors.error,
                                   ),

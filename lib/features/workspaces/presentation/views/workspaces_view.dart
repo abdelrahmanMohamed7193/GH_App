@@ -18,7 +18,7 @@ class WorkspacesView extends StatelessWidget {
     final service = ModalRoute.of(context)!.settings.arguments as ServiceModel?;
 
     return Scaffold(
-      backgroundColor: AppColors.scaffoldBackground,
+      backgroundColor: AppColors.primarySoft,
       body: CategorySectionBody(
         category: 'Workspace',
         childAspectRatio: 0.68,

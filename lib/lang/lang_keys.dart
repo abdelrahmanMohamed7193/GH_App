@@ -189,6 +189,7 @@ abstract class LangKeys {
   static const userName = "userName";
   static const aboutUs = "aboutUs";
   static const contactUs = "contactUs";
+  static const followUs = "followUs";
   static const account = "account";
 
   static const skip = "skip";

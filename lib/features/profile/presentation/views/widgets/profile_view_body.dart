@@ -599,7 +599,7 @@ class _ProfileViewContent extends StatelessWidget {
                   ),
                   SizedBox(height: 2.h),
                   Text(
-                    'تابعنا على وسائل التواصل الاجتماعي',
+                    context.tr(LangKeys.followUs),
                     style: TextStyle(
                       fontSize: 13.sp,
                       color: AppColors.textSecondary,

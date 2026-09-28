@@ -37,7 +37,7 @@ class _FavViewState extends State<FavView> {
   Widget build(BuildContext context) {
     return FavToastListener(
       child: Scaffold(
-        backgroundColor: AppColors.scaffoldBackground,
+        backgroundColor: AppColors.primarySoft,
         body: BlocBuilder<FavCubit, FavState>(
           builder: (context, state) {
             if (state is FavInitial) {

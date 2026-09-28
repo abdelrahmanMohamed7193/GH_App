@@ -26,7 +26,7 @@ class PopularHomesView extends StatelessWidget {
       value: getIt<FavCubit>(),
       child: FavoritesLoader(
         child: Scaffold(
-          backgroundColor: AppColors.scaffoldBackground,
+          backgroundColor: AppColors.primarySoft,
           body: Column(
             children: [
               PopularHomesAppBar(),

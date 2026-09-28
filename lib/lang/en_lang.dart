@@ -153,6 +153,7 @@ class EnLang {
     "userName": "Username",
     "aboutUs": "About Company",
     "contactUs": "Contact Us",
+    "followUs": "Follow us on social media",
     "account": "Account",
 
     "listPropertySubtitle":

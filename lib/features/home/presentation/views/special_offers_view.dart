@@ -47,7 +47,7 @@ class _SpecialOffersViewState extends State<SpecialOffersView> {
     return BlocProvider<FavCubit>.value(
       value: getIt<FavCubit>(),
       child: Scaffold(
-        backgroundColor: AppColors.scaffoldBackground,
+        backgroundColor: AppColors.primarySoft,
         appBar: AppBar(
           backgroundColor: AppColors.surface,
           elevation: 0,
@@ -82,80 +82,83 @@ class _SpecialOffersViewState extends State<SpecialOffersView> {
             value: _cubit,
             child: BlocBuilder<PropertiesCubit, PropertiesState>(
               builder: (context, state) {
-                if (state is PropertiesLoading ||
-                    state is PropertiesInitial) {
+                if (state is PropertiesLoading || state is PropertiesInitial) {
                   return _buildLoading();
                 }
 
-              final allItems = context.read<PropertiesCubit>().properties;
-              final filteredItems = allItems.where((item) {
-                final double offer = (item.offerPercentage is num)
-                    ? (item.offerPercentage as num).toDouble()
-                    : double.tryParse(item.offerPercentage?.toString() ?? '') ??
-                          0.0;
-                return (item.hasOffer == true) && (offer > 0.0);
-              }).toList();
+                final allItems = context.read<PropertiesCubit>().properties;
+                final filteredItems = allItems.where((item) {
+                  final double offer = (item.offerPercentage is num)
+                      ? (item.offerPercentage as num).toDouble()
+                      : double.tryParse(
+                              item.offerPercentage?.toString() ?? '',
+                            ) ??
+                            0.0;
+                  return (item.hasOffer == true) && (offer > 0.0);
+                }).toList();
 
-              final properties = filteredItems
-                  .map((item) => PropertyModel.fromItems(item))
-                  .toList()
-                ..sort(
-                  (a, b) => b.offerPercentage.compareTo(a.offerPercentage),
-                );
+                final properties =
+                    filteredItems
+                        .map((item) => PropertyModel.fromItems(item))
+                        .toList()
+                      ..sort(
+                        (a, b) =>
+                            b.offerPercentage.compareTo(a.offerPercentage),
+                      );
 
-              if (properties.isEmpty) {
-                return _buildEmpty(context);
-              }
+                if (properties.isEmpty) {
+                  return _buildEmpty(context);
+                }
 
-              return Padding(
-                padding: EdgeInsets.symmetric(horizontal: 12.w),
-                child: GridView.builder(
-                  physics: const BouncingScrollPhysics(),
-                  padding: EdgeInsets.only(top: 16.h, bottom: 24.h),
-                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 2,
-                    // Same layout as PropertiesView.
-                    childAspectRatio: 0.63,
-                    crossAxisSpacing: 14.w,
-                    mainAxisSpacing: 14.h,
+                return Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 12.w),
+                  child: GridView.builder(
+                    physics: const BouncingScrollPhysics(),
+                    padding: EdgeInsets.only(top: 16.h, bottom: 24.h),
+                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: 2,
+                      // Same layout as PropertiesView.
+                      childAspectRatio: 0.63,
+                      crossAxisSpacing: 14.w,
+                      mainAxisSpacing: 14.h,
+                    ),
+                    itemCount: properties.length,
+                    itemBuilder: (context, index) {
+                      final property = properties[index];
+                      return BlocBuilder<FavCubit, FavState>(
+                        builder: (context, favState) {
+                          final favCubit = context.read<FavCubit>();
+                          final isFav = favCubit.isFavorite(property.id);
+                          // Same card used in PropertiesView.
+                          return RealEstateCard(
+                            property: property.copyWith(isFavorite: isFav),
+                            isGrid: true,
+                            onTap: () {
+                              context.pushNamed(
+                                Routes.popularHomeDetails,
+                                arguments: {'propertyId': property.id},
+                              );
+                            },
+                            onFavoriteTap: () {
+                              favCubit.toggleFavorite(
+                                FavModel(
+                                  id: property.id,
+                                  title: property.title,
+                                  status: property.status,
+                                  price: property.price,
+                                  city: property.city,
+                                  address: property.address,
+                                  category: property.category,
+                                  imageUrls: property.imageUrls,
+                                ),
+                              );
+                            },
+                          );
+                        },
+                      );
+                    },
                   ),
-                  itemCount: properties.length,
-                  itemBuilder: (context, index) {
-                    final property = properties[index];
-                    return BlocBuilder<FavCubit, FavState>(
-                      builder: (context, favState) {
-                        final favCubit = context.read<FavCubit>();
-                        final isFav = favCubit.isFavorite(property.id);
-                        // Same card used in PropertiesView.
-                        return RealEstateCard(
-                          property: property.copyWith(isFavorite: isFav),
-                          isGrid: true,
-                          onTap: () {
-                            context.pushNamed(
-                              Routes.popularHomeDetails,
-                              arguments: {'propertyId': property.id},
-                            );
-                          },
-                          onFavoriteTap: () {
-                            favCubit.toggleFavorite(
-                              FavModel(
-                                id: property.id,
-                                title: property.title,
-                                status: property.status,
-                                price: property.price,
-                                city: property.city,
-                                address: property.address,
-                                category: property.category,
-                                imageUrls: property.imageUrls,
-                              ),
-                            );
-                          },
-                        );
-                      },
-                    );
-                  },
-                ),
-              );
+                );
               },
             ),
           ),

@@ -38,7 +38,6 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
   static const List<String> _categories = [
     'Luxury',
     'HotelRoom',
-    'StudentHousing',
     'Workspace',
   ];
 
@@ -86,8 +85,9 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
   }
 
   bool get _isRealEstatePage {
-    final cat = widget.pageCategory?.toLowerCase() ?? '';
-    return cat == 'luxury' || cat.contains('real');
+    final pageCat = widget.pageCategory?.toLowerCase() ?? '';
+    final selectedCat = _selectedCategory?.toLowerCase() ?? '';
+    return pageCat == 'luxury' || pageCat.contains('real') || selectedCat == 'luxury';
   }
 
   void _applyFilters() {

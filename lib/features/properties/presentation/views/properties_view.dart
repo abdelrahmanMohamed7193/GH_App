@@ -93,7 +93,7 @@ class _PropertiesViewState extends State<PropertiesView> {
       value: getIt<FavCubit>(),
       child: FavoritesLoader(
         child: Scaffold(
-          backgroundColor: AppColors.scaffoldBackground,
+          backgroundColor: AppColors.primarySoft,
           body: BlocBuilder<PropertiesCubit, PropertiesState>(
             builder: (context, state) {
               // ===================================================

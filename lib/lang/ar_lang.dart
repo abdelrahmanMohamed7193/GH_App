@@ -87,7 +87,8 @@ class ArLang {
         "تم إرسال رمز التحقق إلى بريدك الإلكتروني.\nيرجى التحقق من البريد الوارد أو مجلد الرسائل غير المرغوب فيها.",
     "backToLogin": "العودة لتسجيل الدخول",
     "resetPasswordTitle": "إعادة تعيين كلمة المرور",
-    "resetPasswordSubtitle": "أدخل الرمز المرسل إلى بريدك الإلكتروني وكلمة المرور الجديدة",
+    "resetPasswordSubtitle":
+        "أدخل الرمز المرسل إلى بريدك الإلكتروني وكلمة المرور الجديدة",
     "newPassword": "كلمة المرور الجديدة",
     "resetPasswordButton": "تحديث كلمة المرور",
     "resetPasswordSuccess": "تم تحديث كلمة المرور بنجاح",
@@ -103,7 +104,8 @@ class ArLang {
     "passwordUpperCase": "كلمة المرور يجب أن تحتوي على حرف كبير واحد على الأقل",
     "passwordLowerCase": "كلمة المرور يجب أن تحتوي على حرف صغير واحد على الأقل",
     "passwordNumber": "كلمة المرور يجب أن تحتوي على رقم واحد على الأقل",
-    "passwordSpecialChar": "كلمة المرور يجب أن تحتوي على رمز خاص واحد على الأقل",
+    "passwordSpecialChar":
+        "كلمة المرور يجب أن تحتوي على رمز خاص واحد على الأقل",
     "phoneRequired": "رقم الهاتف مطلوب",
     "phoneInvalid": "رقم الهاتف غير صالح (01XXXXXXXXX)",
     "nameRequired": "الاسم مطلوب",
@@ -149,6 +151,7 @@ class ArLang {
     "userName": "اسم المستخدم",
     "aboutUs": "عن الشركة",
     "contactUs": "تواصل معنا",
+    "followUs": "تابعنا على وسائل التواصل الاجتماعي",
     "account": "الحساب",
 
     "listPropertySubtitle":

@@ -17,7 +17,7 @@ class SplashBody extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [AppColors.primary, AppColors.primaryDark],
+          colors: [AppColors.secondaryLight, AppColors.primaryLight],
         ),
       ),
       child: Column(
@@ -68,6 +68,8 @@ class SplashBody extends StatelessWidget {
                   fontSize: 30.sp,
                   fontWeight: FontWeight.bold,
                   color: AppColors.textWhite,
+                  // color: AppColors.primaryDark,
+
                   fontFamily: 'Cairo',
                 ),
               )
@@ -76,10 +78,11 @@ class SplashBody extends StatelessWidget {
               .slideY(begin: 0.3),
           SizedBox(height: 8.h),
           Text(
-                'هنجيبلك العقار المناسب',
+                'هنقدملك العقار المناسب',
                 style: TextStyle(
                   fontSize: 18.sp,
                   color: AppColors.textWhite.withValues(alpha: 0.8),
+                  // color: AppColors.primaryDark.withValues(alpha: 0.8),
                   fontFamily: 'Cairo',
                 ),
               )

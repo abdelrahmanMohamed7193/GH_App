@@ -19,7 +19,7 @@ class AllCompanyServicesView extends StatelessWidget {
         .toList();
 
     return Scaffold(
-      backgroundColor: AppColors.scaffoldBackground,
+      backgroundColor: AppColors.primarySoft,
       body: Column(
         children: [
           _buildAppBar(context, visibleServices.length),

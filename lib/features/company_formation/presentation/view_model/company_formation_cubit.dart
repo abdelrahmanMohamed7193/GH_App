@@ -17,25 +17,14 @@ class CompanyFormationCubit extends Cubit<CompanyFormationStates> {
 
   final fullNameController = TextEditingController();
   final phoneController = TextEditingController();
+  final companyTypeController = TextEditingController();
   final companyNameController = TextEditingController();
   final notesController = TextEditingController();
 
-  String? selectedCompanyType;
   String? selectedHqType;
-  String? selectedDocumentPath;
-
-  void selectCompanyType(String? value) {
-    selectedCompanyType = value;
-    emit(CompanyFormationInitial());
-  }
 
   void selectHqType(String? value) {
     selectedHqType = value;
-    emit(CompanyFormationInitial());
-  }
-
-  void pickDocument(String path) {
-    selectedDocumentPath = path;
     emit(CompanyFormationInitial());
   }
 
@@ -45,10 +34,9 @@ class CompanyFormationCubit extends Cubit<CompanyFormationStates> {
     final result = await companyFormationRepo.createCompanyFormation(
       companyName: companyNameController.text.trim(),
       phoneNumber: phoneController.text.trim(),
-      companyType: selectedCompanyType ?? '',
-      // Repo contract takes String; 'hasHQ' -> has office, others -> needs one.
+      companyType: companyTypeController.text.trim(),
       hasOffice: selectedHqType == 'hasHQ' ? true : false,
-      notes:notesController.text.trim(),
+      notes: notesController.text.trim(),
     );
 
     result.fold(
@@ -57,12 +45,7 @@ class CompanyFormationCubit extends Cubit<CompanyFormationStates> {
     );
   }
 
-  /// Validates dropdown/radio selections that [Form.validate] doesn't cover.
-  /// Returns an error message key/value or null when everything is selected.
   String? validateSelections() {
-    if (selectedCompanyType == null || selectedCompanyType!.isEmpty) {
-      return 'companyTypeRequired';
-    }
     if (selectedHqType == null || selectedHqType!.isEmpty) {
       return 'hqTypeRequired';
     }
@@ -73,6 +56,7 @@ class CompanyFormationCubit extends Cubit<CompanyFormationStates> {
   Future<void> close() {
     fullNameController.dispose();
     phoneController.dispose();
+    companyTypeController.dispose();
     companyNameController.dispose();
     notesController.dispose();
     return super.close();
