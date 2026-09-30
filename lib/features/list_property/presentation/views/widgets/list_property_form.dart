@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:aqarat/core/constants/app_colors.dart';
+import 'package:aqarat/core/utils/validators.dart';
 import 'package:aqarat/core/widgets/custom_text_field.dart';
 import 'package:aqarat/features/list_property/presentation/view_model/list_property_cubit.dart';
 import 'package:aqarat/features/list_property/presentation/view_model/list_property_states.dart';
@@ -17,6 +18,25 @@ class ListPropertyForm extends StatefulWidget {
 }
 
 class _ListPropertyFormState extends State<ListPropertyForm> {
+  late final ListPropertyCubit _cubit;
+
+  @override
+  void initState() {
+    super.initState();
+    _cubit = context.read<ListPropertyCubit>();
+    _cubit.phoneController.addListener(_onPhoneChanged);
+  }
+
+  void _onPhoneChanged() {
+    setState(() {});
+  }
+
+  @override
+  void dispose() {
+    _cubit.phoneController.removeListener(_onPhoneChanged);
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<ListPropertyCubit>();
@@ -66,13 +86,26 @@ class _ListPropertyFormState extends State<ListPropertyForm> {
           prefixIcon: Icons.phone_outlined,
           keyboardType: TextInputType.phone,
           textInputAction: TextInputAction.next,
-          validator: (value) {
-            if (value == null || value.trim().isEmpty) {
-              return context.tr(LangKeys.phoneRequired);
-            }
-            return null;
-          },
+          validator: AppValidators.phone,
         ),
+        if (AppValidators.detectPhoneCountry(cubit.phoneController.text)['isValid'] == true) ...[
+          SizedBox(height: 4.h),
+          Row(
+            children: [
+              Icon(Icons.check_circle, size: 14.sp, color: AppColors.success),
+              SizedBox(width: 6.w),
+              Text(
+                '${AppValidators.detectPhoneCountry(cubit.phoneController.text)['message']} (${AppValidators.detectPhoneCountry(cubit.phoneController.text)['country']}) ✓',
+                style: TextStyle(
+                  fontSize: 11.sp,
+                  color: AppColors.success,
+                  fontFamily: 'Cairo',
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ],
+          ),
+        ],
         SizedBox(height: 14.h),
 
         // 4. Description (الوصف / الملاحظات)
@@ -383,7 +416,7 @@ class _ListPropertyFormState extends State<ListPropertyForm> {
                 items: cities.map((String city) {
                   return DropdownMenuItem<String>(
                     value: city,
-                    child: Text(city),
+                    child: Text(city, style: const TextStyle(fontFamily: 'Cairo')),
                   );
                 }).toList(),
                 onChanged: (String? value) {

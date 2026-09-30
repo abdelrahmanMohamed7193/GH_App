@@ -4,6 +4,7 @@ import 'package:aqarat/features/fav/data/models/fav_model.dart';
 import 'package:aqarat/features/fav/presentation/view_model/fav_cubit.dart';
 import 'package:aqarat/features/fav/presentation/view_model/fav_states.dart';
 import 'package:aqarat/features/fav/presentation/views/widgets/favorites_loader.dart';
+import 'package:aqarat/features/my_bookings/data/repos/my_bookings_repo_impl.dart';
 import 'package:aqarat/features/properties_details/presentation/view_model/properties_details_cubit.dart';
 import 'package:aqarat/features/properties_details/presentation/view_model/properties_details_states.dart';
 import 'package:aqarat/features/properties_details/presentation/views/widgets/booking_bottom_sheet.dart';
@@ -31,8 +32,10 @@ class PropertiesDetailsView extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) =>
-          PropertiesDetailCubit(getIt.get<PropertiesDetailsRepoImpl>())
-            ..getPropertiesDetails(propertyId: propertyId),
+          PropertiesDetailCubit(
+            getIt.get<PropertiesDetailsRepoImpl>(),
+            getIt.get<MyBookingsRepoImpl>(),
+          )..getPropertiesDetails(propertyId: propertyId),
       child: BlocBuilder<PropertiesDetailCubit, PropertiesDetailsState>(
         builder: (context, state) {
           // =====================================================
@@ -270,7 +273,7 @@ class PropertiesDetailsView extends StatelessWidget {
                       // Bottom Bar
                       // =====================================================
                       bottomSheet: DetailsBottomBar(
-                        isBooked: property.isBooked ?? false,
+                        isBooked: property.hasActiveUserBooking,
                         onWhatsAppTap: () async {
                           final Uri uri =
                               Uri.parse('https://wa.me/201097639878');
@@ -332,7 +335,7 @@ class PropertiesDetailsView extends StatelessWidget {
               );
             },
             child: Text(
-              'Yes, Cancel',
+              'Yes, Cancel,',
               style: TextStyle(
                 fontFamily: 'Cairo',
                 color: AppColors.error,

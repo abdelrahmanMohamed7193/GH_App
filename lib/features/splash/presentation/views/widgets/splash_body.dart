@@ -24,37 +24,26 @@ class SplashBody extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Container(
-                width: 180.w,
-                height: 180.w,
+                width: 170.w,
+                height: 170.w,
                 decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [AppColors.primary, AppColors.primaryDark],
-                  ),
-                  // color: AppColors.textWhite,
-                  borderRadius: BorderRadius.circular(30.r),
-                  // boxShadow: [
-                  //   BoxShadow(
-                  //     color: Colors.black.withValues(alpha: 0.2),
-                  //     blurRadius: 20,
-                  //     offset: const Offset(0, 10),
-                  //   ),
-                  // ],
-                ),
-                child: Center(
-                  child: SizedBox(
-                    width: 180.w,
-                    height: 180.w,
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(30.r),
-                      child: Image.asset(
-                        AppAssets.logo,
-                        fit: BoxFit.cover,
-                        width: 180.w,
-                        height: 180.w,
-                      ),
+                  color: const Color(0xFF0D3B29),
+                  shape: BoxShape.circle,
+                  border: Border.all(color: AppColors.secondary, width: 2.7.w),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.25),
+                      blurRadius: 20,
+                      offset: const Offset(0, 8),
                     ),
+                  ],
+                ),
+                child: ClipOval(
+                  child: Image.asset(
+                    AppAssets.logo,
+                    fit: BoxFit.cover,
+                    width: 170.w,
+                    height: 170.w,
                   ),
                 ),
               )
@@ -63,13 +52,11 @@ class SplashBody extends StatelessWidget {
               .scale(begin: const Offset(0.5, 0.5)),
           SizedBox(height: 24.h),
           Text(
-                'عقاراتك المثاليه',
+                'عقاراتك المثالية',
                 style: TextStyle(
-                  fontSize: 30.sp,
+                  fontSize: 28.sp,
                   fontWeight: FontWeight.bold,
                   color: AppColors.textWhite,
-                  // color: AppColors.primaryDark,
-
                   fontFamily: 'Cairo',
                 ),
               )
@@ -80,9 +67,8 @@ class SplashBody extends StatelessWidget {
           Text(
                 'هنقدملك العقار المناسب',
                 style: TextStyle(
-                  fontSize: 18.sp,
-                  color: AppColors.textWhite.withValues(alpha: 0.8),
-                  // color: AppColors.primaryDark.withValues(alpha: 0.8),
+                  fontSize: 16.sp,
+                  color: AppColors.textWhite.withValues(alpha: 0.85),
                   fontFamily: 'Cairo',
                 ),
               )

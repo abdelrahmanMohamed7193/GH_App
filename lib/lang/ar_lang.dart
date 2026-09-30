@@ -20,6 +20,7 @@ class ArLang {
     "workspaces": "مكاتب عمل",
     "companyFormation": "تأسيس الشركات",
     "popularHomes": "عروض مميزة",
+    "otherProperties": "وَحَدَات أُخْرَى",
     "seeAll": "عرض الكل",
     "forBuy": "للبيع",
     "forRent": "للإيجار",
@@ -133,6 +134,13 @@ class ArLang {
     "status_completed": "مكتمل",
     "status_cancelled": "ملغي",
     "status_unknown": "غير محدد",
+    "bookNow": "احجز الآن",
+    "cancelBooking": "إلغاء الحجز",
+    "cancelBookingTitle": "إلغاء الحجز",
+    "cancelBookingConfirm": "هل أنت متأكد من إلغاء هذا الحجز؟",
+    "cancelBookingNo": "لا",
+    "cancelBookingYes": "نعم، إلغاء",
+    "noActiveBooking": "لا يوجد حجز نشط",
 
     // Favorites Feature
     "favorites": "المفضلة",
@@ -153,6 +161,9 @@ class ArLang {
     "contactUs": "تواصل معنا",
     "followUs": "تابعنا على وسائل التواصل الاجتماعي",
     "account": "الحساب",
+    "inspectionDate": "تاريخ المعاينة المراد",
+    "inspectionDateFrom": "من تاريخ المعاينة",
+    "inspectionDateTo": "إلى تاريخ المعاينة",
 
     "listPropertySubtitle":
         "لو أنت مالك وعندك عقار حابب تبيعه أو تأجره عن طريقنا، املأ البيانات التالية وسنتواصل معك فوراً.",

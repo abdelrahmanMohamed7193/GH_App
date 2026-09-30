@@ -188,7 +188,9 @@ class _HomeViewState extends State<HomeView>
                           final offers = _filterAndSortOffers(
                             context.read<PropertiesCubit>().properties,
                           );
-                          if (offers.isNotEmpty) _lastOffers = offers;
+                          if (offers.isNotEmpty) {
+                            _lastOffers = offers;
+                          }
                           final display = offers.isNotEmpty
                               ? offers
                               : _lastOffers;
@@ -228,8 +230,9 @@ class _HomeViewState extends State<HomeView>
                           final allProps = _mapAllProperties(
                             context.read<PropertiesCubit>().properties,
                           );
-                          if (allProps.isNotEmpty)
+                          if (allProps.isNotEmpty) {
                             _lastAllProperties = allProps;
+                          }
                           final display = allProps.isNotEmpty
                               ? allProps
                               : _lastAllProperties;
@@ -241,8 +244,7 @@ class _HomeViewState extends State<HomeView>
                           return SpecialOffersSectionWidget(
                             isScrollable: false,
                             showSeeAll: false, // Remove See All button
-                            titleKey:
-                                LangKeys.realEstate, // or All Properties title
+                            titleKey: LangKeys.otherProperties,
                             properties: display,
                             onPropertyTap: (property) {
                               context.pushNamed(

@@ -1,3 +1,5 @@
+import 'package:aqarat/lang/lang_keys.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -24,8 +26,6 @@ class BookingBottomSheet extends StatefulWidget {
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (sheetContext) => Padding(
-        // Lifts the sheet above the keyboard and lets the inner
-        // SingleChildScrollView shrink/scroll so every field stays reachable.
         padding: EdgeInsets.only(
           bottom: MediaQuery.of(sheetContext).viewInsets.bottom,
         ),
@@ -58,8 +58,6 @@ class _BookingBottomSheetState extends State<BookingBottomSheet> {
     _notesFocusNode = FocusNode()..addListener(_scrollToFocusedField);
   }
 
-  /// When the keyboard opens for a field, scroll the sheet so the
-  /// focused field stays visible above the keyboard.
   void _scrollToFocusedField() {
     if (!_phoneFocusNode.hasFocus && !_notesFocusNode.hasFocus) return;
     Future.delayed(const Duration(milliseconds: 350), () {
@@ -123,7 +121,7 @@ class _BookingBottomSheetState extends State<BookingBottomSheet> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            'Please select check-in and check-out dates',
+            'Please select inspection dates',
             style: TextStyle(fontFamily: 'Cairo', fontSize: 13.sp),
           ),
           backgroundColor: AppColors.error,
@@ -182,18 +180,18 @@ class _BookingBottomSheetState extends State<BookingBottomSheet> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  _buildSectionTitle('Check-in Date'),
+                  _buildSectionTitle(context.tr(LangKeys.inspectionDateFrom)),
                   SizedBox(height: 8.h),
                   _buildDateField(
-                    label: 'Select check-in date',
+                    label: context.tr(LangKeys.inspectionDateFrom),
                     date: _checkInDate,
                     onTap: () => _pickDate(isCheckIn: true),
                   ),
                   SizedBox(height: 20.h),
-                  _buildSectionTitle('Check-out Date'),
+                  _buildSectionTitle(context.tr(LangKeys.inspectionDateTo)),
                   SizedBox(height: 8.h),
                   _buildDateField(
-                    label: 'Select check-out date',
+                    label: context.tr(LangKeys.inspectionDateTo),
                     date: _checkOutDate,
                     onTap: () => _pickDate(isCheckIn: false),
                   ),
@@ -318,7 +316,7 @@ class _BookingBottomSheetState extends State<BookingBottomSheet> {
             if (date != null)
               GestureDetector(
                 onTap: () => setState(() {
-                  if (label == 'Select check-in date') {
+                  if (label == context.tr(LangKeys.inspectionDateFrom)) {
                     _checkInDate = null;
                   } else {
                     _checkOutDate = null;

@@ -16,6 +16,6 @@ abstract class PropertiesDetailsRepo {
   });
 
   Future<Either<Failure, String>> cancelBooking({
-    required int propertyId,
+    required int bookingId,
   });
 }

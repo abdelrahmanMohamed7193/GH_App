@@ -29,7 +29,9 @@ class ProfileViewBody extends StatelessWidget {
           create: (context) => getIt<ProfileCubit>()..getProfileData(),
         ),
         BlocProvider<FavCubit>.value(value: getIt<FavCubit>()),
-        BlocProvider<MyBookingsCubit>.value(value: getIt<MyBookingsCubit>()),
+        BlocProvider<MyBookingsCubit>.value(
+          value: getIt<MyBookingsCubit>()..getMyBookings(),
+        ),
       ],
       child: const FavoritesLoader(
         showToasts: false,
@@ -79,16 +81,17 @@ class _ProfileViewContent extends StatelessWidget {
                     SizedBox(height: 16.h),
                     _buildModernHeader(
                       context,
-                      name: userModel?.fullName ?? context.tr(LangKeys.userName),
+                      name:
+                          userModel?.fullName ?? context.tr(LangKeys.userName),
                       email: userModel?.email ?? 'user@example.com',
                     ),
-                    SizedBox(height: 20.h),
+                    SizedBox(height: 12.h),
                     _buildStats(context),
-                    SizedBox(height: 20.h),
+                    SizedBox(height: 12.h),
                     _buildMenu(context),
-                    SizedBox(height: 20.h),
+                    SizedBox(height: 12.h),
                     _buildContactUs(context),
-                    SizedBox(height: 24.h),
+                    SizedBox(height: 20.h),
                   ],
                 ),
               ),
@@ -100,7 +103,15 @@ class _ProfileViewContent extends StatelessWidget {
     );
   }
 
-  Widget _buildModernHeader(BuildContext context, {required String name, required String email}) {
+  Widget _buildModernHeader(
+    BuildContext context, {
+    required String name,
+    required String email,
+  }) {
+    final String? phone =
+        (CacheHelper.getData(key: "userPhone") as String?) ??
+        (CacheHelper.getData(key: "phone") as String?);
+
     return Container(
       width: double.infinity,
       padding: EdgeInsets.all(20.w),
@@ -147,7 +158,7 @@ class _ProfileViewContent extends StatelessWidget {
                     ),
                   ],
                 ),
-                SizedBox(height: 8.h),
+                SizedBox(height: 6.h),
                 Row(
                   children: [
                     Text(
@@ -175,28 +186,116 @@ class _ProfileViewContent extends StatelessWidget {
                   ],
                 ),
                 SizedBox(height: 8.h),
-                Container(
-                  padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
-                  decoration: BoxDecoration(
-                    color: AppColors.successSoft,
-                    borderRadius: BorderRadius.circular(20.r),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(Icons.verified_rounded, size: 14.sp, color: AppColors.success),
-                      SizedBox(width: 4.w),
-                      Text(
-                        context.tr(LangKeys.profile),
-                        style: TextStyle(
-                          fontSize: 11.sp,
-                          color: AppColors.success,
-                          fontFamily: 'Cairo',
-                          fontWeight: FontWeight.w600,
+                Row(
+                  children: [
+                    Container(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 8.w,
+                        vertical: 4.h,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColors.successSoft,
+                        borderRadius: BorderRadius.circular(20.r),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            Icons.verified_rounded,
+                            size: 13.sp,
+                            color: AppColors.success,
+                          ),
+                          SizedBox(width: 4.w),
+                          Text(
+                            context.tr(LangKeys.profile),
+                            style: TextStyle(
+                              fontSize: 11.sp,
+                              color: AppColors.success,
+                              fontFamily: 'Cairo',
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    if (phone != null && phone.isNotEmpty) ...[
+                      SizedBox(width: 8.w),
+                      Flexible(
+                        child: Container(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 8.w,
+                            vertical: 4.h,
+                          ),
+                          decoration: BoxDecoration(
+                            color: AppColors.primarySoft,
+                            borderRadius: BorderRadius.circular(20.r),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                Icons.phone_outlined,
+                                size: 12.sp,
+                                color: AppColors.primary,
+                              ),
+                              SizedBox(width: 4.w),
+                              Flexible(
+                                child: Text(
+                                  phone,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    fontSize: 11.sp,
+                                    color: AppColors.primary,
+                                    fontFamily: 'Cairo',
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
+                    ] else ...[
+                      SizedBox(width: 8.w),
+                      // Flexible(
+                      //   child: Container(
+                      //     padding: EdgeInsets.symmetric(
+                      //       horizontal: 8.w,
+                      //       vertical: 4.h,
+                      //     ),
+                      //     decoration: BoxDecoration(
+                      //       color: AppColors.primarySoft,
+                      //       borderRadius: BorderRadius.circular(20.r),
+                      //     ),
+                      //     child: Row(
+                      //       mainAxisSize: MainAxisSize.min,
+                      //       children: [
+                      //         Icon(
+                      //           Icons.email_outlined,
+                      //           size: 12.sp,
+                      //           color: AppColors.primary,
+                      //         ),
+                      //         SizedBox(width: 4.w),
+                      //         // Flexible(
+                      //         //   child: Text(
+                      //         //     email,
+                      //         //     maxLines: 1,
+                      //         //     overflow: TextOverflow.ellipsis,
+                      //         //     style: TextStyle(
+                      //         //       fontSize: 11.sp,
+                      //         //       color: AppColors.primary,
+                      //         //       fontFamily: 'Cairo',
+                      //         //       fontWeight: FontWeight.bold,
+                      //         //     ),
+                      //         //   ),
+                      //         // ),
+                      //       ],
+                      //     ),
+                      //   ),
+                      // ),
                     ],
-                  ),
+                  ],
                 ),
               ],
             ),
@@ -208,8 +307,11 @@ class _ProfileViewContent extends StatelessWidget {
 
   Widget _buildStats(BuildContext context) {
     final favCount = context.watch<FavCubit>().favorites.length.toString();
-    final bookingsCount =
-        context.watch<MyBookingsCubit>().bookings.length.toString();
+    final bookingsCount = context
+        .watch<MyBookingsCubit>()
+        .bookings
+        .length
+        .toString();
 
     return Container(
       padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 12.w),
@@ -462,8 +564,8 @@ class _ProfileViewContent extends StatelessWidget {
   void _showAboutCompanyDialog(BuildContext context) {
     final bool isArabic = Localizations.localeOf(context).languageCode == 'ar';
     final String description = isArabic
-        ? 'Global Holding — شريكك العقاري المتكامل في مصر والإمارات. مع خبرة 15 عاماً في سوق دبي، نغطي التطوير العقاري، المبيعات الأولية وإعادة البيع، الاستثمار، الإيجار وإدارة الأملاك — كل ذلك وأكثر تحت سقف واحد موثوق.'
-        : 'Global Holding — your all-in-one real estate partner in Egypt & the UAE. With 15 years of Dubai market experience, we cover development, primary & resale, investment, rent and property management — all and more under one trusted roof.';
+        ? 'Global Holding — شريكك العقاري المتكامل في مصر والإمارات. مع خبرة +15 عاماً في السوق العقاري، نغطي التطوير العقاري، المبيعات الأولية وإعادة البيع، الاستثمار، الإيجار وإدارة الأملاك — كل ذلك وأكثر تحت سقف واحد موثوق.'
+        : 'Global Holding — your all-in-one real estate partner in Egypt & the UAE. With +15 years of real estate market experience, we cover development, primary & resale, investment, rent and property management — all and more under one trusted roof.';
 
     showModalBottomSheet(
       context: context,
@@ -528,7 +630,69 @@ class _ProfileViewContent extends StatelessWidget {
                   height: 1.5,
                 ),
               ),
-              SizedBox(height: 24.h),
+              SizedBox(height: 20.h),
+
+              // Contact Info Section
+              Container(
+                width: double.infinity,
+                padding: EdgeInsets.all(14.w),
+                decoration: BoxDecoration(
+                  color: AppColors.scaffoldBackground.withValues(alpha: 0.6),
+                  borderRadius: BorderRadius.circular(16.r),
+                  border: Border.all(
+                    color: AppColors.grey200.withValues(alpha: 0.8),
+                    width: 1.w,
+                  ),
+                ),
+                child: Column(
+                  children: [
+                    // Location
+                    // _buildContactInfoRow(
+                    //   icon: Icons.location_on_outlined,
+                    //   color: AppColors.primary,
+                    //   text: isArabic
+                    //       ? 'دبي، الإمارات العربية المتحدة'
+                    //       : 'Dubai, United Arab Emirates',
+                    //   onTap: null,
+                    // ),
+                    SizedBox(height: 10.h),
+                    // Phone + WhatsApp Row
+                    Row(
+                      children: [
+                        Expanded(
+                          child: _buildContactActionChip(
+                            icon: Icons.phone_outlined,
+                            label: isArabic ? 'اتصال' : 'Call',
+                            color: AppColors.primary,
+                            onTap: () => _launchUrl('tel:+201097639878'),
+                          ),
+                        ),
+                        SizedBox(width: 8.w),
+                        Expanded(
+                          child: _buildContactActionChip(
+                            assetIconPath: 'assets/images/wtsLogo.png',
+                            label: isArabic ? 'واتساب' : 'WhatsApp',
+                            color: const Color(0xFF25D366),
+                            onTap: () =>
+                                _launchUrl('https://wa.me/201097639878'),
+                          ),
+                        ),
+                        SizedBox(width: 8.w),
+                        // Expanded(
+                        //   child: _buildContactActionChip(
+                        //     icon: Icons.email_outlined,
+                        //     label: isArabic ? 'بريد' : 'Email',
+                        //     color: const Color(0xFFEA4335),
+                        //     onTap: () =>
+                        //         _launchUrl('mailto:info@globalholding.com'),
+                        //   ),
+                        // ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+              SizedBox(height: 20.h),
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
@@ -543,7 +707,10 @@ class _ProfileViewContent extends StatelessWidget {
                   ),
                   child: Text(
                     isArabic ? 'حسناً' : 'OK',
-                    style: const TextStyle(fontFamily: 'Cairo', fontWeight: FontWeight.bold),
+                    style: const TextStyle(
+                      fontFamily: 'Cairo',
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ),
               ),
@@ -551,6 +718,79 @@ class _ProfileViewContent extends StatelessWidget {
           ),
         );
       },
+    );
+  }
+
+  Widget _buildContactInfoRow({
+    required IconData icon,
+    required Color color,
+    required String text,
+    VoidCallback? onTap,
+  }) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(8.r),
+      child: Row(
+        children: [
+          Icon(icon, size: 18.sp, color: color),
+          SizedBox(width: 8.w),
+          Expanded(
+            child: Text(
+              text,
+              style: TextStyle(
+                fontSize: 12.sp,
+                color: AppColors.textSecondary,
+                fontFamily: 'Cairo',
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildContactActionChip({
+    IconData? icon,
+    String? assetIconPath,
+    required String label,
+    required Color color,
+    required VoidCallback onTap,
+  }) {
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(12.r),
+        splashColor: color.withValues(alpha: 0.15),
+        child: Ink(
+          padding: EdgeInsets.symmetric(vertical: 10.h),
+          decoration: BoxDecoration(
+            color: color.withValues(alpha: 0.08),
+            borderRadius: BorderRadius.circular(12.r),
+            border: Border.all(color: color.withValues(alpha: 0.2), width: 1.w),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (assetIconPath != null)
+                Image.asset(assetIconPath, width: 20.sp, height: 20.sp)
+              else if (icon != null)
+                Icon(icon, size: 20.sp, color: color),
+              SizedBox(height: 4.h),
+              Text(
+                label,
+                style: TextStyle(
+                  fontSize: 10.sp,
+                  color: color,
+                  fontFamily: 'Cairo',
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 

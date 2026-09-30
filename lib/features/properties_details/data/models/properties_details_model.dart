@@ -20,6 +20,8 @@ class PropertiesDetailsModel {
   String? academicTermDuration;
   int? seatsCapacity;
   bool? isBooked;
+  String? myBookingStatus;
+  int? myBookingId;
   String? pricingType;
   dynamic amenities;
   dynamic genderType;
@@ -55,6 +57,8 @@ class PropertiesDetailsModel {
     this.academicTermDuration,
     this.seatsCapacity,
     this.isBooked,
+    this.myBookingStatus,
+    this.myBookingId,
     this.pricingType,
     this.amenities,
     this.genderType,
@@ -93,6 +97,8 @@ class PropertiesDetailsModel {
     academicTermDuration = json["academicTermDuration"];
     seatsCapacity = json["seatsCapacity"];
     isBooked = json["isBooked"];
+    myBookingStatus = json["myBookingStatus"]?.toString();
+    myBookingId = _parseInt(json["myBookingId"] ?? json["bookingId"]);
     pricingType = json["pricingType"];
     amenities = json["amenities"];
     genderType = json["genderType"];
@@ -132,6 +138,8 @@ class PropertiesDetailsModel {
     _data["academicTermDuration"] = academicTermDuration;
     _data["seatsCapacity"] = seatsCapacity;
     _data["isBooked"] = isBooked;
+    _data["myBookingStatus"] = myBookingStatus;
+    _data["myBookingId"] = myBookingId;
     _data["pricingType"] = pricingType;
     _data["amenities"] = amenities;
     _data["genderType"] = genderType;
@@ -145,5 +153,18 @@ class PropertiesDetailsModel {
     _data["phoneNumber2"] = phoneNumber2;
     _data["googleMapsLink"] = googleMapsLink;
     return _data;
+  }
+
+  /// User-specific active booking (Pending/Confirmed). Not a property-level flag.
+  bool get hasActiveUserBooking {
+    final status = myBookingStatus?.trim().toLowerCase();
+    if (status == null || status.isEmpty || status == 'null') return false;
+    return status == 'pending' || status == 'confirmed';
+  }
+
+  static int? _parseInt(dynamic value) {
+    if (value == null) return null;
+    if (value is int) return value;
+    return int.tryParse(value.toString());
   }
 }

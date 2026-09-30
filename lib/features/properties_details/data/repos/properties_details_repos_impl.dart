@@ -55,10 +55,10 @@ class PropertiesDetailsRepoImpl implements PropertiesDetailsRepo {
 
   @override
   Future<Either<Failure, String>> cancelBooking({
-    required int propertyId,
+    required int bookingId,
   }) async {
     try {
-      await apiService!.patchData(endPoint: "bookings/$propertyId/cancel");
+      await apiService!.patchData(endPoint: "bookings/$bookingId/cancel");
       return right('Booking cancelled successfully');
     } catch (e) {
       return left(handleError(e));

@@ -25,31 +25,26 @@ class _RegisterViewState extends State<RegisterView> {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) =>
-      RegisterCubit(getIt.get<RegisterRepoImpl>()),
+      create: (context) => RegisterCubit(getIt.get<RegisterRepoImpl>()),
       child: BlocListener<RegisterCubit, RegisterState>(
         listener: (context, state) {},
         child: Scaffold(
-          appBar: AppBar(
-            backgroundColor: AppColors.background,
-          ),
+          appBar: AppBar(backgroundColor: AppColors.background),
           backgroundColor: AppColors.background,
           body: SafeArea(
             child: SingleChildScrollView(
-              padding: EdgeInsets.symmetric(horizontal: 24.w),
+              padding: EdgeInsets.symmetric(horizontal: 20.w),
               child: Form(
                 key: _formKey,
                 child: Column(
                   children: [
-                    SizedBox(height: 8.h),
+                    SizedBox(height: 2.h),
                     const RegisterHeader(),
-                    SizedBox(height: 32.h),
+                    SizedBox(height: 15.h),
                     const RegisterForm(),
-                    SizedBox(height: 24.h),
-                      RegisterButton(
-                          formKey: _formKey
-                      ),
-                    SizedBox(height: 24.h),
+                    SizedBox(height: 20.h),
+                    RegisterButton(formKey: _formKey),
+                    SizedBox(height: 20.h),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
@@ -75,7 +70,7 @@ class _RegisterViewState extends State<RegisterView> {
                         ),
                       ],
                     ),
-                    SizedBox(height: 32.h),
+                    SizedBox(height: 5.h),
                   ],
                 ),
               ),

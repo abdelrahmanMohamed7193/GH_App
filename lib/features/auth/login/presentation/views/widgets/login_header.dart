@@ -13,47 +13,47 @@ class LoginHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Container(
-          padding: EdgeInsets.only(top: 6.w),
-          width: 100.w,
-          height: 100.w,
-          decoration: BoxDecoration(
-            color: AppColors.primary,
-            borderRadius: BorderRadius.circular(20.r),
-            boxShadow: [
-              BoxShadow(
-                color: AppColors.primary.withValues(alpha: 0.3),
-                blurRadius: 20,
-                offset: const Offset(0, 10),
-              ),
-            ],
-          ),
-          child: Center(
-            child: SizedBox(
-              width: 98.w,
-              height: 98.w,
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(20.r),
-                child: Image.asset(AppAssets.logo, fit: BoxFit.cover),
-              ),
-            ),
-          ),
+        // Container(
+        //   width: 110.w,
+        //   height: 110.w,
+        //   padding: EdgeInsets.all(12.w),
+        //   decoration: BoxDecoration(
+        //     color: Colors.white,
+        //     borderRadius: BorderRadius.circular(24.r),
+        //     boxShadow: [
+        //       BoxShadow(
+        //         color: Colors.black.withValues(alpha: 0.08),
+        //         blurRadius: 16,
+        //         offset: const Offset(0, 6),
+        //       ),
+        //     ],
+        //   ),
+        //   child: Image.asset(
+        //     AppAssets.logo,
+        //     fit: BoxFit.contain,
+        //   ),
+        // ),
+        Image.asset(
+          AppAssets.logo,
+          fit: BoxFit.contain,
+          width: 120.w,
+          height: 120.w,
         ),
-        SizedBox(height: 24.h),
+        SizedBox(height: 20.h),
         Text(
           context.tr(LangKeys.welcomeBack),
           style: TextStyle(
-            fontSize: 26.sp,
+            fontSize: 24.sp,
             fontWeight: FontWeight.bold,
             color: AppColors.textPrimary,
             fontFamily: 'Cairo',
           ),
         ),
-        SizedBox(height: 8.h),
+        SizedBox(height: 6.h),
         Text(
           context.tr(LangKeys.loginToContinue),
           style: TextStyle(
-            fontSize: 14.sp,
+            fontSize: 13.sp,
             color: AppColors.textSecondary,
             fontFamily: 'Cairo',
           ),

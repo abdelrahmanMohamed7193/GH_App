@@ -48,15 +48,63 @@ class AppValidators {
     return null;
   }
 
-  static String? phone(String? value) {
+  static Map<String, dynamic> detectPhoneCountry(String? value) {
     if (value == null || value.trim().isEmpty) {
-      return 'رقم الهاتف مطلوب';
+      return {'isValid': false, 'country': null, 'message': 'رقم الهاتف مطلوب'};
     }
-    final phoneRegex = RegExp(r'^0[0-9]{10}$');
-    if (!phoneRegex.hasMatch(value.trim())) {
-      return 'رقم الهاتف غير صالح (01XXXXXXXXX)';
+    final clean = value.trim();
+
+    // Egypt: 010, 011, 012, 015 followed by 8 digits (11 digits total starting with 0)
+    final egyptRegex = RegExp(r'^01[0-2,5][0-9]{8}$');
+    if (egyptRegex.hasMatch(clean)) {
+      return {
+        'isValid': true,
+        'country': 'مصر (Egypt)',
+        'message': 'صيغة مضبوطة لرقم مصري صحيح',
+      };
     }
-    return null;
+
+    // Saudi Arabia & UAE (05 followed by 8 digits, 10 digits total starting with 05)
+    final saudiUaeRegex = RegExp(r'^05[0-9]{8}$');
+    if (saudiUaeRegex.hasMatch(clean)) {
+      // Differentiate Saudi vs UAE if prefix matches specific ranges or general Gulf
+      // Saudi 050, 053, 054, 055, 056, 057, 058, 059
+      // UAE 050, 052, 054, 055, 056, 058
+      final prefix = clean.substring(0, 3);
+      if (['050', '053', '054', '055', '056', '057', '058', '059'].contains(prefix)) {
+        return {
+          'isValid': true,
+          'country': 'السعودية (Saudi Arabia)',
+          'message': 'صيغة مضبوطة لرقم سعودي صحيح',
+        };
+      } else if (['050', '052', '054', '055', '056', '058'].contains(prefix)) {
+        return {
+          'isValid': true,
+          'country': 'الإمارات (UAE)',
+          'message': 'صيغة مضبوطة لرقم إماراتي صحيح',
+        };
+      } else {
+        return {
+          'isValid': true,
+          'country': 'الخليج (GCC)',
+          'message': 'صيغة مضبوطة لرقم خليجي صحيح',
+        };
+      }
+    }
+
+    return {
+      'isValid': false,
+      'country': null,
+      'message': 'رقم الهاتف غير صالح (مصري 01X أو سعودي/إماراتي 05X)',
+    };
+  }
+
+  static String? phone(String? value) {
+    final res = detectPhoneCountry(value);
+    if (res['isValid'] == true) {
+      return null;
+    }
+    return res['message'] as String?;
   }
 
   static String? name(String? value) {

@@ -81,15 +81,8 @@ class _MyBookingsViewState extends State<MyBookingsView> {
         16.w,
         16.h,
       ),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.04),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
-          ),
-        ],
+      decoration: const BoxDecoration(
+        color: AppColors.primarySoft,
       ),
       child: Row(
         children: [

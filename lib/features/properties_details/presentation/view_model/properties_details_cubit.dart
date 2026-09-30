@@ -1,3 +1,5 @@
+import 'package:aqarat/features/my_bookings/data/repos/my_bookings_repo.dart';
+import 'package:aqarat/features/my_bookings/data/models/booking_model.dart' as my_booking;
 import 'package:aqarat/features/properties_details/data/models/booking_model.dart';
 import 'package:aqarat/features/properties_details/presentation/view_model/properties_details_states.dart';
 import 'package:flutter/material.dart';
@@ -7,15 +9,17 @@ import '../../data/models/properties_details_model.dart';
 import '../../data/repos/properties_details_repos.dart';
 
 class PropertiesDetailCubit extends Cubit<PropertiesDetailsState> {
-  PropertiesDetailCubit(this.propertiesDetailsRepo)
+  PropertiesDetailCubit(this.propertiesDetailsRepo, this.myBookingsRepo)
     : super(PropertiesDetailsInitial());
 
   final PropertiesDetailsRepo propertiesDetailsRepo;
+  final MyBookingsRepo myBookingsRepo;
 
   static PropertiesDetailCubit get(BuildContext context) =>
       BlocProvider.of(context);
 
   PropertiesDetailsModel? propertiesDetailsModel;
+
   Future<void> getPropertiesDetails({required int propertyId}) async {
     emit(PropertiesDetailsLoading());
     final result = await propertiesDetailsRepo.getPropertiesDetails(
@@ -61,8 +65,36 @@ class PropertiesDetailCubit extends Cubit<PropertiesDetailsState> {
 
   Future<void> cancelBooking({required int propertyId}) async {
     emit(CancelBookingLoading());
+
+    // 1. Try myBookingId from propertiesDetailsModel first
+    int? targetBookingId = propertiesDetailsModel?.myBookingId;
+
+    // 2. If null, fetch user bookings to find the active booking for this property
+    if (targetBookingId == null) {
+      final bookingsResult = await myBookingsRepo.getMyBookings();
+      bookingsResult.fold(
+        (failure) {},
+        (bookings) {
+          final match = bookings.firstWhere(
+            (b) =>
+                b.propertyId == propertyId &&
+                (b.status?.toLowerCase() != 'cancelled' &&
+                    b.status?.toLowerCase() != 'canceled'),
+            orElse: () => my_booking.BookingModel(id: null),
+          );
+          targetBookingId = match.id;
+        },
+      );
+    }
+
+    if (targetBookingId == null) {
+      emit(CancelBookingError('Booking ID not found.'));
+      return;
+    }
+
+    // 3. Call cancel booking API with bookingId
     final result = await propertiesDetailsRepo.cancelBooking(
-      propertyId: propertyId,
+      bookingId: targetBookingId!,
     );
     result.fold(
       (failure) {

@@ -20,6 +20,7 @@ class EnLang {
     "workspaces": "Workspaces",
     "companyFormation": "Business Setup",
     "popularHomes": "Special Offers",
+    "otherProperties": "Other Properties",
     "seeAll": "See all",
     "forBuy": "For Buy",
     "forRent": "For Rent",
@@ -134,6 +135,13 @@ class EnLang {
     "status_completed": "Completed",
     "status_cancelled": "Cancelled",
     "status_unknown": "Unknown",
+    "bookNow": "Book Now",
+    "cancelBooking": "Cancel Booking",
+    "cancelBookingTitle": "Cancel Booking",
+    "cancelBookingConfirm": "Are you sure you want to cancel this booking?",
+    "cancelBookingNo": "No",
+    "cancelBookingYes": "Yes, Cancel",
+    "noActiveBooking": "No active booking found",
 
     // Favorites Feature
     "favorites": "Favorites",
@@ -155,6 +163,9 @@ class EnLang {
     "contactUs": "Contact Us",
     "followUs": "Follow us on social media",
     "account": "Account",
+    "inspectionDate": "Desired Inspection Date",
+    "inspectionDateFrom": "Inspection From",
+    "inspectionDateTo": "Inspection To",
 
     "listPropertySubtitle":
         "If you are an owner and have a property you want to sell or rent through us, fill in the following details and we will contact you immediately.",

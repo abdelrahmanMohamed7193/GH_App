@@ -2,8 +2,8 @@ class AppAssets {
   AppAssets._();
 
   static const String imagesPath = 'assets/images';
-  static const String logo = '$imagesPath/noBackgroundLogo.png';
-  static const String logo2 = '$imagesPath/logo.png';
+  static const String logo = '$imagesPath/LogoGHRE.png';
+  static const String logo2 = '$imagesPath/LogoGHRE.png';
   static const String onboardingResidential =
       '$imagesPath/onboarding_residential.png';
   static const String onboardingWorkspace =

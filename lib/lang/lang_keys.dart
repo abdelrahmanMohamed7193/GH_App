@@ -17,6 +17,7 @@ abstract class LangKeys {
   static const workspaces = "workspaces";
   static const companyFormation = "companyFormation";
   static const popularHomes = "popularHomes";
+  static const otherProperties = "otherProperties";
   static const seeAll = "seeAll";
   static const forBuy = "forBuy";
   static const forRent = "forRent";
@@ -130,6 +131,13 @@ abstract class LangKeys {
   static const statusCompleted = "status_completed";
   static const statusCancelled = "status_cancelled";
   static const statusUnknown = "status_unknown";
+  static const bookNow = "bookNow";
+  static const cancelBooking = "cancelBooking";
+  static const cancelBookingTitle = "cancelBookingTitle";
+  static const cancelBookingConfirm = "cancelBookingConfirm";
+  static const cancelBookingNo = "cancelBookingNo";
+  static const cancelBookingYes = "cancelBookingYes";
+  static const noActiveBooking = "noActiveBooking";
 
   // Favorites Feature Keys
   static const favorites = "favorites";
@@ -191,6 +199,9 @@ abstract class LangKeys {
   static const contactUs = "contactUs";
   static const followUs = "followUs";
   static const account = "account";
+  static const inspectionDate = "inspectionDate";
+  static const inspectionDateFrom = "inspectionDateFrom";
+  static const inspectionDateTo = "inspectionDateTo";
 
   static const skip = "skip";
   static const next = "next";

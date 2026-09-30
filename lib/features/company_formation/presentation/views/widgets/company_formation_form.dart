@@ -1,4 +1,5 @@
 import 'package:aqarat/core/constants/app_colors.dart';
+import 'package:aqarat/core/utils/validators.dart';
 import 'package:aqarat/core/widgets/custom_text_field.dart';
 import 'package:aqarat/features/company_formation/presentation/view_model/company_formation_cubit.dart';
 import 'package:aqarat/features/company_formation/presentation/view_model/company_formation_states.dart';
@@ -10,8 +11,32 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'hq_type_selector_widget.dart';
 
-class CompanyFormationForm extends StatelessWidget {
+class CompanyFormationForm extends StatefulWidget {
   const CompanyFormationForm({super.key});
+
+  @override
+  State<CompanyFormationForm> createState() => _CompanyFormationFormState();
+}
+
+class _CompanyFormationFormState extends State<CompanyFormationForm> {
+  late final CompanyFormationCubit _cubit;
+
+  @override
+  void initState() {
+    super.initState();
+    _cubit = context.read<CompanyFormationCubit>();
+    _cubit.phoneController.addListener(_onPhoneChanged);
+  }
+
+  void _onPhoneChanged() {
+    setState(() {});
+  }
+
+  @override
+  void dispose() {
+    _cubit.phoneController.removeListener(_onPhoneChanged);
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -42,13 +67,33 @@ class CompanyFormationForm extends StatelessWidget {
               hintText: context.tr(LangKeys.phoneHint),
               prefixIcon: Icons.phone_outlined,
               keyboardType: TextInputType.phone,
-              validator: (value) {
-                if (value == null || value.trim().isEmpty) {
-                  return context.tr(LangKeys.phoneRequired);
-                }
-                return null;
-              },
+              validator: AppValidators.phone,
             ),
+            if (AppValidators.detectPhoneCountry(
+                  cubit.phoneController.text,
+                )['isValid'] ==
+                true) ...[
+              SizedBox(height: 4.h),
+              Row(
+                children: [
+                  Icon(
+                    Icons.check_circle,
+                    size: 14.sp,
+                    color: AppColors.success,
+                  ),
+                  SizedBox(width: 6.w),
+                  Text(
+                    '${AppValidators.detectPhoneCountry(cubit.phoneController.text)['message']} (${AppValidators.detectPhoneCountry(cubit.phoneController.text)['country']}) ✓',
+                    style: TextStyle(
+                      fontSize: 11.sp,
+                      color: AppColors.success,
+                      fontFamily: 'Cairo',
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ],
+              ),
+            ],
             SizedBox(height: 16.h),
             CustomTextField(
               controller: cubit.companyTypeController,
