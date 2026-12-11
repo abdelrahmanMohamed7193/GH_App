@@ -5,6 +5,7 @@ import 'package:aqarat/features/fav/presentation/view_model/fav_cubit.dart';
 import 'package:aqarat/features/fav/presentation/view_model/fav_states.dart';
 import 'package:aqarat/features/fav/presentation/views/widgets/favorites_loader.dart';
 import 'package:aqarat/features/my_bookings/data/repos/my_bookings_repo_impl.dart';
+import 'package:aqarat/features/my_bookings/presentation/view_model/my_bookings_cubit.dart';
 import 'package:aqarat/features/properties_details/presentation/view_model/properties_details_cubit.dart';
 import 'package:aqarat/features/properties_details/presentation/view_model/properties_details_states.dart';
 import 'package:aqarat/features/properties_details/presentation/views/widgets/booking_bottom_sheet.dart';
@@ -31,11 +32,11 @@ class PropertiesDetailsView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) =>
-          PropertiesDetailCubit(
-            getIt.get<PropertiesDetailsRepoImpl>(),
-            getIt.get<MyBookingsRepoImpl>(),
-          )..getPropertiesDetails(propertyId: propertyId),
+      create: (context) => PropertiesDetailCubit(
+        getIt.get<PropertiesDetailsRepoImpl>(),
+        getIt.get<MyBookingsRepoImpl>(),
+        getIt.get<MyBookingsCubit>(),
+      )..getPropertiesDetails(propertyId: propertyId),
       child: BlocBuilder<PropertiesDetailCubit, PropertiesDetailsState>(
         builder: (context, state) {
           // =====================================================
@@ -275,8 +276,9 @@ class PropertiesDetailsView extends StatelessWidget {
                       bottomSheet: DetailsBottomBar(
                         isBooked: property.hasActiveUserBooking,
                         onWhatsAppTap: () async {
-                          final Uri uri =
-                              Uri.parse('https://wa.me/201097639878');
+                          final Uri uri = Uri.parse(
+                            'https://wa.me/201097639878',
+                          );
                           if (await canLaunchUrl(uri)) {
                             await launchUrl(
                               uri,
@@ -335,7 +337,7 @@ class PropertiesDetailsView extends StatelessWidget {
               );
             },
             child: Text(
-              'Yes, Cancel,',
+              'Yes, Cancel',
               style: TextStyle(
                 fontFamily: 'Cairo',
                 color: AppColors.error,

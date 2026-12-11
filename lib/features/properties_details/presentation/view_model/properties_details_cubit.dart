@@ -1,19 +1,24 @@
-import 'package:aqarat/features/my_bookings/data/repos/my_bookings_repo.dart';
-import 'package:aqarat/features/my_bookings/data/models/booking_model.dart' as my_booking;
-import 'package:aqarat/features/properties_details/data/models/booking_model.dart';
-import 'package:aqarat/features/properties_details/presentation/view_model/properties_details_states.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../my_bookings/data/models/booking_model.dart' as my_booking;
+import '../../../my_bookings/data/repos/my_bookings_repo.dart';
+import '../../../my_bookings/presentation/view_model/my_bookings_cubit.dart';
+import '../../data/models/booking_model.dart';
 import '../../data/models/properties_details_model.dart';
 import '../../data/repos/properties_details_repos.dart';
+import 'properties_details_states.dart';
 
 class PropertiesDetailCubit extends Cubit<PropertiesDetailsState> {
-  PropertiesDetailCubit(this.propertiesDetailsRepo, this.myBookingsRepo)
-    : super(PropertiesDetailsInitial());
+  PropertiesDetailCubit(
+    this.propertiesDetailsRepo,
+    this.myBookingsRepo,
+    this.myBookingsCubit,
+  ) : super(PropertiesDetailsInitial());
 
   final PropertiesDetailsRepo propertiesDetailsRepo;
   final MyBookingsRepo myBookingsRepo;
+  final MyBookingsCubit myBookingsCubit;
 
   static PropertiesDetailCubit get(BuildContext context) =>
       BlocProvider.of(context);
@@ -58,6 +63,9 @@ class PropertiesDetailCubit extends Cubit<PropertiesDetailsState> {
       },
       (message) {
         bookingModel = message;
+        try {
+          myBookingsCubit.getMyBookings();
+        } catch (_) {}
         emit(BookingPropertySuccessState(message));
       },
     );
@@ -72,19 +80,16 @@ class PropertiesDetailCubit extends Cubit<PropertiesDetailsState> {
     // 2. If null, fetch user bookings to find the active booking for this property
     if (targetBookingId == null) {
       final bookingsResult = await myBookingsRepo.getMyBookings();
-      bookingsResult.fold(
-        (failure) {},
-        (bookings) {
-          final match = bookings.firstWhere(
-            (b) =>
-                b.propertyId == propertyId &&
-                (b.status?.toLowerCase() != 'cancelled' &&
-                    b.status?.toLowerCase() != 'canceled'),
-            orElse: () => my_booking.BookingModel(id: null),
-          );
-          targetBookingId = match.id;
-        },
-      );
+      bookingsResult.fold((failure) {}, (bookings) {
+        final match = bookings.firstWhere(
+          (b) =>
+              b.propertyId == propertyId &&
+              (b.status?.toLowerCase() != 'cancelled' &&
+                  b.status?.toLowerCase() != 'canceled'),
+          orElse: () => my_booking.BookingModel(id: null),
+        );
+        targetBookingId = match.id;
+      });
     }
 
     if (targetBookingId == null) {
@@ -101,6 +106,9 @@ class PropertiesDetailCubit extends Cubit<PropertiesDetailsState> {
         emit(CancelBookingError(failure.errMessage));
       },
       (message) {
+        try {
+          myBookingsCubit.getMyBookings();
+        } catch (_) {}
         emit(CancelBookingSuccess(message));
       },
     );

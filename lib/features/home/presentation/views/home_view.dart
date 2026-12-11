@@ -145,7 +145,7 @@ class _HomeViewState extends State<HomeView>
             child: HomeSearchBarWidget(
               readOnly: true,
               onTap: () {
-                context.read<LayoutCubit>().changeBottomNav(1, context);
+                context.pushNamed(Routes.properties);
               },
             ),
           ),

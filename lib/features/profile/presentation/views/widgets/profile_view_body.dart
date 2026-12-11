@@ -4,7 +4,6 @@ import 'package:aqarat/core/app_services/remote_services/service_locator.dart';
 import 'package:aqarat/core/constants/app_colors.dart';
 import 'package:aqarat/core/extensions/navigation_extension.dart';
 import 'package:aqarat/core/router/app_routes.dart';
-import 'package:aqarat/core/widgets/custom_button.dart';
 import 'package:aqarat/core/widgets/profile_avatar.dart';
 import 'package:aqarat/features/fav/presentation/view_model/fav_cubit.dart';
 import 'package:aqarat/features/fav/presentation/views/widgets/favorites_loader.dart';
@@ -71,33 +70,27 @@ class _ProfileViewContent extends StatelessWidget {
 
         final userModel = context.read<ProfileCubit>().profileModel;
 
-        return Column(
-          children: [
-            Expanded(
-              child: SingleChildScrollView(
-                padding: EdgeInsets.symmetric(horizontal: 16.w),
-                child: Column(
-                  children: [
-                    SizedBox(height: 16.h),
-                    _buildModernHeader(
-                      context,
-                      name:
-                          userModel?.fullName ?? context.tr(LangKeys.userName),
-                      email: userModel?.email ?? 'user@example.com',
-                    ),
-                    SizedBox(height: 12.h),
-                    _buildStats(context),
-                    SizedBox(height: 12.h),
-                    _buildMenu(context),
-                    SizedBox(height: 12.h),
-                    _buildContactUs(context),
-                    SizedBox(height: 20.h),
-                  ],
-                ),
+        return SingleChildScrollView(
+          padding: EdgeInsets.symmetric(horizontal: 16.w),
+          child: Column(
+            children: [
+              SizedBox(height: 16.h),
+              _buildModernHeader(
+                context,
+                name: userModel?.fullName ?? context.tr(LangKeys.userName),
+                email: userModel?.email ?? 'user@example.com',
               ),
-            ),
-            _buildStickyLogout(context),
-          ],
+              SizedBox(height: 12.h),
+              _buildStats(context),
+              SizedBox(height: 12.h),
+              _buildMenu(context),
+              SizedBox(height: 12.h),
+              _buildContactUs(context),
+              SizedBox(height: 20.h),
+              _buildLogoutButton(context),
+              SizedBox(height: 32.h),
+            ],
+          ),
         );
       },
     );
@@ -256,44 +249,6 @@ class _ProfileViewContent extends StatelessWidget {
                           ),
                         ),
                       ),
-                    ] else ...[
-                      SizedBox(width: 8.w),
-                      // Flexible(
-                      //   child: Container(
-                      //     padding: EdgeInsets.symmetric(
-                      //       horizontal: 8.w,
-                      //       vertical: 4.h,
-                      //     ),
-                      //     decoration: BoxDecoration(
-                      //       color: AppColors.primarySoft,
-                      //       borderRadius: BorderRadius.circular(20.r),
-                      //     ),
-                      //     child: Row(
-                      //       mainAxisSize: MainAxisSize.min,
-                      //       children: [
-                      //         Icon(
-                      //           Icons.email_outlined,
-                      //           size: 12.sp,
-                      //           color: AppColors.primary,
-                      //         ),
-                      //         SizedBox(width: 4.w),
-                      //         // Flexible(
-                      //         //   child: Text(
-                      //         //     email,
-                      //         //     maxLines: 1,
-                      //         //     overflow: TextOverflow.ellipsis,
-                      //         //     style: TextStyle(
-                      //         //       fontSize: 11.sp,
-                      //         //       color: AppColors.primary,
-                      //         //       fontFamily: 'Cairo',
-                      //         //       fontWeight: FontWeight.bold,
-                      //         //     ),
-                      //         //   ),
-                      //         // ),
-                      //       ],
-                      //     ),
-                      //   ),
-                      // ),
                     ],
                   ],
                 ),
@@ -932,13 +887,6 @@ class _ProfileViewContent extends StatelessWidget {
                   color: color.withValues(alpha: 0.2),
                   width: 1.2.w,
                 ),
-                boxShadow: [
-                  BoxShadow(
-                    color: color.withValues(alpha: 0.08),
-                    blurRadius: 8,
-                    offset: const Offset(0, 2),
-                  ),
-                ],
               ),
               child: Center(
                 child: Padding(
@@ -997,24 +945,31 @@ class _ProfileViewContent extends StatelessWidget {
     }
   }
 
-  Widget _buildStickyLogout(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 16.h),
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.05),
-            blurRadius: 10,
-            offset: const Offset(0, -2),
+  Widget _buildLogoutButton(BuildContext context) {
+    return SizedBox(
+      width: double.infinity,
+      child: OutlinedButton.icon(
+        onPressed: () => _logout(context),
+        icon: Icon(Icons.logout_rounded, size: 18.sp, color: AppColors.error),
+        label: Text(
+          context.tr(LangKeys.logout),
+          style: TextStyle(
+            fontSize: 15.sp,
+            fontWeight: FontWeight.bold,
+            color: AppColors.error,
+            fontFamily: 'Cairo',
           ),
-        ],
-      ),
-      child: SafeArea(
-        top: false,
-        child: CustomButton(
-          text: context.tr(LangKeys.logout),
-          onPressed: () => _logout(context),
+        ),
+        style: OutlinedButton.styleFrom(
+          padding: EdgeInsets.symmetric(vertical: 14.h),
+          side: BorderSide(
+            color: AppColors.error.withValues(alpha: 0.4),
+            width: 1.w,
+          ),
+          backgroundColor: AppColors.error.withValues(alpha: 0.05),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16.r),
+          ),
         ),
       ),
     );

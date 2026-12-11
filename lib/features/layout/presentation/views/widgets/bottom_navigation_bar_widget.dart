@@ -18,7 +18,7 @@ class BottomNavigationBarWidget extends StatelessWidget {
         return SafeArea(
           top: false,
           child: Container(
-            margin: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
+            margin: EdgeInsets.symmetric(horizontal: 24.w, vertical: 10.h),
             height: 60.h,
             decoration: BoxDecoration(
               color: AppColors.primary,
@@ -48,23 +48,16 @@ class BottomNavigationBarWidget extends StatelessWidget {
                 _buildNavItem(
                   index: 1,
                   currentIndex: currentIndex,
-                  activeIcon: Icons.search_rounded,
-                  inactiveIcon: Icons.search_rounded,
+                  activeIcon: Icons.calendar_month_rounded,
+                  inactiveIcon: Icons.calendar_today_outlined,
                   onTap: () => cubit.changeBottomNav(1, context),
                 ),
                 _buildNavItem(
                   index: 2,
                   currentIndex: currentIndex,
-                  activeIcon: Icons.calendar_month_rounded,
-                  inactiveIcon: Icons.calendar_today_outlined,
-                  onTap: () => cubit.changeBottomNav(2, context),
-                ),
-                _buildNavItem(
-                  index: 3,
-                  currentIndex: currentIndex,
                   activeIcon: Icons.person_rounded,
                   inactiveIcon: Icons.person_outline_rounded,
-                  onTap: () => cubit.changeBottomNav(3, context),
+                  onTap: () => cubit.changeBottomNav(2, context),
                 ),
               ],
             ),
@@ -87,7 +80,7 @@ class BottomNavigationBarWidget extends StatelessWidget {
       onTap: onTap,
       behavior: HitTestBehavior.opaque,
       child: SizedBox(
-        width: 56.w,
+        width: 64.w,
         height: 52.h,
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -106,9 +99,7 @@ class BottomNavigationBarWidget extends StatelessWidget {
               width: isSelected ? 16.w : 0,
               height: 3.h,
               decoration: BoxDecoration(
-                color: isSelected
-                    ? AppColors.secondary
-                    : Colors.transparent,
+                color: isSelected ? AppColors.secondary : Colors.transparent,
                 borderRadius: BorderRadius.circular(3.r),
               ),
             ),

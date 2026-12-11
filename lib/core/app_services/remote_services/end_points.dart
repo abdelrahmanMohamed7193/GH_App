@@ -1,6 +1,6 @@
 class EndPoints {
   static const String baseUrl =
-      'https://realestateapi202-001-site1.jtempurl.com/api/';
+      'http://globalholding.runasp.net/api/';
   static const String login = 'auth/login';
   static const String register = 'auth/register';
   static const String verifyEmail = 'auth/verify-email';
@@ -16,7 +16,7 @@ class EndPoints {
 
   static const String favorites = 'favorites';
   static const String imageStorage =
-      'https://realestateapi202-001-site1.jtempurl.com';
+      'http://globalholding.runasp.net';
   static const String profile = 'profile';
   static const String companyFormation = 'companyformation';
 

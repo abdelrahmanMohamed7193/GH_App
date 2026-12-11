@@ -5,22 +5,27 @@ import 'package:aqarat/features/fav/presentation/view_model/fav_cubit.dart';
 import 'package:aqarat/features/fav/presentation/view_model/fav_states.dart';
 import 'package:aqarat/features/fav/presentation/views/widgets/favorites_loader.dart';
 import 'package:aqarat/features/properties/data/models/properties_model.dart';
-import 'package:aqarat/lang/lang_keys.dart';
-import 'package:easy_localization/easy_localization.dart';
 import 'package:aqarat/features/properties/presentation/view_model/properties_cubit.dart';
 import 'package:aqarat/features/properties/presentation/view_model/properties_states.dart';
 import 'package:aqarat/features/properties/presentation/widgets/filter_bottom_sheet.dart';
 // import 'package:aqarat/features/properties/presentation/widgets/property_card.dart';
 import 'package:aqarat/features/real_estate/data/models/property_model.dart';
 import 'package:aqarat/features/real_estate/presentation/views/widgets/real_estate_card.dart';
+import 'package:aqarat/lang/lang_keys.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import '../../../../core/app_services/remote_services/service_locator.dart';
 import '../../../../core/router/app_routes.dart';
 
 class PropertiesView extends StatefulWidget {
-  const PropertiesView({super.key, required this.categoryName, required this.value});
+  const PropertiesView({
+    super.key,
+    required this.categoryName,
+    required this.value,
+  });
   final String categoryName;
   final String value;
   @override
@@ -42,9 +47,9 @@ class _PropertiesViewState extends State<PropertiesView> {
       final cubit = context.read<PropertiesCubit>();
 
       cubit.clearFilters();
-      cubit.setFilters(
-        category: widget.value,
-      );
+      if (widget.value.isNotEmpty) {
+        cubit.setFilters(category: widget.value);
+      }
 
       cubit.getAllProperties(refresh: true);
     });
@@ -180,14 +185,8 @@ class _PropertiesViewState extends State<PropertiesView> {
     if (items.isEmpty) {
       return Column(
         children: [
-          _buildTopBar(
-            context,
-            properties.totalCount ?? 0,
-            resolvedTitle,
-          ),
-          Expanded(
-            child: _buildEmpty(),
-          ),
+          _buildTopBar(context, properties.totalCount ?? 0, resolvedTitle),
+          Expanded(child: _buildEmpty()),
         ],
       );
     }
@@ -207,8 +206,7 @@ class _PropertiesViewState extends State<PropertiesView> {
         Expanded(
           child: LayoutBuilder(
             builder: (context, constraints) {
-              final crossAxisCount =
-              constraints.maxWidth > 900
+              final crossAxisCount = constraints.maxWidth > 900
                   ? 4
                   : constraints.maxWidth > 600
                   ? 3
@@ -216,9 +214,7 @@ class _PropertiesViewState extends State<PropertiesView> {
 
               return RefreshIndicator(
                 onRefresh: () async {
-                  await context
-                      .read<PropertiesCubit>()
-                      .refreshProperties();
+                  await context.read<PropertiesCubit>().refreshProperties();
                 },
                 child: GridView.builder(
                   controller: _scrollController,
@@ -231,8 +227,7 @@ class _PropertiesViewState extends State<PropertiesView> {
                     top: 16.h,
                     bottom: 24.h,
                   ),
-                  gridDelegate:
-                  SliverGridDelegateWithFixedCrossAxisCount(
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: crossAxisCount,
                     mainAxisSpacing: 14.h,
                     crossAxisSpacing: 14.w,
@@ -240,7 +235,8 @@ class _PropertiesViewState extends State<PropertiesView> {
                   ),
 
                   // إضافة عنصر للـ loader أو error
-                  itemCount: items.length +
+                  itemCount:
+                      items.length +
                       ((showPaginationLoader || paginationError != null)
                           ? 1
                           : 0),
@@ -252,9 +248,7 @@ class _PropertiesViewState extends State<PropertiesView> {
 
                     if (index >= items.length) {
                       if (paginationError != null) {
-                        return _buildPaginationError(
-                          paginationError,
-                        );
+                        return _buildPaginationError(paginationError);
                       }
 
                       return _buildPaginationLoader();
@@ -274,15 +268,14 @@ class _PropertiesViewState extends State<PropertiesView> {
                             : false;
 
                         return RealEstateCard(
-                          property: PropertyModel.fromItems(property)
-                              .copyWith(isFavorite: isFav),
+                          property: PropertyModel.fromItems(
+                            property,
+                          ).copyWith(isFavorite: isFav),
                           isGrid: true,
                           onTap: () {
                             context.pushNamed(
                               Routes.popularHomeDetails,
-                              arguments: {
-                                'propertyId': property.id,
-                              },
+                              arguments: {'propertyId': property.id},
                             );
                           },
                           onFavoriteTap: () {
@@ -352,18 +345,9 @@ class _PropertiesViewState extends State<PropertiesView> {
   // Top Bar
   // =========================================================
 
-  Widget _buildTopBar(
-      BuildContext context,
-      int count,
-      String title,
-      ) {
+  Widget _buildTopBar(BuildContext context, int count, String title) {
     return Container(
-      padding: EdgeInsets.fromLTRB(
-        16.w,
-        48.h,
-        16.w,
-        16.h,
-      ),
+      padding: EdgeInsets.fromLTRB(16.w, 48.h, 16.w, 16.h),
       decoration: BoxDecoration(
         color: AppColors.surface,
         boxShadow: [
@@ -401,11 +385,9 @@ class _PropertiesViewState extends State<PropertiesView> {
           // ===================================================
           // Title
           // ===================================================
-
           Expanded(
             child: Column(
-              crossAxisAlignment:
-              CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   context.tr(title),
@@ -434,9 +416,9 @@ class _PropertiesViewState extends State<PropertiesView> {
           // ===================================================
           // Filter
           // ===================================================
-
           GestureDetector(
-            onTap: () => FilterBottomSheet.show(context, pageCategory: widget.value),
+            onTap: () =>
+                FilterBottomSheet.show(context, pageCategory: widget.value),
             child: Stack(
               clipBehavior: Clip.none,
               children: [
@@ -481,13 +463,12 @@ class _PropertiesViewState extends State<PropertiesView> {
   Widget _buildLoading(String title) {
     return Column(
       children: [
-        _buildTopBar(context, 0,title),
+        _buildTopBar(context, 0, title),
 
         Expanded(
           child: LayoutBuilder(
             builder: (context, constraints) {
-              final crossAxisCount =
-              constraints.maxWidth > 900
+              final crossAxisCount = constraints.maxWidth > 900
                   ? 4
                   : constraints.maxWidth > 600
                   ? 3
@@ -496,8 +477,7 @@ class _PropertiesViewState extends State<PropertiesView> {
               return GridView.builder(
                 padding: EdgeInsets.all(16.w),
                 physics: const NeverScrollableScrollPhysics(),
-                gridDelegate:
-                SliverGridDelegateWithFixedCrossAxisCount(
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: crossAxisCount,
                   mainAxisSpacing: 14.h,
                   crossAxisSpacing: 14.w,
@@ -532,9 +512,7 @@ class _PropertiesViewState extends State<PropertiesView> {
             child: Container(
               decoration: BoxDecoration(
                 color: AppColors.surfaceVariant,
-                borderRadius: BorderRadius.vertical(
-                  top: Radius.circular(16.r),
-                ),
+                borderRadius: BorderRadius.vertical(top: Radius.circular(16.r)),
               ),
             ),
           ),
@@ -544,16 +522,14 @@ class _PropertiesViewState extends State<PropertiesView> {
             child: Padding(
               padding: EdgeInsets.all(12.w),
               child: Column(
-                crossAxisAlignment:
-                CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Container(
                     height: 12.h,
                     width: double.infinity,
                     decoration: BoxDecoration(
                       color: AppColors.surface,
-                      borderRadius:
-                      BorderRadius.circular(6.r),
+                      borderRadius: BorderRadius.circular(6.r),
                     ),
                   ),
 
@@ -564,8 +540,7 @@ class _PropertiesViewState extends State<PropertiesView> {
                     width: 100.w,
                     decoration: BoxDecoration(
                       color: AppColors.surface,
-                      borderRadius:
-                      BorderRadius.circular(6.r),
+                      borderRadius: BorderRadius.circular(6.r),
                     ),
                   ),
 
@@ -576,8 +551,7 @@ class _PropertiesViewState extends State<PropertiesView> {
                     width: 70.w,
                     decoration: BoxDecoration(
                       color: AppColors.surface,
-                      borderRadius:
-                      BorderRadius.circular(6.r),
+                      borderRadius: BorderRadius.circular(6.r),
                     ),
                   ),
                 ],
@@ -596,12 +570,9 @@ class _PropertiesViewState extends State<PropertiesView> {
   Widget _buildEmpty() {
     return Center(
       child: Padding(
-        padding: EdgeInsets.symmetric(
-          horizontal: 32.w,
-        ),
+        padding: EdgeInsets.symmetric(horizontal: 32.w),
         child: Column(
-          mainAxisAlignment:
-          MainAxisAlignment.center,
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Container(
               padding: EdgeInsets.all(20.w),
@@ -645,16 +616,10 @@ class _PropertiesViewState extends State<PropertiesView> {
 
             ElevatedButton.icon(
               onPressed: () {
-                context
-                    .read<PropertiesCubit>()
-                    .refreshProperties();
+                context.read<PropertiesCubit>().refreshProperties();
               },
-              icon: const Icon(
-                Icons.refresh_rounded,
-              ),
-              label: Text(
-                context.tr(LangKeys.tryAgain),
-              ),
+              icon: const Icon(Icons.refresh_rounded),
+              label: Text(context.tr(LangKeys.tryAgain)),
             ),
           ],
         ),
@@ -666,23 +631,17 @@ class _PropertiesViewState extends State<PropertiesView> {
   // First Error
   // =========================================================
 
-  Widget _buildFailure({
-    required String message,
-    required String title,
-  }) {
+  Widget _buildFailure({required String message, required String title}) {
     return Column(
       children: [
-        _buildTopBar(context, 0,title),
+        _buildTopBar(context, 0, title),
 
         Expanded(
           child: Center(
             child: Padding(
-              padding: EdgeInsets.symmetric(
-                horizontal: 32.w,
-              ),
+              padding: EdgeInsets.symmetric(horizontal: 32.w),
               child: Column(
-                mainAxisAlignment:
-                MainAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Icon(
                     Icons.error_outline_rounded,
@@ -719,18 +678,12 @@ class _PropertiesViewState extends State<PropertiesView> {
 
                   ElevatedButton.icon(
                     onPressed: () {
-                      context
-                          .read<PropertiesCubit>()
-                          .getAllProperties(
+                      context.read<PropertiesCubit>().getAllProperties(
                         refresh: true,
                       );
                     },
-                    icon: const Icon(
-                      Icons.refresh_rounded,
-                    ),
-                    label: Text(
-                      context.tr(LangKeys.retry),
-                    ),
+                    icon: const Icon(Icons.refresh_rounded),
+                    label: Text(context.tr(LangKeys.retry)),
                   ),
                 ],
               ),
@@ -759,21 +712,16 @@ class _PropertiesViewState extends State<PropertiesView> {
   // Pagination Error
   // =========================================================
 
-  Widget _buildPaginationError(
-      String message,
-      ) {
+  Widget _buildPaginationError(String message) {
     return Container(
-      margin: EdgeInsets.symmetric(
-        vertical: 20.h,
-      ),
+      margin: EdgeInsets.symmetric(vertical: 20.h),
       padding: EdgeInsets.all(12.w),
       decoration: BoxDecoration(
         color: AppColors.surfaceVariant,
         borderRadius: BorderRadius.circular(12.r),
       ),
       child: Column(
-        mainAxisAlignment:
-        MainAxisAlignment.center,
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Icon(
             Icons.error_outline_rounded,
@@ -798,13 +746,9 @@ class _PropertiesViewState extends State<PropertiesView> {
 
           IconButton(
             onPressed: () {
-              context
-                  .read<PropertiesCubit>()
-                  .loadMore();
+              context.read<PropertiesCubit>().loadMore();
             },
-            icon: const Icon(
-              Icons.refresh_rounded,
-            ),
+            icon: const Icon(Icons.refresh_rounded),
           ),
         ],
       ),

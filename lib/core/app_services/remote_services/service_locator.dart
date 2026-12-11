@@ -54,7 +54,7 @@ void setup() {
     MyBookingsRepoImpl(getIt.get<ApiService>()),
   );
 
-  getIt.registerFactory<MyBookingsCubit>(
+  getIt.registerLazySingleton<MyBookingsCubit>(
     () => MyBookingsCubit(getIt<MyBookingsRepoImpl>()),
   );
 
