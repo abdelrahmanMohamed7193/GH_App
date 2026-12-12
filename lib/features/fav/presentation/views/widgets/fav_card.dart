@@ -3,11 +3,9 @@ import 'package:aqarat/core/constants/app_colors.dart';
 import 'package:aqarat/core/widgets/custom_cached_network_image.dart';
 import 'package:aqarat/lang/lang_keys.dart';
 import 'package:aqarat/features/fav/data/models/fav_model.dart';
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:shimmer/shimmer.dart';
 
 class FavCard extends StatelessWidget {
   final FavModel property;
@@ -99,14 +97,6 @@ class FavCard extends StatelessWidget {
       return '';
     }
     return property.imageUrls!.first;
-  }
-
-  Widget _buildShimmer() {
-    return Shimmer.fromColors(
-      baseColor: Colors.grey.shade300,
-      highlightColor: Colors.grey.shade100,
-      child: Container(color: Colors.white),
-    );
   }
 
   Widget _buildPlaceholder() {

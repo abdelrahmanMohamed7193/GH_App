@@ -41,26 +41,26 @@ class FavModel {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> _data = <String, dynamic>{};
-    _data["id"] = id;
-    _data["title"] = title;
-    _data["description"] = description;
-    _data["category"] = category;
-    _data["status"] = status;
-    _data["price"] = price;
-    _data["city"] = city;
-    _data["address"] = address;
-    _data["areaInMeters"] = areaInMeters;
-    _data["createdAt"] = createdAt;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data["id"] = id;
+    data["title"] = title;
+    data["description"] = description;
+    data["category"] = category;
+    data["status"] = status;
+    data["price"] = price;
+    data["city"] = city;
+    data["address"] = address;
+    data["areaInMeters"] = areaInMeters;
+    data["createdAt"] = createdAt;
     if(imageUrls != null) {
-      _data["imageUrls"] = imageUrls;
+      data["imageUrls"] = imageUrls;
     }
-    _data["listingType"] = listingType;
-    _data["offerPercentage"] = offerPercentage;
-    _data["hasOffer"] = hasOffer;
-    _data["phoneNumber1"] = phoneNumber1;
-    _data["phoneNumber2"] = phoneNumber2;
-    _data["googleMapsLink"] = googleMapsLink;
-    return _data;
+    data["listingType"] = listingType;
+    data["offerPercentage"] = offerPercentage;
+    data["hasOffer"] = hasOffer;
+    data["phoneNumber1"] = phoneNumber1;
+    data["phoneNumber2"] = phoneNumber2;
+    data["googleMapsLink"] = googleMapsLink;
+    return data;
   }
 }

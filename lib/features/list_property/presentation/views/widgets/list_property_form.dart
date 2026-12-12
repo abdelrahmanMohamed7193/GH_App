@@ -308,7 +308,7 @@ class _ListPropertyFormState extends State<ListPropertyForm> {
                       child: ListView.separated(
                         scrollDirection: Axis.horizontal,
                         itemCount: cubit.selectedImages.length,
-                        separatorBuilder: (_, __) => SizedBox(width: 8.w),
+                        separatorBuilder: (_, _) => SizedBox(width: 8.w),
                         itemBuilder: (context, index) {
                           final img = cubit.selectedImages[index];
                           return Stack(

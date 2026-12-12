@@ -72,10 +72,10 @@ class PropertyCard extends StatelessWidget {
                   ? CachedNetworkImage(
                 imageUrl: imageUrl,
                 fit: BoxFit.cover,
-                placeholder: (_, __) {
+                placeholder: (_, _) {
                   return _buildShimmer();
                 },
-                errorWidget: (_, __, ___) {
+                errorWidget: (_, _, _) {
                   return _buildPlaceholder();
                 },
               )
@@ -118,10 +118,6 @@ class PropertyCard extends StatelessWidget {
     }
 
     final image = property.imageUrls!.first;
-
-    if (image == null) {
-      return '';
-    }
 
     return image.toString();
   }
@@ -340,27 +336,6 @@ class PropertyCard extends StatelessWidget {
         ),
       ),
     );
-  }
-
-  // =========================================================
-  // Price Formatter
-  // =========================================================
-
-  String _formatPrice() {
-    if (property.price == null) {
-      return '--';
-    }
-
-    final price = property.price!;
-
-    // 1,000,000
-    final formatted =
-    price.toString().replaceAllMapped(
-      RegExp(r'(\d)(?=(\d{3})+(?!\d))'),
-          (match) => '${match[1]},',
-    );
-
-    return '$formatted EGP';
   }
 
   // =========================================================

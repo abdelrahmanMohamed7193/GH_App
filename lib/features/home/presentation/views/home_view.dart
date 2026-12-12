@@ -7,7 +7,6 @@ import 'package:aqarat/core/utils/services_navigation_handler.dart';
 import 'package:aqarat/features/company_services/presentation/views/widgets/company_services_section_widget.dart';
 import 'package:aqarat/features/home/presentation/views/widgets/home_search_bar_widget.dart';
 import 'package:aqarat/features/home/presentation/views/widgets/sell_rent_banner_widget.dart';
-import 'package:aqarat/features/layout/presentation/view_model/layout_cubit.dart';
 import 'package:aqarat/features/properties/data/models/properties_model.dart';
 import 'package:aqarat/features/properties/data/repos/properties_repos_impl.dart';
 import 'package:aqarat/features/properties/presentation/view_model/properties_cubit.dart';

@@ -114,45 +114,45 @@ class PropertiesDetailsModel {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> _data = <String, dynamic>{};
-    _data["id"] = id;
-    _data["title"] = title;
-    _data["description"] = description;
-    _data["category"] = category;
-    _data["status"] = status;
-    _data["price"] = price;
-    _data["city"] = city;
-    _data["address"] = address;
-    _data["areaInMeters"] = areaInMeters;
-    _data["createdAt"] = createdAt;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data["id"] = id;
+    data["title"] = title;
+    data["description"] = description;
+    data["category"] = category;
+    data["status"] = status;
+    data["price"] = price;
+    data["city"] = city;
+    data["address"] = address;
+    data["areaInMeters"] = areaInMeters;
+    data["createdAt"] = createdAt;
     if (imageUrls != null) {
-      _data["imageUrls"] = imageUrls;
+      data["imageUrls"] = imageUrls;
     }
-    _data["listingType"] = listingType;
-    _data["offerPercentage"] = offerPercentage;
-    _data["hasOffer"] = hasOffer;
-    _data["latitude"] = latitude;
-    _data["longitude"] = longitude;
-    _data["bedroomsCount"] = bedroomsCount;
-    _data["nightsMinStay"] = nightsMinStay;
-    _data["academicTermDuration"] = academicTermDuration;
-    _data["seatsCapacity"] = seatsCapacity;
-    _data["isBooked"] = isBooked;
-    _data["myBookingStatus"] = myBookingStatus;
-    _data["myBookingId"] = myBookingId;
-    _data["pricingType"] = pricingType;
-    _data["amenities"] = amenities;
-    _data["genderType"] = genderType;
-    _data["roomType"] = roomType;
-    _data["nearestUniversity"] = nearestUniversity;
-    _data["hotelRoomType"] = hotelRoomType;
-    _data["capacity"] = capacity;
-    _data["workspaceCategory"] = workspaceCategory;
-    _data["bathroomsCount"] = bathroomsCount;
-    _data["phoneNumber1"] = phoneNumber1;
-    _data["phoneNumber2"] = phoneNumber2;
-    _data["googleMapsLink"] = googleMapsLink;
-    return _data;
+    data["listingType"] = listingType;
+    data["offerPercentage"] = offerPercentage;
+    data["hasOffer"] = hasOffer;
+    data["latitude"] = latitude;
+    data["longitude"] = longitude;
+    data["bedroomsCount"] = bedroomsCount;
+    data["nightsMinStay"] = nightsMinStay;
+    data["academicTermDuration"] = academicTermDuration;
+    data["seatsCapacity"] = seatsCapacity;
+    data["isBooked"] = isBooked;
+    data["myBookingStatus"] = myBookingStatus;
+    data["myBookingId"] = myBookingId;
+    data["pricingType"] = pricingType;
+    data["amenities"] = amenities;
+    data["genderType"] = genderType;
+    data["roomType"] = roomType;
+    data["nearestUniversity"] = nearestUniversity;
+    data["hotelRoomType"] = hotelRoomType;
+    data["capacity"] = capacity;
+    data["workspaceCategory"] = workspaceCategory;
+    data["bathroomsCount"] = bathroomsCount;
+    data["phoneNumber1"] = phoneNumber1;
+    data["phoneNumber2"] = phoneNumber2;
+    data["googleMapsLink"] = googleMapsLink;
+    return data;
   }
 
   /// User-specific active booking (Pending/Confirmed). Not a property-level flag.

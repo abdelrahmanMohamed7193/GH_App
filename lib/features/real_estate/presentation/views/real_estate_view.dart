@@ -96,7 +96,6 @@ class RealEstateView extends StatelessWidget {
   }
 
   Widget _buildAppBar(BuildContext context, ServiceModel? service, int count) {
-    final title = service != null ? context.tr(service.title) : 'Real Estate';
     return Container(
       padding: EdgeInsets.fromLTRB(16.w, 48.h, 16.w, 16.h),
       decoration: BoxDecoration(

@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 import 'package:aqarat/features/profile/data/models/profile_model.dart';
 import 'package:aqarat/features/profile/data/repos/profile_repos.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -9,7 +10,8 @@ class ProfileCubit extends Cubit<ProfileState> {
 
   ProfileCubit(this.profileRepo) : super(ProfileInitialState());
 
-  static ProfileCubit get(context) => BlocProvider.of<ProfileCubit>(context);
+  static ProfileCubit get(BuildContext context) =>
+      BlocProvider.of<ProfileCubit>(context);
 
   ProfileModel? profileModel;
 

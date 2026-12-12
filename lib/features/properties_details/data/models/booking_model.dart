@@ -29,18 +29,18 @@ class BookingModel {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> _data = <String, dynamic>{};
-    _data["id"] = id;
-    _data["propertyId"] = propertyId;
-    _data["propertyTitle"] = propertyTitle;
-    _data["customerId"] = customerId;
-    _data["customerName"] = customerName;
-    _data["contactPhone"] = contactPhone;
-    _data["checkInDate"] = checkInDate;
-    _data["checkOutDate"] = checkOutDate;
-    _data["notes"] = notes;
-    _data["status"] = status;
-    _data["createdAt"] = createdAt;
-    return _data;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data["id"] = id;
+    data["propertyId"] = propertyId;
+    data["propertyTitle"] = propertyTitle;
+    data["customerId"] = customerId;
+    data["customerName"] = customerName;
+    data["contactPhone"] = contactPhone;
+    data["checkInDate"] = checkInDate;
+    data["checkOutDate"] = checkOutDate;
+    data["notes"] = notes;
+    data["status"] = status;
+    data["createdAt"] = createdAt;
+    return data;
   }
 }

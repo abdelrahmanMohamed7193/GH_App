@@ -27,7 +27,7 @@ class ProfileNameAndNotificationIcon extends StatelessWidget {
             ? profileModel.fullName!.trim()
             : (profileModel?.email != null &&
                   profileModel!.email!.trim().isNotEmpty)
-            ? profileModel!.email!.split('@').first
+            ? profileModel.email!.split('@').first
             : 'User';
 
         return Row(

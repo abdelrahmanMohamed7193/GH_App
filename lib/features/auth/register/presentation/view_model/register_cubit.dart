@@ -12,7 +12,7 @@ class RegisterCubit extends Cubit<RegisterState> {
 
   RegisterRepo? registerRepo;
 
-  static RegisterCubit get(context) => BlocProvider.of(context);
+  static RegisterCubit get(BuildContext context) => BlocProvider.of(context);
 
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
   final TextEditingController nameController = TextEditingController();

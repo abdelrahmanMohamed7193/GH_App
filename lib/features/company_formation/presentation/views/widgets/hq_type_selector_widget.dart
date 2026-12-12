@@ -16,38 +16,39 @@ class HqTypeSelectorWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          context.tr(LangKeys.hqStatus),
-          style: TextStyle(
-            fontSize: 14.sp,
-            fontWeight: FontWeight.w600,
-            color: AppColors.textPrimary,
-            fontFamily: 'Cairo',
+    return RadioGroup<String>(
+      groupValue: selectedValue,
+      onChanged: onChanged,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            context.tr(LangKeys.hqStatus),
+            style: TextStyle(
+              fontSize: 14.sp,
+              fontWeight: FontWeight.w600,
+              color: AppColors.textPrimary,
+              fontFamily: 'Cairo',
+            ),
           ),
-        ),
-        SizedBox(height: 8.h),
-        _buildRadioTile(
-          value: 'hasHQ',
-          title: context.tr(LangKeys.hasHQ),
-          groupValue: selectedValue,
-          onChanged: onChanged,
-        ),
-        _buildRadioTile(
-          value: 'needsVirtualOffice',
-          title: context.tr(LangKeys.needsVirtualOffice),
-          groupValue: selectedValue,
-          onChanged: onChanged,
-        ),
-        _buildRadioTile(
-          value: 'needsWorkspace',
-          title: context.tr(LangKeys.needsWorkspace),
-          groupValue: selectedValue,
-          onChanged: onChanged,
-        ),
-      ],
+          SizedBox(height: 8.h),
+          _buildRadioTile(
+            value: 'hasHQ',
+            title: context.tr(LangKeys.hasHQ),
+            groupValue: selectedValue,
+          ),
+          _buildRadioTile(
+            value: 'needsVirtualOffice',
+            title: context.tr(LangKeys.needsVirtualOffice),
+            groupValue: selectedValue,
+          ),
+          _buildRadioTile(
+            value: 'needsWorkspace',
+            title: context.tr(LangKeys.needsWorkspace),
+            groupValue: selectedValue,
+          ),
+        ],
+      ),
     );
   }
 
@@ -55,7 +56,6 @@ class HqTypeSelectorWidget extends StatelessWidget {
     required String value,
     required String title,
     required String? groupValue,
-    required ValueChanged<String?> onChanged,
   }) {
     final isSelected = value == groupValue;
     // Material (not Container/DecoratedBox) paints the background so the
@@ -73,8 +73,6 @@ class HqTypeSelectorWidget extends StatelessWidget {
         ),
         child: RadioListTile<String>(
           value: value,
-          groupValue: groupValue,
-          onChanged: onChanged,
           activeColor: AppColors.primary,
           contentPadding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 2.h),
           shape: RoundedRectangleBorder(

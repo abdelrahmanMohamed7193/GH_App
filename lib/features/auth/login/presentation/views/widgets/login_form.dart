@@ -1,5 +1,4 @@
 import 'package:aqarat/core/extensions/navigation_extension.dart';
-import 'package:aqarat/core/router/app_router.dart';
 import 'package:aqarat/lang/lang_keys.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';

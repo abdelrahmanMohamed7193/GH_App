@@ -425,7 +425,7 @@ class _ProfileViewContent extends StatelessWidget {
                   width: 28.w,
                   height: 28.w,
                   fit: BoxFit.cover,
-                  errorBuilder: (_, __, ___) => Icon(
+                  errorBuilder: (_, _, _) => Icon(
                     Icons.business_rounded,
                     size: 20.sp,
                     color: AppColors.primary,
@@ -476,7 +476,6 @@ class _ProfileViewContent extends StatelessWidget {
     required IconData icon,
     required String title,
     required VoidCallback onTap,
-    bool isLast = false,
   }) {
     return InkWell(
       onTap: onTap,
@@ -673,35 +672,6 @@ class _ProfileViewContent extends StatelessWidget {
           ),
         );
       },
-    );
-  }
-
-  Widget _buildContactInfoRow({
-    required IconData icon,
-    required Color color,
-    required String text,
-    VoidCallback? onTap,
-  }) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(8.r),
-      child: Row(
-        children: [
-          Icon(icon, size: 18.sp, color: color),
-          SizedBox(width: 8.w),
-          Expanded(
-            child: Text(
-              text,
-              style: TextStyle(
-                fontSize: 12.sp,
-                color: AppColors.textSecondary,
-                fontFamily: 'Cairo',
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-          ),
-        ],
-      ),
     );
   }
 

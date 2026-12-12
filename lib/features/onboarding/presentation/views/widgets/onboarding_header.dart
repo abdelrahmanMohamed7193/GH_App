@@ -1,4 +1,3 @@
-import 'package:aqarat/core/constants/app_assets.dart';
 import 'package:aqarat/core/constants/app_colors.dart';
 import 'package:aqarat/core/theme/app_text_styles.dart';
 import 'package:aqarat/lang/lang_keys.dart';

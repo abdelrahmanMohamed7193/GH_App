@@ -1,4 +1,3 @@
-
 class CompanyFormationRequestModel {
   int? id;
   int? userId;
@@ -12,7 +11,19 @@ class CompanyFormationRequestModel {
   String? status;
   String? createdAt;
 
-  CompanyFormationRequestModel({this.id, this.userId, this.customerName, this.customerEmail, this.companyName, this.phoneNumber, this.companyType, this.hasOffice, this.notes, this.status, this.createdAt});
+  CompanyFormationRequestModel({
+    this.id,
+    this.userId,
+    this.customerName,
+    this.customerEmail,
+    this.companyName,
+    this.phoneNumber,
+    this.companyType,
+    this.hasOffice,
+    this.notes,
+    this.status,
+    this.createdAt,
+  });
 
   CompanyFormationRequestModel.fromJson(Map<String, dynamic> json) {
     id = json["id"];
@@ -29,18 +40,18 @@ class CompanyFormationRequestModel {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> _data = <String, dynamic>{};
-    _data["id"] = id;
-    _data["userId"] = userId;
-    _data["customerName"] = customerName;
-    _data["customerEmail"] = customerEmail;
-    _data["companyName"] = companyName;
-    _data["phoneNumber"] = phoneNumber;
-    _data["companyType"] = companyType;
-    _data["hasOffice"] = hasOffice;
-    _data["notes"] = notes;
-    _data["status"] = status;
-    _data["createdAt"] = createdAt;
-    return _data;
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data["id"] = id;
+    data["userId"] = userId;
+    data["customerName"] = customerName;
+    data["customerEmail"] = customerEmail;
+    data["companyName"] = companyName;
+    data["phoneNumber"] = phoneNumber;
+    data["companyType"] = companyType;
+    data["hasOffice"] = hasOffice;
+    data["notes"] = notes;
+    data["status"] = status;
+    data["createdAt"] = createdAt;
+    return data;
   }
 }
